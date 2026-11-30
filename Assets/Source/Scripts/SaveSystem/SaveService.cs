@@ -14,6 +14,8 @@ public class SaveService
 
     public void Initialize(ISaveStorage saveStorage)
     {
+        _saveStorage = saveStorage;
+
         if (saveStorage.TryLoad(out GameSaveData gameData, out SettingsSaveData settingsSaveData))
         {
             _gameSaveData = gameData;

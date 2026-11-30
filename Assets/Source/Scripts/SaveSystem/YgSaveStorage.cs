@@ -12,8 +12,12 @@ public class YgSaveStorage : ISaveStorage
 
     public void Save(GameSaveData gameData, SettingsSaveData settingsData)
     {
-        YG2.saves.GameData = gameData;
-        YG2.saves.SettingsData = settingsData;
+        if (gameData != null)
+            YG2.saves.GameData = gameData;
+
+        if (settingsData != null)
+            YG2.saves.SettingsData = settingsData;
+
         YG2.saves.HasSave = true;
 
         YG2.SaveProgress();

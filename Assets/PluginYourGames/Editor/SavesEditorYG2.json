@@ -1,0 +1,39 @@
+{
+    "intExample": 5,
+    "strExample": "Hello!",
+    "boolExample": [
+        false,
+        false,
+        false,
+        false
+    ],
+    "idSave": 4,
+    "GameData": {
+        "_walletValue": 300,
+        "_totalProgress": 300,
+        "_upgradeData": {
+            "_upgrades": [
+                {
+                    "_type": 2,
+                    "_level": 1
+                },
+                {
+                    "_type": 1,
+                    "_level": 1
+                },
+                {
+                    "_type": 0,
+                    "_level": 1
+                }
+            ]
+        }
+    },
+    "SettingsData": {
+        "_audioSettings": {
+            "_masterVolume": 0.800000011920929,
+            "_musicVolume": 0.5,
+            "_sfxVolume": 0.800000011920929
+        }
+    },
+    "HasSave": true
+}
