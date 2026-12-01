@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using Zenject;
+using YG;
 
 public class Game : MonoBehaviour
 {
@@ -199,6 +200,8 @@ public class Game : MonoBehaviour
 
         _remainingMoneyBonus = _baseMoneySpawner.GetRemainingWorth();
         _totalProgress += _order.Progress;
+
+        YG2.SetLeaderboard("TotalProgress", _totalProgress);
 
         _completePanel.ShowResult(_remainingMoneyBonus, _totalProgress);
         _wallet.Add(_remainingMoneyBonus);

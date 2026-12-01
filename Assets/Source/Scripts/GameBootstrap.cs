@@ -8,6 +8,7 @@ public class GameBootstrap : MonoBehaviour
     [Inject] private ISaveStorage _saveStorage;
     [Inject] private SettingsInitializer _settingsInitializer;
     [Inject] private SceneNavigator _sceneNavigator;
+    [Inject] private YgSaveSynchronizer _saveSynchronizer;
 
     private void Start()
     {
@@ -23,6 +24,7 @@ public class GameBootstrap : MonoBehaviour
 
         _saveService.Initialize(_saveStorage);
         _settingsInitializer.Initialize();
+        _saveSynchronizer.Initialize();
 
         _sceneNavigator.LoadScene(SceneID.MainMenu);
     }

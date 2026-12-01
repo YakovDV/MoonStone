@@ -8,17 +8,14 @@ public class LevelSelector : MonoBehaviour
     [Inject] private SceneNavigator _sceneNavigator;
     [Inject] private SaveService _saveService;
 
-    private void Start()
-    {
-        RefreshCards();
-    }
-
     private void OnEnable()
     {
         for (int i = 0; i < _levelCards.Length; i++)
         {
             _levelCards[i].StartLevelRequested += OnStartLevelRequested;
         }
+
+        RefreshCards();
     }
 
     private void OnDisable()
