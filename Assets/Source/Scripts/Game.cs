@@ -168,6 +168,8 @@ public class Game : MonoBehaviour
 
     private void OnNextRequested()
     {
+        YG2.InterstitialAdvShow();
+
         _sceneNavigator.LoadScene(_nextSceneID);
     }
 

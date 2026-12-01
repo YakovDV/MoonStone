@@ -23,6 +23,9 @@ public class GameBootstrap : MonoBehaviour
         YG2.onGetSDKData -= InitializeSaveData;
 
         _saveService.Initialize(_saveStorage);
+
+        Debug.Log($"Loaded TotalProgress: {_saveService.GetProgress()}");
+
         _settingsInitializer.Initialize();
         _saveSynchronizer.Initialize();
 

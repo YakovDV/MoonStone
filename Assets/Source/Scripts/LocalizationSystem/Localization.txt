@@ -6,6 +6,7 @@ effects	эффекты	effects	etkiler
 masterVolume	общая громкость	master volume	genel ses düzeyi
 settings	настройки	settings	ayarlar
 auth	авторизация	authorization	yetkilendirme
+Rewarded	реклама	Watch Ad	Reklamı izle
 
 Test	тест01	test01	tr_test02
 Test2	тест02	test02	tr_test02
