@@ -135,6 +135,12 @@ MonoBehaviour:
       it: 
       de: 
       hi: 
+  InterstitialAdv:
+    showFirstAdv: 0
+    interAdvInterval: 60
+    postponeCallByFail: 0
+    postponeCallTimer: 10
+    labelAdvSimLabel: 0
   Leaderboards:
     enable: 1
     saveScoreAnonymousPlayers: 1
@@ -292,6 +298,9 @@ MonoBehaviour:
         extraData: 
   Localization:
     setLanguageMod: 1
+  RewardedAdv:
+    skipInterAdvAfterReward: 0
+    labelAdvSimLabel: 0
   Storage:
     saveLocal: 0
     saveCloud: 1
@@ -319,7 +328,7 @@ MonoBehaviour:
     durationAdv: 0.5
     loadAdv: 0
     testFailAds: 0
-    pauseOnFocusGame: 0
+    pauseOnFocusGame: 1
   Templates:
     logoImageFormat: 0
     backgroundImgFormat: 0
@@ -356,7 +365,11 @@ MonoBehaviour:
     localProdUseCsp: 1
     ownHost: 0
   platformToggles:
+    showFirstAdv: 0
+    interAdvInterval: 0
+    postponeCallByFail: 0
     setLanguageMod: 0
+    skipInterAdvAfterReward: 0
     saveLocal: 0
     saveCloud: 0
     autoPauseGame: 0

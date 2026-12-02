@@ -1,19 +1,47 @@
 key	ru	en	tr
 SelectLevel	Выбор уровня	select level	seviye seç
 leaderboard	таблица лидеров	leaderboard	liderlik tablosu
+settings	настройки	settings	ayarlar
+
 music	музыка	music	müzik
 effects	эффекты	effects	etkiler
 masterVolume	общая громкость	master volume	genel ses düzeyi
-settings	настройки	settings	ayarlar
+
 auth	авторизация	authorization	yetkilendirme
 Rewarded	реклама	Watch Ad	Reklamı izle
 
 Test	тест01	test01	tr_test02
+order1description	круши и собирай	crush&collect	ez ve topla
+order1objective	собирайте ресурсы	collect resources	kaynakları topla
+
 Test2	тест02	test02	tr_test02
 
-shop.close	Закрыть	Close	Kapat
-shop.upgrade	Улучшить	Upgrade	Yükselt
-upgrade.crusher	Дробилка	Crusher	Kırıcı
-upgrade.container	Контейнер	Container	Konteyner
-upgrade.attractor	Аттрактор	Attractor	Çekici
+start	начать	start	başlangıç
+goal	цель:	goal:	amaç:
+required	необходимо:	required:	gerekli:
+objective	задача	objective	amaç
+
+completed!	выполнено!	completed!	tamamlanmış!
+exit	выход	exit	çıkış
+restart	повторить	restart	tekrar başlat
+pause	пауза	pause	duraklat
+resume	продолжить	resume	sürdürmek
+
+nextOrder	дальше	next order	bir sonraki sipariş
+
+bonus:	бонус:	bonus:	bonus:
+totalProgress:	прогресс:	progress:	ilerlemek:
+
+money:	деньги:	money:	para:
+
+IncreaseCrusher	улучшить дробилку	increase crusher	kırıcıyı artır
+damage:	урон:	damage:		zarar: 
+
+IncreaseContainer	улучшить контейнер	Increase Container	Konteyneri Büyüt
+capacity:	емкость:	capacity:	kapasite:
+
+IncreaseAttractor	улучшить магнит	Increase Attractor	Çekiciyi Güçlendir
+maxTier:	класс:	max Tier:	maks. Seviye:
+
+
 TestOrder01	Уровень01	Level01	Seviye01

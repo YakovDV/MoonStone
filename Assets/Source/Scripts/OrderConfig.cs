@@ -6,5 +6,6 @@ public class OrderConfig : ScriptableObject
     public int RequiredProgress;
     public int TargetValue;
     public string Name;
-    public string Description;
+    public string DescriptionKey;
+    public string ObjectiveKey;
 }

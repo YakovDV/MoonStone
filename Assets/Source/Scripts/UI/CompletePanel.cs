@@ -2,9 +2,12 @@ using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using Zenject;
 
 public class CompletePanel : UIPanel
 {
+    private const char TextSeparator = ' ';
+
     [SerializeField] private Button _restartButton;
     [SerializeField] private Button _exitButton;
     [SerializeField] private Button _nextButton;
@@ -12,6 +15,8 @@ public class CompletePanel : UIPanel
     [SerializeField] private string _bonusPreText;
     [SerializeField] private TextMeshProUGUI _totalProgress;
     [SerializeField] private string _totalProgressText;
+
+    [Inject] private LocalizationService _localization;
 
     public event Action RestartRequested;
     public event Action ExitRequested;
@@ -33,8 +38,8 @@ public class CompletePanel : UIPanel
 
     public void ShowResult(int bonus, int totalProgress)
     {
-        _bonus.text = _bonusPreText + bonus.ToString();
-        _totalProgress.text = _totalProgressText + totalProgress.ToString();
+        _bonus.text = _localization.Get(_bonusPreText) + TextSeparator + bonus.ToString();
+        _totalProgress.text = _localization.Get(_totalProgressText) + TextSeparator + totalProgress.ToString();
     }
 
     private void RequestRestart()

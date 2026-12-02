@@ -6,13 +6,19 @@ using Zenject;
 
 public class StartGamePanel : UIPanel
 {
+    private const string OrderRequiredKey = "required";
+
     [SerializeField] private TextMeshProUGUI _orderNumber;
-    [SerializeField] private string _orderText;
 
     [SerializeField] private TextMeshProUGUI _orderGoal;
-    [SerializeField] private string _orderGoalText;
+    [SerializeField] private string _goalSeparator = " ";
+
+    [SerializeField] private TextMeshProUGUI _description;
+    [SerializeField] private TextMeshProUGUI _objectiveDetail;
 
     [SerializeField] private Button _startButton;
+
+    [Inject] private LocalizationService _localization;
 
     private OrderConfig _config;
 
@@ -41,8 +47,11 @@ public class StartGamePanel : UIPanel
 
     private void Initialize()
     {
-        _orderNumber.text = _orderText + _config.Name;
-        _orderGoal.text = _orderGoalText + _config.TargetValue.ToString();
+        _orderNumber.SetText(_localization.Get(_config.Name));
+        _description.SetText(_localization.Get(_config.DescriptionKey));
+        _objectiveDetail.SetText(_localization.Get(_config.ObjectiveKey));
+
+        _orderGoal.text = _localization.Get(OrderRequiredKey) + _goalSeparator + _config.TargetValue.ToString();
     }
 
     private void RequestStart()
