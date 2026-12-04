@@ -10,6 +10,13 @@ public class GameBootstrap : MonoBehaviour
     [Inject] private SceneNavigator _sceneNavigator;
     [Inject] private YgSaveSynchronizer _saveSynchronizer;
 
+    [SerializeField] private int _targetFramerate = -1;
+
+    private void Awake()
+    {
+        Application.targetFrameRate = _targetFramerate;
+    }
+
     private void Start()
     {
         YG2.onGetSDKData += InitializeSaveData;

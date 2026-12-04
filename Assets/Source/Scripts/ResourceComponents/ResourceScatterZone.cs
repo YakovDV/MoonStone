@@ -1,14 +1,57 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class ResourceScatterZone : MonoBehaviour
 {
     [SerializeField] private ResourceDrop[] _resourceDrops;
+    [SerializeField] private bool _renewable = false;
+    [SerializeField, Min(0.1f)] private float _respawnInterval = 3f;
 
     private ResourceSpawnerDispatcher _resourceSpawnerDispatcher;
+
+    private Dictionary<Resource, ResourceConfig> _activeResources;
+    private Queue<ResourceConfig> _pendingResources;
+    private System.Action<Resource> _consumedHandler;
+
+    private float _respawnTimer;
+
+    private void Update()
+    {
+        _respawnTimer += Time.deltaTime;
+
+        if (_respawnTimer < _respawnInterval)
+            return;
+
+        _respawnTimer = 0f;
+
+        SpawnResource(_pendingResources.Dequeue());
+
+        if (_pendingResources.Count == 0)
+            enabled = false;
+    }
+
+    private void OnDestroy()
+    {
+        Clear();
+    }
 
     public void Initialize(ResourceSpawnerDispatcher spawnerDispatcher)
     {
         _resourceSpawnerDispatcher = spawnerDispatcher;
+
+        enabled = false;
+
+        if (_renewable == false)
+            return;
+
+        int maxCapacity = 0;
+
+        foreach (ResourceDrop drop in _resourceDrops)
+            maxCapacity += drop.MaxAmount;
+
+        _activeResources = new(maxCapacity);
+        _pendingResources = new(maxCapacity);
+        _consumedHandler = OnResourceConsumed;
     }
 
     public void SpawnResources()
@@ -20,7 +63,50 @@ public class ResourceScatterZone : MonoBehaviour
 
             int amount = Random.Range(drop.MinAmount, drop.MaxAmount + 1);
 
-            _resourceSpawnerDispatcher.Spawn(drop.Resource, transform, amount);
+            for (int i = 0; i < amount; i++)
+            {
+                SpawnResource(drop.Resource);
+            }
         }
+    }
+
+    public void Clear()
+    {
+        enabled = false;
+        _respawnTimer = 0f;
+
+        if (_activeResources == null)
+            return;
+
+        foreach (var pair in _activeResources)
+            pair.Key.ResourceConsumed -= _consumedHandler;
+
+        _activeResources.Clear();
+        _pendingResources.Clear();
+    }
+
+    private void SpawnResource(ResourceConfig config)
+    {
+        Resource resource = _resourceSpawnerDispatcher.Spawn(config, transform);
+
+        if (_renewable == false)
+            return;
+
+        _activeResources.Add(resource, config);
+        resource.ResourceConsumed += _consumedHandler;
+    }
+
+    private void OnResourceConsumed(Resource resource)
+    {
+        if (_activeResources.TryGetValue(resource, out ResourceConfig config) == false)
+            return;
+
+        resource.ResourceConsumed -= _consumedHandler;
+
+        _activeResources.Remove(resource);
+        _pendingResources.Enqueue(config);
+
+        if (enabled == false)
+            enabled = true;
     }
 }

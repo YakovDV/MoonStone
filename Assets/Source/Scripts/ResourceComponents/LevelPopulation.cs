@@ -1,11 +1,13 @@
+using System.Collections.Generic;
 using UnityEngine;
+using Zenject;
 
 public class LevelPopulation : MonoBehaviour
 {
-    [SerializeField] private ResourceScatterZone[] _resourceScatterZones;
-
     [SerializeField] private ResourceSpawnerDispatcher _resourceSpawnerDispatcher;
     [SerializeField] private DepositSpawnDispatcher _depositSpawnDispatcher;
+
+    [Inject] List<ResourceScatterZone> _resourceScatterZones;
 
     public void Initialize()
     {
@@ -23,6 +25,9 @@ public class LevelPopulation : MonoBehaviour
 
     public void DespawnAll()
     {
+        foreach (ResourceScatterZone zone in _resourceScatterZones)
+            zone.Clear();
+
         _depositSpawnDispatcher.DespawnAll();
         _resourceSpawnerDispatcher.ReturnAllResources();
     }

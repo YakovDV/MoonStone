@@ -3,59 +3,59 @@ using UnityEngine;
 using Zenject;
 using YG;
 
-public class Game : MonoBehaviour
+public class Game : IInitializable, IDisposable
 {
-    [Inject] private SceneNavigator _sceneNavigator;
+    private readonly SceneNavigator _sceneNavigator;
+    private readonly Wallet _wallet;
+    private readonly SaveService _saveService;
+    private readonly Rover _rover;
+    private readonly RoverBase _roverBase;
+    private readonly OrderConfig _config;
+    private readonly Order _order;
+    private readonly BaseMoneySpawner _baseMoneySpawner;
+    private readonly MoneyCollector _moneyCollector;
+    private readonly PlayerInputReader _playerInputReader;
+    private readonly LevelPopulation _levelPopulation;
+    private readonly TerrainTrackMask _terrainTrackMask;
 
-    [Inject] private Wallet _wallet;
-    [Inject] private SaveService _saveService;
+    public GameState State { get; private set; } = GameState.WaitingForStart;
+    public event Action<GameState> StateChanged;
+    public event Action<int, int> LevelCompleted;
 
-    [Inject] private Rover _rover;
-    [Inject] private RoverBase _roverBase;
-
-    [Inject] private OrderConfig _config;
-
-    [Inject] private PanelSwitcher _panelSwitcher;
-
-    [Inject] private BaseMoneySpawner _baseMoneySpawner;
-    [Inject] private MoneyCollector _moneyCollector;
-
-    [Inject] private PlayerInputReader _playerInputReader;
-
-    [Inject] private LevelPopulation _levelPopulation;
-
-    [Inject] private TerrainTrackMask _terrainTrackMask;
-
-    [SerializeField] private int _targetFramerate = -1;
-
-    [SerializeField] private ProgressBar _progressBar;
-    [SerializeField] private ProgressView _progressView;
-
-    [SerializeField] private StartGamePanel _startGamePanel;
-    [SerializeField] private HUDPanel _hudPanel;
-    [SerializeField] private PausePanel _pausePanel;
-    [SerializeField] private CompletePanel _completePanel;
-    [SerializeField] private SettingsPanel _settingsPanel;
-
-    [SerializeField] private SceneID _nextSceneID;
-
-    private Order _order;
     private int _totalProgress;
     private int _remainingMoneyBonus;
 
-    private Action<int> _onMoneyCollected;
-
-    private void Awake()
+    public Game(
+    SceneNavigator sceneNavigator,
+    Wallet wallet,
+    SaveService saveService,
+    Rover rover,
+    RoverBase roverBase,
+    OrderConfig config,
+    Order order,
+    BaseMoneySpawner baseMoneySpawner,
+    MoneyCollector moneyCollector,
+    PlayerInputReader playerInputReader,
+    LevelPopulation levelPopulation,
+    TerrainTrackMask terrainTrackMask)
     {
-        Application.targetFrameRate = _targetFramerate;
+        _sceneNavigator = sceneNavigator;
+        _wallet = wallet;
+        _saveService = saveService;
+        _rover = rover;
+        _roverBase = roverBase;
+        _config = config;
+        _order = order;
+        _baseMoneySpawner = baseMoneySpawner;
+        _moneyCollector = moneyCollector;
+        _playerInputReader = playerInputReader;
+        _levelPopulation = levelPopulation;
+        _terrainTrackMask = terrainTrackMask;
+    }
 
-        _order = new(_config.TargetValue);
-
-        if (_progressBar != null)
-            _progressBar.SetOrder(_order);
-
-        if (_progressView != null)
-            _progressView.SetOrder(_order);
+    public void Initialize()
+    {
+        _playerInputReader.DisableGameplayInput();
 
         _levelPopulation.Initialize();
 
@@ -67,84 +67,72 @@ public class Game : MonoBehaviour
         _totalProgress = saveData.TotalProgress;
         _rover.InitializeUpgrades(saveData.UpgradeData);
 
-        _onMoneyCollected = OnMoneyCollected;
-    }
-
-    private void Start()
-    {
-        _panelSwitcher.Show(ScreenID.LevelStartScreen);
-    }
-
-    private void OnEnable()
-    {
-        _startGamePanel.StartReqested += OnStartReqested;
-        _hudPanel.PauseRequested += OnPauseRequested;
-
-        _pausePanel.ResumeRequested += OnResumeRequested;
-        _pausePanel.ExitRequested += OnExitRequested;
-        _pausePanel.SettingsRequested += OnSettingsRequested;
-
-        _completePanel.RestartRequested += OnRestartRequested;
-        _completePanel.ExitRequested += OnExitRequested;
-        _completePanel.NextRequested += OnNextRequested;
-
-        _settingsPanel.ReturnRequested += OnReturnRequested;
-
         _roverBase.ResourceDelivered += OnResourceDelivered;
-        _moneyCollector.MoneyCollected += _onMoneyCollected;
+        _moneyCollector.MoneyCollected += OnMoneyCollected;
 
-        _order.Completed += OnOrderComleted;
+        _order.Completed += OnOrderCompleted;
     }
 
-    private void OnDisable()
+    public void Dispose()
     {
-        _startGamePanel.StartReqested -= OnStartReqested;
-        _hudPanel.PauseRequested -= OnPauseRequested;
-
-        _pausePanel.ResumeRequested -= OnResumeRequested;
-        _pausePanel.ExitRequested -= OnExitRequested;
-        _pausePanel.SettingsRequested -= OnSettingsRequested;
-
-        _completePanel.RestartRequested -= OnRestartRequested;
-        _completePanel.ExitRequested -= OnExitRequested;
-        _completePanel.NextRequested -= OnNextRequested;
-
-        _settingsPanel.ReturnRequested += OnReturnRequested;
-
         _roverBase.ResourceDelivered -= OnResourceDelivered;
-        _moneyCollector.MoneyCollected -= _onMoneyCollected;
+        _moneyCollector.MoneyCollected -= OnMoneyCollected;
 
-        _order.Completed -= OnOrderComleted;
+        _order.Completed -= OnOrderCompleted;
     }
 
-    private void OnStartReqested()
+    public void StartOrder()
     {
-        StartOrder();
+        if (State != GameState.WaitingForStart)
+            return;
+
+        BeginOrder();
     }
 
-    private void OnPauseRequested()
+    public void Pause()
     {
-        _panelSwitcher.Show(ScreenID.Pause);
+        if (State != GameState.Running)
+            return;
+
         Time.timeScale = 0f;
+        _playerInputReader.DisableGameplayInput();
+
+        ChangeState(GameState.Paused);
     }
 
-    private void OnResumeRequested()
+    public void Resume()
     {
-        _panelSwitcher.Show(ScreenID.HUD);
+        if (State != GameState.Paused)
+            return;
+
         Time.timeScale = 1f;
+        _playerInputReader.EnableGameplayInput();
+
+        ChangeState(GameState.Running);
     }
 
-    private void OnSettingsRequested()
+    public void Restart()
     {
-        _panelSwitcher.Show(ScreenID.Settings);
+        _levelPopulation.DespawnAll();
+        _baseMoneySpawner.DespawnAll();
+
+        _order.Reset();
+        _rover.ResetState();
+
+        BeginOrder();
     }
 
-    private void OnReturnRequested()
+    public void Next()
     {
-        _panelSwitcher.Show(_panelSwitcher.PreviousScreen);
+        if (State != GameState.Completed)
+            return;
+
+        YG2.InterstitialAdvShow();
+
+        _sceneNavigator.LoadScene(_config.NextSceneID);
     }
 
-    private void OnExitRequested()
+    public void Exit()
     {
         _levelPopulation.DespawnAll();
         _baseMoneySpawner.DespawnAll();
@@ -155,35 +143,17 @@ public class Game : MonoBehaviour
         _sceneNavigator.LoadScene(SceneID.MainMenu);
     }
 
-    private void OnRestartRequested()
-    {
-        _levelPopulation.DespawnAll();
-        _baseMoneySpawner.DespawnAll();
-
-        _order.Reset();
-        _rover.ResetState();
-
-        StartOrder();
-    }
-
-    private void OnNextRequested()
-    {
-        YG2.InterstitialAdvShow();
-
-        _sceneNavigator.LoadScene(_nextSceneID);
-    }
-
-    private void StartOrder()
+    private void BeginOrder()
     {
         _levelPopulation.SpawnInitial();
         _remainingMoneyBonus = 0;
 
         _terrainTrackMask.ClearMask();
-
-        _panelSwitcher.Show(ScreenID.HUD);
         _playerInputReader.EnableGameplayInput();
 
-        Time.timeScale = 1;
+        Time.timeScale = 1f;
+
+        ChangeState(GameState.Running);
     }
 
     private void OnResourceDelivered(int value)
@@ -196,7 +166,7 @@ public class Game : MonoBehaviour
         _wallet.Add(value);
     }
 
-    private void OnOrderComleted()
+    private void OnOrderCompleted()
     {
         _playerInputReader.DisableGameplayInput();
 
@@ -205,15 +175,25 @@ public class Game : MonoBehaviour
 
         YG2.SetLeaderboard("TotalProgress", _totalProgress);
 
-        _completePanel.ShowResult(_remainingMoneyBonus, _totalProgress);
         _wallet.Add(_remainingMoneyBonus);
 
         _saveService.SaveGameData(new(_wallet.Value, _totalProgress, _rover.GetUpgradeData()));
 
         _baseMoneySpawner.DespawnAll();
 
-        _panelSwitcher.Show(ScreenID.LevelComplete);
+        Time.timeScale = 0f;
 
-        Time.timeScale = 0;
+        LevelCompleted?.Invoke(_remainingMoneyBonus, _totalProgress);
+
+        ChangeState(GameState.Completed);
+    }
+
+    private void ChangeState(GameState state)
+    {
+        if (State == state)
+            return;
+
+        State = state;
+        StateChanged?.Invoke(State);
     }
 }

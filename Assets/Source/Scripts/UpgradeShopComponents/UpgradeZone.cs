@@ -1,9 +1,10 @@
 using UnityEngine;
+using Zenject;
 
 [RequireComponent(typeof(Collider))]
 public class UpgradeZone : MonoBehaviour
 {
-    [SerializeField] private UpgradeShop _upgradeShop;
+    [Inject] private UpgradeShop _upgradeShop;
 
     private Collider _collider;
 

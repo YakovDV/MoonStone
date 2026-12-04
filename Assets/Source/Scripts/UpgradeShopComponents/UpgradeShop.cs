@@ -8,8 +8,8 @@ public class UpgradeShop : MonoBehaviour
     [Inject] private Wallet _wallet;
     [Inject] private PanelSwitcher _panelSwitcher;
     [Inject] private PlayerInputReader _playerInputReader;
+    [Inject] private CameraMover _cameraMover;
 
-    [SerializeField] private CameraMover _cameraMover;
     [SerializeField] private Button _closeButton;
 
     [SerializeField] private UpgradeCard[] _upgradeCards;

@@ -16,8 +16,8 @@ MonoBehaviour:
   - MaxResourceTier: 1
     UpgradeCost: 0
   - MaxResourceTier: 2
-    UpgradeCost: 100
+    UpgradeCost: 500
   - MaxResourceTier: 3
-    UpgradeCost: 2000
+    UpgradeCost: 2500
   - MaxResourceTier: 4
-    UpgradeCost: 6000
+    UpgradeCost: 10000

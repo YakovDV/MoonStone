@@ -35,7 +35,7 @@ totalProgress:	прогресс:	progress:	ilerlemek:
 money:	деньги:	money:	para:
 
 IncreaseCrusher	улучшить дробилку	increase crusher	kırıcıyı artır
-damage:	урон:	damage:		zarar: 
+damage:	урон:	damage:	zarar: 
 
 IncreaseContainer	улучшить контейнер	Increase Container	Konteyneri Büyüt
 capacity:	емкость:	capacity:	kapasite:

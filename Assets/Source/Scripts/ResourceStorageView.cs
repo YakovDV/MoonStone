@@ -1,9 +1,10 @@
 using TMPro;
 using UnityEngine;
+using Zenject;
 
 public class ResourceStorageView : MonoBehaviour
 {
-    [SerializeField] private ResourceStorage _storage;
+    [Inject] private ResourceStorage _storage;
     [SerializeField] private TextMeshProUGUI _text;
     [SerializeField] private string _mainText = "Container capacity: ";
     [SerializeField] private char _valuesSeparator = '/';

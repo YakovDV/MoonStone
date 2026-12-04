@@ -22,7 +22,7 @@ public class StartGamePanel : UIPanel
 
     private OrderConfig _config;
 
-    public event Action StartReqested;
+    public event Action StartRequested;
 
     private void OnEnable()
     {
@@ -56,6 +56,6 @@ public class StartGamePanel : UIPanel
 
     private void RequestStart()
     {
-        StartReqested?.Invoke();
+        StartRequested?.Invoke();
     }
 }

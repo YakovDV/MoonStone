@@ -1,8 +1,11 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using Zenject;
 
 public class VirtualStick : MonoBehaviour
 {
+    [Inject] VirtualStickInput _input;
+
     [SerializeField] private float _radius = 100f;
     [SerializeField] private RectTransform _activeZone;
 
@@ -37,7 +40,8 @@ public class VirtualStick : MonoBehaviour
             }
         }
 
-        Value = IsActive ? Vector2.ClampMagnitude((CurrentPosition - Center) / _radius, 1f) : Vector2.zero;
+        Value = Vector2.ClampMagnitude((CurrentPosition - Center) / _radius, 1f);
+        _input.SetInput(Value, IsActive);
     }
 
     private void Release()

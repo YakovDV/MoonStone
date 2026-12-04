@@ -17,29 +17,28 @@ public sealed class ResourceSpawnerDispatcher : MonoBehaviour
         _spawners = _resourceSpawnerLinks.ToDictionary(x => x.Config, x => x.Spawner);
     }
 
-    public void Spawn(ResourceConfig config, Transform spawnZone, int count)
+    public Resource Spawn(ResourceConfig config, Transform spawnZone)
     {
         var spawner = _spawners[config];
 
-        for (int i = 0; i < count; i++)
+        Vector3 spawnPoint = CalculateSpawnPoint(spawnZone);
+
+        Resource resource = spawner.Spawn(spawnPoint);
+        resource.Initialize(config);
+
+        if (resource.TryGetComponent(out ResourceEffector effector))
         {
-            Vector3 spawnPoint = CalculateSpawnPoint(spawnZone);
-
-            Resource resource = spawner.Spawn(spawnPoint);
-            resource.Initialize(config);
-
-            if (resource.TryGetComponent(out ResourceEffector effector))
-            {
-                effector.Initialize(_spatialSFXPlayer);
-            }
-
-            resource.ResourceConsumed += ReturnResource;
-
-            if (resource.TryGetComponent(out Rigidbody rigidbody))
-            {
-                rigidbody.AddExplosionForce(_explosionForce, spawnZone.position, _explosionRadius);
-            }
+            effector.Initialize(_spatialSFXPlayer);
         }
+
+        resource.ResourceConsumed += ReturnResource;
+
+        if (resource.TryGetComponent(out Rigidbody rigidbody))
+        {
+            rigidbody.AddExplosionForce(_explosionForce, spawnZone.position, _explosionRadius);
+        }
+
+        return resource;
     }
 
     public void ReturnAllResources()

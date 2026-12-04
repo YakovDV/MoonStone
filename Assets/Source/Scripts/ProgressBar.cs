@@ -1,28 +1,31 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
+using Zenject;
+using static UnityEngine.Rendering.DebugUI;
 
 [RequireComponent(typeof(Slider))]
 public class ProgressBar : MonoBehaviour
 {
-    [SerializeField] private float _sliderSpeed = 10f;
-
+    [SerializeField] private float _sliderSpeed = 100f;
+    
     private Order _order;
+
     private Slider _slider;
     private Coroutine _smoothSliderCoroutine;
+
+    [Inject]
+    public void Construct(Order order)
+    {
+        _order = order;
+    }
 
     private void Awake()
     {
         _slider = GetComponent<Slider>();
     }
 
-    private void OnDisable()
-    {
-        if (_order != null)
-            _order.ProgressChanged -= OnProgressChanged;
-    }
-
-    public void SetOrder(Order order)
+    public void OnEnable()
     {
         if (_slider == null)
             _slider = GetComponent<Slider>();
@@ -37,8 +40,6 @@ public class ProgressBar : MonoBehaviour
             _slider.gameObject.SetActive(true);
         }
 
-        _order = order;
-
         _slider.maxValue = _order.RequiredValue;
         _slider.minValue = 0f;
 
@@ -48,8 +49,22 @@ public class ProgressBar : MonoBehaviour
         OnProgressChanged(_order.Progress);
     }
 
+    private void OnDisable()
+    {
+        _order.ProgressChanged -= OnProgressChanged;
+
+        if (_smoothSliderCoroutine != null)
+        {
+            StopCoroutine(_smoothSliderCoroutine);
+            _smoothSliderCoroutine = null;
+        }
+    }
+
     private void OnProgressChanged(float mass)
     {
+        if (Mathf.Approximately(_slider.value, mass))
+            return;
+
         if (_smoothSliderCoroutine != null)
         {
             StopCoroutine(_smoothSliderCoroutine);

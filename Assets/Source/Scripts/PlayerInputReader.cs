@@ -1,8 +1,10 @@
+using System;
 using UnityEngine;
+using Zenject;
 
-public class PlayerInputReader : MonoBehaviour
+public class PlayerInputReader : IInitializable, IDisposable
 {
-    [SerializeField] private VirtualStick _virtualStick;
+    [Inject] private VirtualStickInput _virtualStick;
 
     public Vector2 Move => GetMove();
     public bool IsPausePressed => _controls.System.Pause.WasPressedThisFrame();
@@ -11,30 +13,26 @@ public class PlayerInputReader : MonoBehaviour
 
     private Controls _controls;
 
-    private void Awake()
+    public PlayerInputReader(VirtualStickInput virtualStick)
     {
+        _virtualStick = virtualStick;
         _controls = new Controls();
     }
 
-    private void OnEnable()
+    public void Initialize()
     {
-        EnableGameplayInput();
         _controls.System.Enable();
-
-        _isMoveEnabled = true;
     }
 
-    private void OnDisable()
+    public void Dispose()
     {
         _controls.Player.Disable();
         _controls.System.Disable();
 
         _isMoveEnabled = false;
-    }
 
-    private void OnDestroy()
-    {
         _controls.Dispose();
+
     }
 
     public Vector2 GetMove()

@@ -17,3 +17,4 @@ MonoBehaviour:
   Name: Test
   DescriptionKey: order1description
   ObjectiveKey: order1objective
+  NextSceneID: 2
