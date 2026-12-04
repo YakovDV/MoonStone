@@ -2,12 +2,14 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using Zenject;
 
 public class DepositSpawnDispatcher : MonoBehaviour
 {
+    [Inject] private List<DepositSpawnZone> _spawnZones;
     [SerializeField] private DepositSpawnerLink[] _depositSpawnerLinks;
     [SerializeField] private ResourceSpawnerDispatcher _resourceSpawnerDispatcher;
-    [SerializeField] private DepositSpawnZone[] _spawnZones;
+    [SerializeField] private float _spawnZoneSizeModificator = 0.8f;
 
     private Dictionary<DepositConfig, UniversalSpawner<Deposit>> _spawners;
 
@@ -18,27 +20,18 @@ public class DepositSpawnDispatcher : MonoBehaviour
         _spawners = _depositSpawnerLinks.ToDictionary(x => x.Config, x => x.Spawner);
     }
 
-    public void SpawnInitial()
-    {
-        for (int i = 0; i < _spawnZones.Length; i++)
-        {
-            Spawn(_spawnZones[i].DepositConfig, _spawnZones[i].Zone, _spawnZones[i].DepositCount);
-        }
-    }
-
-    public void Spawn(DepositConfig config, BoxCollider spawnZone, int count)
+    public Deposit Spawn(DepositConfig config, Transform spawnZone)
     {
         var spawner = _spawners[config];
 
-        for (int i = 0; i < count; i++)
-        {
-            Vector3 spawnPoint = CalculateSpawnPoint(spawnZone);
+        Vector3 spawnPoint = CalculateSpawnPoint(spawnZone);
 
-            Deposit deposit = spawner.Spawn(spawnPoint);
-            deposit.Initialize(config, _resourceSpawnerDispatcher);
+        Deposit deposit = spawner.Spawn(spawnPoint);
+        deposit.Initialize(config, _resourceSpawnerDispatcher);
 
-            deposit.Destroyed += OnDepositDestroyed;
-        }
+        deposit.Destroyed += ReturnDeposit;
+
+        return deposit;
     }
 
     public void DespawnAll()
@@ -50,11 +43,11 @@ public class DepositSpawnDispatcher : MonoBehaviour
         }
     }
 
-    private Vector3 CalculateSpawnPoint(BoxCollider zone)
+    private Vector3 CalculateSpawnPoint(Transform spawnZone)
     {
-        Vector3 point = new(UnityEngine.Random.Range(-zone.size.x * 0.5f, zone.size.x * 0.5f), 0f, UnityEngine.Random.Range(-zone.size.z * 0.5f, zone.size.z * 0.5f));
+        Vector3 point = new(UnityEngine.Random.Range(-_spawnZoneSizeModificator, _spawnZoneSizeModificator), 0f, UnityEngine.Random.Range(-_spawnZoneSizeModificator, _spawnZoneSizeModificator));
 
-        return zone.transform.TransformPoint(point);
+        return spawnZone.TransformPoint(point);
     }
 
     public void OnDepositDestroyed(Deposit deposit)

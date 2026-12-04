@@ -8,11 +8,15 @@ public class LevelPopulation : MonoBehaviour
     [SerializeField] private DepositSpawnDispatcher _depositSpawnDispatcher;
 
     [Inject] List<ResourceScatterZone> _resourceScatterZones;
+    [Inject] List<DepositSpawnZone> _depositSpawnZones;
 
     public void Initialize()
     {
         foreach (ResourceScatterZone zone in _resourceScatterZones)
             zone.Initialize(_resourceSpawnerDispatcher);
+
+        foreach(DepositSpawnZone zone in _depositSpawnZones)
+            zone.Initialize(_depositSpawnDispatcher);
     }
 
     public void SpawnInitial()
@@ -20,7 +24,8 @@ public class LevelPopulation : MonoBehaviour
         foreach(ResourceScatterZone zone in _resourceScatterZones)
             zone.SpawnResources();
 
-        _depositSpawnDispatcher.SpawnInitial();
+        foreach (DepositSpawnZone zone in _depositSpawnZones)
+            zone.SpawnDeposits();
     }
 
     public void DespawnAll()
