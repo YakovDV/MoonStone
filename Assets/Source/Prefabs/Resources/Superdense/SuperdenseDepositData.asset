@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: SuperdenseDepositData
   m_EditorClassIdentifier: 
   _tier: 3
-  _minIntegrity: 1000
-  _maxIntegrity: 2000
+  _minIntegrity: 1500
+  _maxIntegrity: 3000
   _drops:
   - _resource: {fileID: 11400000, guid: f31c722179e0c7243bec5f9d5a8e1a8e, type: 2}
     _chance: 0.8

@@ -6,9 +6,19 @@ public sealed class ResourceSpawnerDispatcher : MonoBehaviour
 {
     [SerializeField] private SpatialSFXPlayer _spatialSFXPlayer;
     [SerializeField] private ResourceSpawnerLink[] _resourceSpawnerLinks;
+
+    [Header("Fragment Spawn")]
+    [SerializeField, Min(0f)] private float _fragmentHeightOffset = 1.5f;
     [SerializeField] private float _explosionForce = 20f;
     [SerializeField] private float _explosionRadius = 10f;
+
+    [Header("Spawn Area")]
     [SerializeField] private float _spawnZoneSizeModificator = 0.8f;
+
+    [Header("Ground Detection")]
+    [SerializeField] private LayerMask _groundMask;
+    [SerializeField] private float _raycastHeight = 20f;
+    [SerializeField, Min(0f)] private float _groundClearance = 0.2f;
 
     private Dictionary<ResourceConfig, UniversalSpawner<Resource>> _spawners;
 
@@ -17,14 +27,24 @@ public sealed class ResourceSpawnerDispatcher : MonoBehaviour
         _spawners = _resourceSpawnerLinks.ToDictionary(x => x.Config, x => x.Spawner);
     }
 
-    public Resource Spawn(ResourceConfig config, Transform spawnZone)
+    public Resource Spawn(ResourceConfig config, Transform spawnZone, ResourceSpawnType spawnType)
     {
         var spawner = _spawners[config];
 
         Vector3 spawnPoint = CalculateSpawnPoint(spawnZone);
 
         Resource resource = spawner.Spawn(spawnPoint);
-        resource.Initialize(config);
+
+        float offset = resource.GroundOffset + _groundClearance;
+
+        bool isScatter = spawnType == ResourceSpawnType.Scatter;
+
+        if (isScatter == false)
+            offset += _fragmentHeightOffset;
+
+        resource.transform.position = spawnPoint + Vector3.up * offset;
+
+        resource.Initialize(config, isScatter);
 
         if (resource.TryGetComponent(out ResourceEffector effector))
         {
@@ -33,7 +53,7 @@ public sealed class ResourceSpawnerDispatcher : MonoBehaviour
 
         resource.ResourceConsumed += ReturnResource;
 
-        if (resource.TryGetComponent(out Rigidbody rigidbody))
+        if (isScatter == false && resource.TryGetComponent(out Rigidbody rigidbody))
         {
             rigidbody.AddExplosionForce(_explosionForce, spawnZone.position, _explosionRadius);
         }
@@ -46,7 +66,7 @@ public sealed class ResourceSpawnerDispatcher : MonoBehaviour
         foreach (var link in _resourceSpawnerLinks)
         {
             var spawner = link.Spawner;
-            spawner.ForEachActive(resource => ReturnResource(resource));
+            spawner.ForEachActive(ReturnResource);
         }
     }
 
@@ -54,7 +74,16 @@ public sealed class ResourceSpawnerDispatcher : MonoBehaviour
     {
         Vector3 point = new(Random.Range(-_spawnZoneSizeModificator, _spawnZoneSizeModificator), 0f, Random.Range(-_spawnZoneSizeModificator, _spawnZoneSizeModificator));
 
-        return spawnZone.TransformPoint(point);
+        point = spawnZone.TransformPoint(point);
+
+        Vector3 origin = point + Vector3.up * _raycastHeight;
+
+        if (Physics.Raycast(origin, Vector3.down, out RaycastHit hit, _raycastHeight * 2f, _groundMask, QueryTriggerInteraction.Ignore))
+        {
+            point = hit.point;
+        }
+
+        return point;
     }
 
     private void ReturnResource(Resource resource)
@@ -66,4 +95,10 @@ public sealed class ResourceSpawnerDispatcher : MonoBehaviour
 
         _spawners[config].Despawn(resource);
     }
+}
+
+public enum ResourceSpawnType
+{
+    Scatter,
+    Fragment
 }

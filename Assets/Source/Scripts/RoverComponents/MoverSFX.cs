@@ -6,7 +6,9 @@ public class MoverSFX : MonoBehaviour
 {
     [SerializeField] private PlayerMover _playerMover;
     [SerializeField] private AudioSource _audioSource;
+    [SerializeField] private AudioSource _startMoving;
     [SerializeField] private float _fadeTime = 0.5f;
+    [SerializeField] private float _maxVolume = 0.8f;
 
     private bool _wasMoving;
 
@@ -16,6 +18,7 @@ public class MoverSFX : MonoBehaviour
     private void Awake()
     {
         _stopSFX = _audioSource.Stop;
+        _startMoving.volume = _maxVolume;
     }
 
     private void Update()
@@ -35,13 +38,15 @@ public class MoverSFX : MonoBehaviour
 
         if (isMoving)
         {
+            _startMoving.Play();
+
             if (_audioSource.isPlaying == false)
             {
                 _audioSource.volume = 0f;
                 _audioSource.Play();
             }
 
-            VolumeCoroutine = StartCoroutine(FadeVolume(_audioSource.volume, 1f, null));
+            VolumeCoroutine = StartCoroutine(FadeVolume(_audioSource.volume, _maxVolume, null));
         }
         else
         {

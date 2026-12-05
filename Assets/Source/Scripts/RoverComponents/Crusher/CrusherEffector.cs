@@ -4,42 +4,39 @@ using UnityEngine;
 
 public sealed class CrusherEffector : MonoBehaviour
 {
-    [SerializeField] private ParticleSystem[] _effects;
+    [Header ("SFX")]
     [SerializeField] private AudioSource _audioEffect;
+    [SerializeField, Range(0f, 1f)] private float _maxVolume = 0.8f;
     [SerializeField] private float _fadeTime = 0.5f;
 
-    private ParticleSystem _current;
+    [Header("Particles")]
+    [SerializeField] private ParticleSystem _mainDustEffect;
+    [SerializeField] private ParticleSystem _additionalDustEffect;
+    [SerializeField] private ParticleSystem _fragmentEffect;
+    [SerializeField] private CrusherEffectSettings[] _effectSettings;
+
     private Coroutine VolumeCoroutine;
 
     public void Play(int tier)
     {
         int index = tier - 1;
 
-        if (index < 0 || index >= _effects.Length)
+        if (index < 0 || index >= _effectSettings.Length)
         {
             Stop();
             return;
         }
 
-        ParticleSystem effect = _effects[index];
+        ApplySettings(_effectSettings[index]);
 
-        if (_current == effect)
-            return;
+        _mainDustEffect.Play(true);
 
-        Stop();
-
-        _current = effect;
-        _current.Play();
         PlaySFX();
     }
 
     public void Stop()
     {
-        if (_current == null)
-            return;
-
-        _current.Stop(true, ParticleSystemStopBehavior.StopEmitting);
-        _current = null;
+        _mainDustEffect.Stop(true, ParticleSystemStopBehavior.StopEmitting);
 
         StopSFX();
     }
@@ -58,7 +55,7 @@ public sealed class CrusherEffector : MonoBehaviour
             _audioEffect.Play();
         }
 
-        VolumeCoroutine = StartCoroutine(FadeVolume(_audioEffect.volume, 1f, null));
+        VolumeCoroutine = StartCoroutine(FadeVolume(_audioEffect.volume, _maxVolume, null));
     }
 
     private void StopSFX()
@@ -70,6 +67,21 @@ public sealed class CrusherEffector : MonoBehaviour
         }
 
         VolumeCoroutine = StartCoroutine(FadeVolume(_audioEffect.volume, 0f, _audioEffect.Stop));
+    }
+
+    private void ApplySettings(CrusherEffectSettings settings)
+    {
+        var mainDustMain = _mainDustEffect.main;
+        mainDustMain.startColor = settings.MainDustColor;
+
+        var additionalDustMain = _additionalDustEffect.main;
+        additionalDustMain.startColor = settings.AdditionalDustColor;
+
+        var fragmentMain = _fragmentEffect.main;
+        fragmentMain.startColor = settings.FragmentColor;
+
+        var fragmentTrails = _fragmentEffect.trails;
+        fragmentTrails.enabled = settings.IsTrailsEnabled;
     }
 
     private IEnumerator FadeVolume(float startVolume, float targetVolume, Action action)
@@ -91,4 +103,13 @@ public sealed class CrusherEffector : MonoBehaviour
 
         _audioEffect.volume = targetVolume;
     }
+}
+
+[Serializable]
+public class CrusherEffectSettings
+{
+    public ParticleSystem.MinMaxGradient MainDustColor;
+    public ParticleSystem.MinMaxGradient AdditionalDustColor;
+    public ParticleSystem.MinMaxGradient FragmentColor;
+    public bool IsTrailsEnabled;
 }

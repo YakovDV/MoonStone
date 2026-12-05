@@ -87,7 +87,7 @@ public class ResourceScatterZone : MonoBehaviour
 
     private void SpawnResource(ResourceConfig config)
     {
-        Resource resource = _resourceSpawnerDispatcher.Spawn(config, transform);
+        Resource resource = _resourceSpawnerDispatcher.Spawn(config, transform, ResourceSpawnType.Scatter);
 
         if (_renewable == false)
             return;

@@ -6,6 +6,8 @@ public class Resource : MonoBehaviour, IAttractable, IResource
 {
     [SerializeField] private GameObject[] _visualVariants;
     [SerializeField] private float _attractionSpeed = 10f;
+    [SerializeField] private ResourceSpawnAnimator _spawnAnimator;
+    [SerializeField] private BoxCollider _physicsCollider;
 
     private Rigidbody _rigidbody;
     private ResourceConfig _config;
@@ -13,6 +15,16 @@ public class Resource : MonoBehaviour, IAttractable, IResource
 
     public ResourceConfig Config => _config;
     public event Action<Resource> ResourceConsumed;
+    public float GroundOffset
+    {
+        get
+        {
+            float halfHeight = _physicsCollider.size.y * Mathf.Abs(_physicsCollider.transform.lossyScale.y) * 0.5f;
+            float centerY = _physicsCollider.transform.TransformPoint(_physicsCollider.center).y;
+
+            return transform.position.y - centerY + halfHeight;
+        }
+    }
 
     private void Awake()
     {
@@ -48,7 +60,7 @@ public class Resource : MonoBehaviour, IAttractable, IResource
         }
     }
 
-    public void Initialize(ResourceConfig config)
+    public void Initialize(ResourceConfig config, bool animateSpawn = false)
     {
         _config = config;
 
@@ -56,6 +68,9 @@ public class Resource : MonoBehaviour, IAttractable, IResource
 
         for (int i = 0; i < _visualVariants.Length; i++)
             _visualVariants[i].SetActive(i == index);
+
+        if (animateSpawn == true && _spawnAnimator != null)
+            _spawnAnimator.Play(_visualVariants[index].transform);
     }
 
     public void SetTarget(Transform target)
@@ -70,6 +85,9 @@ public class Resource : MonoBehaviour, IAttractable, IResource
 
     public void ResetState()
     {
+        if (_spawnAnimator != null)
+            _spawnAnimator.ResetState();
+
         _config = null;
         _target = null;
 

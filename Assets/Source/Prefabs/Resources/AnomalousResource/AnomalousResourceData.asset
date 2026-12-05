@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: AnomalousResourceData
   m_EditorClassIdentifier: 
   _id: 3
-  _value: 5000
+  _value: 1000
   _mass: 200
   _tier: 4

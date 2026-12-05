@@ -149,6 +149,7 @@ GameObject:
   - component: {fileID: 7971817306711787785}
   - component: {fileID: 2102825211434623944}
   - component: {fileID: 2920948836743819532}
+  - component: {fileID: -6004704253131622520}
   m_Layer: 11
   m_Name: CommonStoneResource
   m_TagString: Untagged
@@ -238,6 +239,8 @@ MonoBehaviour:
   - {fileID: 6767173571385504112}
   - {fileID: 6586930518743139161}
   _attractionSpeed: 15
+  _spawnAnimator: {fileID: -6004704253131622520}
+  _physicsCollider: {fileID: 6221357182960474247}
 --- !u!114 &2920948836743819532
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -256,6 +259,19 @@ MonoBehaviour:
     _pitch: 1
     _randomizePitch: 1
     _pitchRange: {x: 0.9, y: 1.1}
+--- !u!114 &-6004704253131622520
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1649951129906400579}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4990ed2b93005cd4bb162542df4f855a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _duration: 0.6
 --- !u!1 &3497217059478112954
 GameObject:
   m_ObjectHideFlags: 0

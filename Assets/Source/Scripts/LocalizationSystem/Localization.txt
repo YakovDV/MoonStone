@@ -34,6 +34,8 @@ totalProgress:	прогресс:	progress:	ilerlemek:
 
 money:	деньги:	money:	para:
 
+upgrade	улучшение	upgrade	güncelleme
+
 IncreaseCrusher	улучшить дробилку	increase crusher	kırıcıyı artır
 damage:	урон:	damage:	zarar: 
 

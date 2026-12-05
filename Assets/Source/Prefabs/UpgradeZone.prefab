@@ -283,7 +283,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 606454f079b0c5c45bdeb98b644a8fd4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _upgradeShop: {fileID: 0}
 --- !u!54 &3644136873709560074
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -322,6 +321,7 @@ GameObject:
   - component: {fileID: 7717107392669258373}
   - component: {fileID: 403347827320458338}
   - component: {fileID: 7964645370981957162}
+  - component: {fileID: 280148013177237548}
   m_Layer: 12
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -446,6 +446,19 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &280148013177237548
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6563995967504869120}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a04f2e0c72a0c047b870003779c2858, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _key: upgrade
 --- !u!1 &8167770216974127721
 GameObject:
   m_ObjectHideFlags: 0

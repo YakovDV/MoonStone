@@ -7,14 +7,14 @@ public class YGRewardedAd : MonoBehaviour
     private const string RewardId = "Currency";
 
     [SerializeField] private YGRewardedAdView _ygRewardedAdView;
-    [SerializeField] private int _rewardAmount = 500;
     [Inject] private Wallet _wallet;
+    [Inject] private OrderConfig _orderConfig;
 
     private bool _isRewardAvailable = true;
 
     private void Start()
     {
-        _ygRewardedAdView.SetAmount(_rewardAmount);
+        _ygRewardedAdView.SetAmount(_orderConfig.RewardedAdValue);
     }
 
     private void OnEnable()
@@ -42,7 +42,7 @@ public class YGRewardedAd : MonoBehaviour
 
     private void GiveReward()
     {
-        _wallet.Add(_rewardAmount);
+        _wallet.Add(_orderConfig.RewardedAdValue);
     }
 
     private void OnRewardedAdFinished()

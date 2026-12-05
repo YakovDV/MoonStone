@@ -2,11 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
-using Zenject;
 
 public class DepositSpawnDispatcher : MonoBehaviour
 {
-    [Inject] private List<DepositSpawnZone> _spawnZones;
     [SerializeField] private DepositSpawnerLink[] _depositSpawnerLinks;
     [SerializeField] private ResourceSpawnerDispatcher _resourceSpawnerDispatcher;
     [SerializeField] private float _spawnZoneSizeModificator = 0.8f;
@@ -29,7 +27,7 @@ public class DepositSpawnDispatcher : MonoBehaviour
         Deposit deposit = spawner.Spawn(spawnPoint);
         deposit.Initialize(config, _resourceSpawnerDispatcher);
 
-        deposit.Destroyed += ReturnDeposit;
+        deposit.Destroyed += OnDepositDestroyed;
 
         return deposit;
     }
@@ -39,7 +37,7 @@ public class DepositSpawnDispatcher : MonoBehaviour
         foreach (var link in _depositSpawnerLinks)
         {
             var spawner = link.Spawner;
-            spawner.ForEachActive(deposit => ReturnDeposit(deposit));
+            spawner.ForEachActive(ReturnDeposit);
         }
     }
 
@@ -50,9 +48,9 @@ public class DepositSpawnDispatcher : MonoBehaviour
         return spawnZone.TransformPoint(point);
     }
 
-    public void OnDepositDestroyed(Deposit deposit)
+    private void OnDepositDestroyed(Deposit deposit)
     {
-        DepositDestroyedAtPoint.Invoke(deposit.transform.position);
+        DepositDestroyedAtPoint?.Invoke(deposit.transform.position);
         ReturnDeposit(deposit);
     }
 

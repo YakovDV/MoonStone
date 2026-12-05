@@ -73,7 +73,7 @@ public class Deposit : MonoBehaviour, IMineable
             int amount = UnityEngine.Random.Range(drop.MinAmount, drop.MaxAmount + 1);
 
             for (int i = 0; i < amount; i++)
-                _resourceSpawnDispatcher.Spawn(drop.Resource, transform);
+                _resourceSpawnDispatcher.Spawn(drop.Resource, transform, ResourceSpawnType.Fragment);
         }
     }
 }

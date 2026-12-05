@@ -8,5 +8,6 @@ public class OrderConfig : ScriptableObject
     public string Name;
     public string DescriptionKey;
     public string ObjectiveKey;
+    public int RewardedAdValue;
     public SceneID NextSceneID;
 }

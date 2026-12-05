@@ -17,7 +17,7 @@ MonoBehaviour:
   _maxIntegrity: 1000
   _drops:
   - _resource: {fileID: 11400000, guid: f31c722179e0c7243bec5f9d5a8e1a8e, type: 2}
-    _chance: 0.9
+    _chance: 1
     _minAmount: 5
     _maxAmount: 10
   - _resource: {fileID: 11400000, guid: 76dffbdd60d75044aa5a2c55868b03e3, type: 2}

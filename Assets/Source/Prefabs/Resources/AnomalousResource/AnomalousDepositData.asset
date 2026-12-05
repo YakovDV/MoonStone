@@ -13,14 +13,14 @@ MonoBehaviour:
   m_Name: AnomalousDepositData
   m_EditorClassIdentifier: 
   _tier: 4
-  _minIntegrity: 3000
-  _maxIntegrity: 10000
+  _minIntegrity: 4000
+  _maxIntegrity: 9000
   _drops:
   - _resource: {fileID: 11400000, guid: ed265832e17f17448a14d95668e21ca1, type: 2}
     _chance: 1
     _minAmount: 3
     _maxAmount: 8
-  - _resource: {fileID: 11400000, guid: 47150f813b233d24c9910979101d10c6, type: 2}
+  - _resource: {fileID: 11400000, guid: 0adf6c4a1d2745840917693f32a7c2ba, type: 2}
     _chance: 0.5
     _minAmount: 1
     _maxAmount: 3

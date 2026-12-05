@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: SuperdenseResData
   m_EditorClassIdentifier: 
   _id: 2
-  _value: 1000
+  _value: 200
   _mass: 100
   _tier: 3

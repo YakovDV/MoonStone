@@ -431,6 +431,7 @@ GameObject:
   - component: {fileID: 665259300094817399}
   - component: {fileID: 5673172563804750730}
   - component: {fileID: 5022891988334837739}
+  - component: {fileID: 4913422838212296720}
   m_Layer: 11
   m_Name: HeavyResource
   m_TagString: Untagged
@@ -520,6 +521,21 @@ MonoBehaviour:
   - {fileID: 1023157813564698733}
   - {fileID: 680909548784181036}
   _attractionSpeed: 10
+  _spawnAnimator: {fileID: 4913422838212296720}
+  _physicsCollider: {fileID: 3940413243058835127}
+--- !u!114 &4913422838212296720
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5993802115678528213}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4990ed2b93005cd4bb162542df4f855a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _duration: 0.6
 --- !u!1 &7977513953005790459
 GameObject:
   m_ObjectHideFlags: 0
