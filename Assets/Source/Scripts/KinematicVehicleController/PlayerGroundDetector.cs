@@ -11,7 +11,28 @@ public sealed class PlayerGroundDetector : MonoBehaviour
     [SerializeField] private LayerMask _groundMask;
     [SerializeField] private bool _drawDebug = false;
 
+    [Header("Gizmos")]
+    [SerializeField] private bool _drawGizmos = false;
+    [SerializeField] private float _probesGizmosRadius = 0.5f;
+    [SerializeField] private Color _probesGizmosColor = Color.yellow;
+
     private readonly Vector3[] _hitPoints = new Vector3[RaysCount];
+
+    private void OnDrawGizmosSelected()
+    {
+        if (_drawGizmos == false)
+            return;
+
+        Matrix4x4 pervMatrix = Gizmos.matrix;
+
+        Gizmos.matrix = Matrix4x4.TRS(transform.position, transform.rotation, Vector3.one);
+        Gizmos.color = _probesGizmosColor;
+
+        for (int i = 0; i < _rayOrigins.Length; i++)
+            Gizmos.DrawSphere(_rayOrigins[i], _probesGizmosRadius);
+
+        Gizmos.matrix = pervMatrix;
+    }
 
     public GroundInfo Detect(Vector3 position, Quaternion rotation, Vector3 direction)
     {
@@ -24,30 +45,12 @@ public sealed class PlayerGroundDetector : MonoBehaviour
         direction.Normalize();
 
         Vector3 up = -direction;
-        Vector3 planarForward = Vector3.ProjectOnPlane(rotation * Vector3.forward, up);
-
-        if (planarForward.sqrMagnitude < MinimumMagnitude)
-            return default;
-
-        Quaternion planarRotation = Quaternion.LookRotation(planarForward.normalized, up);
-
-        Vector3 bodyNormal = rotation * Vector3.up;
-
-        float verticalAlignment = Vector3.Dot(bodyNormal, up);
-
-        if (Mathf.Abs(verticalAlignment) < MinimumMagnitude)
-            return default;
 
         float offset = 0f;
 
         for (int i = 0; i < _rayOrigins.Length; i++)
         {
-            Vector3 planarOffset = planarRotation * _rayOrigins[i];
-            Vector3 lateralOffset = Vector3.ProjectOnPlane(planarOffset, up);
-
-            float probeHeight = (_rayOrigins[i].y - Vector3.Dot(bodyNormal, lateralOffset)) / verticalAlignment;
-
-            Vector3 probePoint = position + lateralOffset + up * probeHeight;
+            Vector3 probePoint = position + rotation * _rayOrigins[i];
             Vector3 rayOrigin = probePoint + up * _rayStartHeight;
 
             if (_drawDebug == true)

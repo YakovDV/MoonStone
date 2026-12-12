@@ -30,7 +30,7 @@ public class PlayerMover : MonoBehaviour
 
     private void Start()
     {
-        _headingRotation = GetPlanarRotation(transform.rotation);
+        _headingRotation = GetResolvedHeading(transform.rotation, Quaternion.identity);
 
         _resetPosotion = transform.position;
         _resetRotation = transform.rotation;
@@ -52,6 +52,15 @@ public class PlayerMover : MonoBehaviour
     public void ResetPosition()
     {
         transform.SetPositionAndRotation(_resetPosotion, _resetRotation);
+
+        _headingRotation = GetResolvedHeading(_resetRotation, Quaternion.identity);
+
+        _slideVelocity = Vector3.zero;
+
+        Velocity = Vector3.zero;
+        Speed = 0f;
+
+        IsGrounded = _groundDetector.Detect(_resetPosotion, _resetRotation, Vector3.down).IsGrounded;
     }
 
     private void Move(Vector2 input, float deltaTime)
@@ -88,16 +97,13 @@ public class PlayerMover : MonoBehaviour
             return;
         }
 
-        CollisionPose collisionPose = _collisionSolver.ResolvePose(currentPosition, _headingRotation, desiredHeading, desiredVelocity * deltaTime);
-
-        if (TryGetGroundPose(collisionPose.Position, currentRotation, collisionPose.Heading, currentGround, deltaTime, out Vector3 desiredPosition, out Quaternion desiredRotation, out GroundInfo desiredGround) == false)
+        if (TryResolveGroundPose(currentPosition, currentRotation, desiredHeading, desiredVelocity * deltaTime, currentGround, deltaTime, out CollisionPose collisionPose, out GroundInfo desiredGround, out Vector3 requestedDisplacement) == false)
         {
             ApplyRotationOnly(currentPosition, currentRotation, currentGround, desiredHeading, deltaTime);
 
             return;
         }
 
-        Vector3 finalRequestedVelocity = desiredVelocity;
         Vector3 finalSlideVelocity = candidateSlideVelocity;
 
         if (IsSteep(desiredGround.Normal))
@@ -111,25 +117,22 @@ public class PlayerMover : MonoBehaviour
 
             if ((slopeVelocity - desiredVelocity).sqrMagnitude > MinimumMagnitude)
             {
-                collisionPose = _collisionSolver.ResolvePose(currentPosition, _headingRotation, desiredHeading, slopeVelocity * deltaTime);
-
-                if (TryGetGroundPose(collisionPose.Position, currentRotation, collisionPose.Heading, currentGround, deltaTime, out desiredPosition, out desiredRotation, out desiredGround) == false)
+                if (TryResolveGroundPose(currentPosition, currentRotation, desiredHeading, slopeVelocity * deltaTime, currentGround, deltaTime, out collisionPose, out desiredGround, out requestedDisplacement) == false)
                 {
                     ApplyRotationOnly(currentPosition, currentRotation, currentGround, desiredHeading, deltaTime);
 
                     return;
                 }
 
-                finalRequestedVelocity = slopeVelocity;
                 finalSlideVelocity = slopeSlideVelocity;
             }
         }
 
-        transform.SetPositionAndRotation(desiredPosition, desiredRotation);
+        transform.SetPositionAndRotation(collisionPose.Position, collisionPose.Rotation);
 
-        _headingRotation = collisionPose.Heading;
+        _headingRotation = GetResolvedHeading(collisionPose.Rotation, _headingRotation);
 
-        Velocity = (desiredPosition - currentPosition) / deltaTime;
+        Velocity = (collisionPose.Position - currentPosition) / deltaTime;
 
         Speed = collisionPose.Movement.magnitude / deltaTime;
 
@@ -137,9 +140,10 @@ public class PlayerMover : MonoBehaviour
 
         if (IsSteep(desiredGround.Normal))
         {
+            Vector3 requestedVelocity = requestedDisplacement / deltaTime;
             Vector3 resolvedVelocity = collisionPose.Movement / deltaTime;
 
-            _slideVelocity = ResolveSlideVelocity(finalSlideVelocity, finalRequestedVelocity, resolvedVelocity, desiredGround.Normal);
+            _slideVelocity = ResolveSlideVelocity(finalSlideVelocity, requestedVelocity, resolvedVelocity, desiredGround.Normal);
         }
         else
         {
@@ -284,35 +288,19 @@ public class PlayerMover : MonoBehaviour
 
     private void ApplyRotationOnly(Vector3 currentPosition, Quaternion currentRotation, GroundInfo currentGround, Quaternion desiredHeading, float deltaTime)
     {
-        CollisionPose collisionPose = _collisionSolver.ResolvePose(currentPosition, _headingRotation, desiredHeading, Vector3.zero);
-
-        if (TryGetGroundPose(collisionPose.Position, currentRotation, collisionPose.Heading, currentGround, deltaTime, out Vector3 position, out Quaternion rotation, out _) == false)
+        if (TryResolveGroundPose(currentPosition, currentRotation, desiredHeading, Vector3.zero, currentGround, deltaTime, out CollisionPose collisionPose, out _, out _) == false)
         {
-            ApplyGroundPose(currentPosition, currentRotation, _headingRotation, currentGround, deltaTime);
-
-            return;
+            if (TryResolveGroundPose(currentPosition, currentRotation, _headingRotation, Vector3.zero, currentGround, deltaTime, out collisionPose, out _, out _) == false)
+            {
+                return;
+            }
         }
 
-        transform.SetPositionAndRotation(position, rotation);
+        transform.SetPositionAndRotation(collisionPose.Position, collisionPose.Rotation);
 
-        _headingRotation = collisionPose.Heading;
+        _headingRotation = GetResolvedHeading(collisionPose.Rotation, _headingRotation);
 
-        Velocity = (position - currentPosition) / deltaTime;
-    }
-
-    private void ApplyGroundPose(Vector3 position, Quaternion rotation, Quaternion planarRotation, GroundInfo ground, float deltaTime)
-    {
-        Quaternion targetRotation = GetGroundRotation(planarRotation, ground.Normal);
-        Quaternion desiredRotation = Quaternion.RotateTowards(rotation, targetRotation, _rotationSpeed * deltaTime);
-
-        GroundInfo desiredGround = _groundDetector.Detect(position, desiredRotation, Vector3.down);
-
-        if (desiredGround.IsGrounded == false)
-            return;
-
-        Vector3 desiredPosition = position + Vector3.down * desiredGround.Offset;
-
-        transform.SetPositionAndRotation(desiredPosition, desiredRotation);
+        Velocity = (collisionPose.Position - currentPosition) / deltaTime;
     }
 
     private Quaternion GetGroundRotation(Quaternion planarRotation, Vector3 groundNormal)
@@ -333,5 +321,46 @@ public class PlayerMover : MonoBehaviour
             return Quaternion.identity;
 
         return Quaternion.LookRotation(forward.normalized, Vector3.up);
+    }
+
+    private bool TryResolveGroundPose(Vector3 currentPosition, Quaternion currentRotation, Quaternion desiredHeading, Vector3 displacement, GroundInfo referenceGround, float deltaTime, out CollisionPose collisionPose, out GroundInfo ground, out Vector3 requestedDisplacement)
+    {
+        Vector3 candidatePosition = currentPosition + displacement;
+
+        if (TryGetGroundPose(candidatePosition, currentRotation, desiredHeading, referenceGround, deltaTime, out Vector3 desiredPosition, out Quaternion desiredRotation, out ground) == false)
+        {
+            collisionPose = default;
+            requestedDisplacement = Vector3.zero;
+
+            return false;
+        }
+
+        requestedDisplacement = desiredPosition - currentPosition;
+
+        collisionPose = _collisionSolver.ResolvePose(currentPosition, currentRotation, desiredRotation, requestedDisplacement);
+
+        ground = _groundDetector.Detect(collisionPose.Position, collisionPose.Rotation, Vector3.down);
+
+        return ground.IsGrounded;
+    }
+
+    private Quaternion GetResolvedHeading(Quaternion rotation, Quaternion fallback)
+    {
+        Vector3 forward = rotation * Vector3.forward;
+        Vector3 up = rotation * Vector3.up;
+
+        float verticalAlignment = Vector3.Dot(up, Vector3.up);
+
+        if (Mathf.Abs(verticalAlignment) < MinimumMagnitude)
+            return fallback;
+
+        Vector3 heading = forward - up * (Vector3.Dot(forward, Vector3.up) / verticalAlignment);
+
+        heading.y = 0f;
+
+        if (heading.sqrMagnitude < MinimumMagnitude)
+            return fallback;
+
+        return Quaternion.LookRotation(heading.normalized, Vector3.up);
     }
 }

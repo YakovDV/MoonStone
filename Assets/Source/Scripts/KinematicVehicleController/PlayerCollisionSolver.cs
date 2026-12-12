@@ -85,32 +85,27 @@ public sealed class PlayerCollisionSolver : MonoBehaviour
 
         for (int i = 0; i < _movementIterations; i++)
         {
-            Vector3 planarRemaining = Vector3.ProjectOnPlane(remaining, Vector3.up);
+            float distance = remaining.magnitude;
 
-            float planarDistance = planarRemaining.magnitude;
-
-            if (planarDistance < MinimumMagnitude)
-            {
-                position += remaining;
+            if (distance < MinimumMagnitude)
                 return;
-            }
 
-            Vector3 direction = planarRemaining / planarDistance;
+            Vector3 direction = remaining / distance;
             Vector3 center = GetCenter(position, heading);
 
             if (_drawDebug == true)
             {
-                Debug.DrawRay(center, direction * planarDistance, Color.white);
+                Debug.DrawRay(center, direction * distance, Color.white);
             }
 
-            if (Physics.BoxCast(center, GetHalfExtents(), direction, out RaycastHit hit, heading, planarDistance + _skinWidth, _collisionMask, QueryTriggerInteraction.Ignore) == false)
+            if (Physics.BoxCast(center, GetHalfExtents(), direction, out RaycastHit hit, heading, distance + _skinWidth, _collisionMask, QueryTriggerInteraction.Ignore) == false)
             {
                 position += remaining;
                 return;
             }
 
-            float allowedDistance = Mathf.Clamp(hit.distance - _skinWidth, 0f, planarDistance);
-            float movementFactor = allowedDistance / planarDistance;
+            float allowedDistance = Mathf.Clamp(hit.distance - _skinWidth, 0f, distance);
+            float movementFactor = allowedDistance / distance;
 
             Vector3 travelled = remaining * movementFactor;
 
@@ -124,7 +119,7 @@ public sealed class PlayerCollisionSolver : MonoBehaviour
                 Debug.DrawRay(hit.point, hit.normal * 0.5f, Color.magenta);
             }
 
-            Vector3 obstacleNormal = Vector3.ProjectOnPlane(hit.normal, Vector3.up);
+            Vector3 obstacleNormal = hit.normal;
 
             if (obstacleNormal.sqrMagnitude <
                 MinimumMagnitude)
@@ -173,20 +168,7 @@ public sealed class PlayerCollisionSolver : MonoBehaviour
                     DrawCollisionBox(position, heading, Color.red);
                 }
 
-                Vector3 planarDirection = Vector3.ProjectOnPlane(direction, Vector3.up);
-
-                float planarMagnitude = planarDirection.magnitude;
-
-                if (planarMagnitude < MinimumMagnitude)
-                {
-                    return false;
-                }
-
-                planarDirection /= planarMagnitude;
-
-                float correctionDistance = distance / planarMagnitude;
-
-                Vector3 correction = planarDirection * (correctionDistance + _skinWidth);
+                Vector3 correction = direction * (distance + _skinWidth);
 
                 if (_drawDebug == true)
                 {
@@ -286,13 +268,13 @@ public sealed class PlayerCollisionSolver : MonoBehaviour
 public readonly struct CollisionPose
 {
     public Vector3 Position { get; }
-    public Quaternion Heading { get; }
+    public Quaternion Rotation { get; }
     public Vector3 Movement { get; }
 
-    public CollisionPose(Vector3 position, Quaternion heading, Vector3 movement)
+    public CollisionPose(Vector3 position, Quaternion rotation, Vector3 movement)
     {
         Position = position;
-        Heading = heading;
+        Rotation = rotation;
         Movement = movement;
     }
 }
