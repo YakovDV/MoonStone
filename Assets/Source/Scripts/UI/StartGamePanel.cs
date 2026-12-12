@@ -9,6 +9,7 @@ public class StartGamePanel : UIPanel
     private const string OrderRequiredKey = "required";
 
     [SerializeField] private TextMeshProUGUI _orderNumber;
+    [SerializeField] private RectTransform _thumbnailContainer;
 
     [SerializeField] private TextMeshProUGUI _orderGoal;
     [SerializeField] private string _goalSeparator = " ";
@@ -19,6 +20,8 @@ public class StartGamePanel : UIPanel
     [SerializeField] private Button _startButton;
 
     [Inject] private LocalizationService _localization;
+
+    private RectTransform _currentThumbnail;
 
     private OrderConfig _config;
 
@@ -51,11 +54,24 @@ public class StartGamePanel : UIPanel
         _description.SetText(_localization.Get(_config.DescriptionKey));
         _objectiveDetail.SetText(_localization.Get(_config.ObjectiveKey));
 
+        SetThumbnail(_config.LevelThumbnailPrefab);
+
         _orderGoal.text = _localization.Get(OrderRequiredKey) + _goalSeparator + _config.TargetValue.ToString();
     }
 
     private void RequestStart()
     {
         StartRequested?.Invoke();
+    }
+
+    private void SetThumbnail(RectTransform prefab)
+    {
+        if (_currentThumbnail != null)
+        {
+            _currentThumbnail.gameObject.SetActive(false);
+            Destroy(_currentThumbnail.gameObject);
+        }
+
+        _currentThumbnail = Instantiate(prefab, _thumbnailContainer, false);
     }
 }

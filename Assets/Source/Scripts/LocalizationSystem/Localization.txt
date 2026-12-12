@@ -11,8 +11,9 @@ auth	авторизация	authorization	yetkilendirme
 Rewarded	реклама	Watch Ad	Reklamı izle
 
 Test	тест01	test01	tr_test02
-order1description	круши и собирай	crush&collect	ez ve topla
-order1objective	собирайте ресурсы	collect resources	kaynakları topla
+Level01	уровень 1	level 1	seviye 1
+crush&collect	круши и собирай	crush&collect	ez ve topla
+collect_resources	собирайте ресурсы	collect resources	kaynakları topla
 
 Test2	тест02	test02	tr_test02
 

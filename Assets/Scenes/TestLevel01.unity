@@ -2960,6 +2960,11 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: 0.47
       objectReference: {fileID: 0}
+    - target: {fileID: 7600428912064291715, guid: bfd9595f387ebfe4ab82d0f447cdb039,
+        type: 3}
+      propertyPath: m_Color.a
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7912250685048455000, guid: bfd9595f387ebfe4ab82d0f447cdb039,
         type: 3}
       propertyPath: SizeModule.enabled

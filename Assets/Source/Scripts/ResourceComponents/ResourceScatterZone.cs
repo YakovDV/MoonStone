@@ -6,6 +6,7 @@ public class ResourceScatterZone : MonoBehaviour
     [SerializeField] private ResourceDrop[] _resourceDrops;
     [SerializeField] private bool _renewable = false;
     [SerializeField, Min(0.1f)] private float _respawnInterval = 3f;
+    [SerializeField] private Color _gizmosColor = Color.gray;
 
     private ResourceSpawnerDispatcher _resourceSpawnerDispatcher;
 
@@ -33,6 +34,19 @@ public class ResourceScatterZone : MonoBehaviour
     private void OnDestroy()
     {
         Clear();
+    }
+
+    private void OnDrawGizmos()
+    {
+        Gizmos.color = _gizmosColor;
+
+        if (TryGetComponent(out BoxCollider collider))
+        {
+            Gizmos.matrix = transform.localToWorldMatrix;
+            Gizmos.DrawWireCube(collider.center, collider.size);
+        }
+
+        Gizmos.matrix = Matrix4x4.identity;
     }
 
     public void Initialize(ResourceSpawnerDispatcher spawnerDispatcher)

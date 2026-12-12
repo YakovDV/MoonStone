@@ -11307,6 +11307,12 @@ PrefabInstance:
       propertyPath: m_Name
       value: Card1
       objectReference: {fileID: 0}
+    - target: {fileID: 2915685083799233786, guid: b25468fef51caf04fa2d1389c61c9526,
+        type: 3}
+      propertyPath: _orderConfig
+      value: 
+      objectReference: {fileID: 11400000, guid: e5a8d61428f6dd441845aa2a3b2bc2ad,
+        type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

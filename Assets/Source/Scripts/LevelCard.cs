@@ -12,12 +12,15 @@ public class LevelCard : MonoBehaviour
     [SerializeField] private SceneID _sceneID;
     [SerializeField] private OrderConfig _orderConfig;
     [SerializeField] private TextMeshProUGUI _title;
+    [SerializeField] private RectTransform _thumbnailContainer;
     [SerializeField] private TextMeshProUGUI _requiredProgressText;
     [SerializeField] private Image _accsessible;
     [SerializeField] private Image _unaccsessible;
     [SerializeField] private Image _lockedTone;
 
     [Inject] private LocalizationService _localization;
+
+    private RectTransform _currentThumbnail;
 
     public event Action<SceneID> StartLevelRequested;
 
@@ -47,6 +50,8 @@ public class LevelCard : MonoBehaviour
         _requiredProgressText.enabled = !available;
         _requiredProgressText.text = progress.ToString() + TextSeparator + _orderConfig.RequiredProgress.ToString();
 
+        SetThumbnail(_orderConfig.LevelThumbnailPrefab);
+
         RefreshName();
     }
 
@@ -66,5 +71,16 @@ public class LevelCard : MonoBehaviour
             return;
 
         _title.text = _localization.Get(_orderConfig.Name);
+    }
+
+    private void SetThumbnail(RectTransform prefab)
+    {
+        if (_currentThumbnail != null)
+        {
+            _currentThumbnail.gameObject.SetActive(false);
+            Destroy(_currentThumbnail.gameObject);
+        }
+
+        _currentThumbnail = Instantiate(prefab, _thumbnailContainer, false);
     }
 }

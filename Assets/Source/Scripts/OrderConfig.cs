@@ -6,6 +6,7 @@ public class OrderConfig : ScriptableObject
     public int RequiredProgress;
     public int TargetValue;
     public string Name;
+    public RectTransform LevelThumbnailPrefab;
     public string DescriptionKey;
     public string ObjectiveKey;
     public int RewardedAdValue;

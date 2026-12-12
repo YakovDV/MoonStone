@@ -7,6 +7,19 @@ public class DepositSpawnZone : MonoBehaviour
 
     private DepositSpawnDispatcher _spawnDispatcher;
 
+    private void OnDrawGizmos()
+    {
+        Gizmos.color = Color.green;
+
+        if (TryGetComponent(out BoxCollider collider))
+        {
+            Gizmos.matrix = transform.localToWorldMatrix;
+            Gizmos.DrawWireCube(collider.center, collider.size);
+        }
+
+        Gizmos.matrix = Matrix4x4.identity;
+    }
+
     public void Initialize(DepositSpawnDispatcher spawnerDispatcher)
     {
         _spawnDispatcher = spawnerDispatcher;
