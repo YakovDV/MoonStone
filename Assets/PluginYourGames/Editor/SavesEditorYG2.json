@@ -7,10 +7,10 @@
         false,
         false
     ],
-    "idSave": 4,
+    "idSave": 5,
     "GameData": {
-        "_walletValue": 300,
-        "_totalProgress": 300,
+        "_walletValue": 600,
+        "_totalProgress": 600,
         "_upgradeData": {
             "_upgrades": [
                 {

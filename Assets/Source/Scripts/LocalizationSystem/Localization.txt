@@ -4,6 +4,7 @@ leaderboard	таблица лидеров	leaderboard	liderlik tablosu
 settings	настройки	settings	ayarlar
 
 music	музыка	music	müzik
+music	музыка	music	müzik
 effects	эффекты	effects	etkiler
 masterVolume	общая громкость	master volume	genel ses düzeyi
 
@@ -32,6 +33,7 @@ nextOrder	дальше	next order	bir sonraki sipariş
 
 bonus:	бонус:	bonus:	bonus:
 totalProgress:	прогресс:	progress:	ilerlemek:
+progress:	прогресс:	progress:	ilerlemek:
 
 money:	деньги:	money:	para:
 
