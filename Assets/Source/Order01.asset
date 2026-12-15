@@ -20,4 +20,4 @@ MonoBehaviour:
   DescriptionKey: crush&collect
   ObjectiveKey: collect_resources
   RewardedAdValue: 10
-  NextSceneID: 0
+  NextSceneID: 2

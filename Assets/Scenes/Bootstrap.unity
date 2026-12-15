@@ -439,6 +439,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4049d98ac15fad84c824228ea74c9dbf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _targetFramerate: 60
 --- !u!4 &936525474
 Transform:
   m_ObjectHideFlags: 0
