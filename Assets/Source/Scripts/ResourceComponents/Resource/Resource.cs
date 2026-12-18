@@ -42,24 +42,6 @@ public class Resource : MonoBehaviour, IAttractable, IResource
         _rigidbody.velocity = direction.normalized * _attractionSpeed;
     }
 
-    private void OnTriggerEnter(Collider other)
-    {
-        if (_config == null)
-        {
-            return;
-        }
-
-        if (other.TryGetComponent(out IStorage storage))
-        {
-            if (storage.TryAdd(_config))
-            {
-                Consume();
-            }
-            else
-                _target = null;
-        }
-    }
-
     public void Initialize(ResourceConfig config, bool animateSpawn = false)
     {
         _config = config;
@@ -76,6 +58,11 @@ public class Resource : MonoBehaviour, IAttractable, IResource
     public void SetTarget(Transform target)
     {
         _target = target;
+    }
+
+    public void ResetTarget()
+    {
+        _target = null;
     }
 
     public void Consume()

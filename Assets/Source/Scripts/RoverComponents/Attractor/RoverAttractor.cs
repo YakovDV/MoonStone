@@ -6,16 +6,11 @@ public class RoverAttractor : MonoBehaviour
     [SerializeField] private float _findingFrequency = 1f;
     [SerializeField] private LayerMask _attractableMask;
     [SerializeField] private int _maxHits = 16;
-    [SerializeField] private ResourceStorage _resourceContainer;
-    [SerializeField] private int _maxResourceTier = 0;
+    [SerializeField] private ResourceCollector _resourceCollector;
 
     private float _magneticRadius = 5f;
-
     private Collider[] _hitBuffer;
-
     private Coroutine _findingCoroutine;
-
-    public int MaxResourceTier => _maxResourceTier;
 
     private void Awake()
     {
@@ -34,11 +29,6 @@ public class RoverAttractor : MonoBehaviour
             StopCoroutine(_findingCoroutine);
             _findingCoroutine = null;
         }
-    }
-
-    public void SetMaxResourceTier(int tier)
-    {
-        _maxResourceTier = tier;
     }
 
     public void SetRadius(float radius)
@@ -69,12 +59,12 @@ public class RoverAttractor : MonoBehaviour
 
             if (attractable is IResource resource)
             {
-                if (resource.Config.Tier > _maxResourceTier)
+                if (resource.Config.Tier > _resourceCollector.MaxResourceTier)
                 {
                     continue;
                 }
 
-                if (_resourceContainer.CanAccept(resource.Config) == false)
+                if (_resourceCollector.CanCollect(resource.Config) == false)
                     continue;
             }
 

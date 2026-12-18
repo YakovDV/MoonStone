@@ -13,7 +13,11 @@ Rewarded	реклама	Watch Ad	Reklamı izle
 
 Test	тест01	test01	tr_test02
 Level01	уровень 1	level 1	seviye 1
+Level02	уровень 2	level 2	seviye 2
+Level03	уровень 3	level 3	seviye 3
+
 crush&collect	круши и собирай	crush&collect	ez ve topla
+HeavyRes	тяжелые минералы	heavy minerals	ağır mineraller
 collect_resources	собирайте ресурсы	collect resources	kaynakları topla
 
 Test2	тест02	test02	tr_test02

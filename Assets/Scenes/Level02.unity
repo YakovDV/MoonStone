@@ -96,7 +96,7 @@ LightmapSettings:
     m_ExportTrainingData: 0
     m_TrainingDataDestination: TrainingData
     m_LightProbeSampleCountMultiplier: 4
-  m_LightingDataAsset: {fileID: 112000000, guid: 3e6e3023d4f5ccb4882e3ee49bb9512b,
+  m_LightingDataAsset: {fileID: 112000000, guid: 2d9c01a2c0e782c4eb533ff90358fe71,
     type: 2}
   m_LightingSettings: {fileID: 4890085278179872738, guid: 57814beddc6e984489d7ed4da2a024d0,
     type: 2}
@@ -1101,7 +1101,7 @@ TerrainCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_TerrainData: {fileID: 15600000, guid: 2412b3b4956877346b1154ad075d40bf, type: 2}
+  m_TerrainData: {fileID: 15600000, guid: 11d03208282ada240a880f7147c25e5f, type: 2}
   m_EnableTreeColliders: 1
 --- !u!218 &1098062491
 Terrain:
@@ -1112,7 +1112,7 @@ Terrain:
   m_GameObject: {fileID: 1098062489}
   m_Enabled: 1
   serializedVersion: 6
-  m_TerrainData: {fileID: 15600000, guid: 2412b3b4956877346b1154ad075d40bf, type: 2}
+  m_TerrainData: {fileID: 15600000, guid: 11d03208282ada240a880f7147c25e5f, type: 2}
   m_TreeDistance: 5000
   m_TreeBillboardDistance: 50
   m_TreeCrossFadeLength: 5

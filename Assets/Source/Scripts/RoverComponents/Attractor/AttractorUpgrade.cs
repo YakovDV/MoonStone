@@ -3,6 +3,8 @@ using UnityEngine;
 public class AttractorUpgrade : UpgradeableComponent
 {
     [SerializeField] private RoverAttractor _attractor;
+    [SerializeField] private ResourceCollector _resourceCollector;
+
     [SerializeField] private AttractorUpgradeConfig _upgradeConfig;
     [SerializeField] private float _baseRadius = 5f;
 
@@ -18,13 +20,14 @@ public class AttractorUpgrade : UpgradeableComponent
 
     public override int GetCurrentValue()
     {
-        return _attractor.MaxResourceTier;
+        return _resourceCollector.MaxResourceTier;
     }
 
     protected override void ApplyLevel(int level)
     {
         int tier = _upgradeConfig.GetLevelData(level).MaxResourceTier;
-        _attractor.SetMaxResourceTier(tier);
+
+        _resourceCollector.SetMaxResourceTier(tier);
         _attractor.SetRadius(_baseRadius + level);
     }
 }

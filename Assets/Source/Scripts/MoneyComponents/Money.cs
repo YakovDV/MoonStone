@@ -48,6 +48,11 @@ public class Money : MonoBehaviour, IAttractable
         _target = target;
     }
 
+    public void ResetTarget()
+    {
+        _target = null;
+    }
+
     public void Initialize(int value)
     {
         Worth = value;
