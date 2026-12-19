@@ -25755,6 +25755,8 @@ MonoBehaviour:
   - {fileID: 1214360770213181170}
   _playerMover: {fileID: 8656055639987895447}
   _resourceStorage: {fileID: 5150981356504253350}
+  _moverSFX: {fileID: 1897761800600666499}
+  _crusher: {fileID: 8585695272922262701}
 --- !u!1 &2517129292079319241
 GameObject:
   m_ObjectHideFlags: 0

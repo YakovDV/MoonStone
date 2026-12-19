@@ -55,7 +55,8 @@ public class BaseMoneySpawner : MonoBehaviour
             _spawnCoroutine = null;
         }
 
-        _moneySpawner.ForEachActive(money => RequestDespawn(money));
+        _remainingValue = 0;
+        _moneySpawner.ForEachActive(ReturnMoney);
     }
 
     private IEnumerator SpawnFrequently()
@@ -91,13 +92,12 @@ public class BaseMoneySpawner : MonoBehaviour
 
     private void OnMoneyCollected(Money money)
     {
-        RequestDespawn(money);
+        _effectPlayer.PlayEffectAtPoint(money.transform.position);
+        ReturnMoney(money);
     }
 
-    private void RequestDespawn(Money money)
+    private void ReturnMoney(Money money)
     {
-        _effectPlayer.PlayEffectAtPoint(money.transform.position);
-
         money.Collected -= _onMoneyCollected;
         money.ResetState();
         _moneySpawner.Despawn(money);

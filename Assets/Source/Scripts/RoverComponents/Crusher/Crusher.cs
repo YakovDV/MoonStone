@@ -66,6 +66,35 @@ public class Crusher : MonoBehaviour
         _effector.Play(targetTier);
     }
 
+    public void SetSoundEnabled(bool isEnabled)
+    {
+        if (_isCrushing == false)
+            return;
+
+        if (isEnabled)
+            _effector.PlaySFX();
+        else
+            _effector.StopSFX();
+    }
+
+    public void SetDamage(int damage)
+    {
+        _damage = damage;
+        DamageChanged?.Invoke(_damage);
+    }
+
+    public void StopCrushing()
+    {
+        _currentTarget = null;
+        _damageTimer = 0f;
+
+        if (_isCrushing == false)
+            return;
+
+        _isCrushing = false;
+        _effector.Stop();
+    }
+
     private IMineable FindTarget()
     {
         Vector3 center = _damageZone.transform.TransformPoint(_damageZone.center);
@@ -96,23 +125,5 @@ public class Crusher : MonoBehaviour
         }
 
         return closest;
-    }
-
-    private void StopCrushing()
-    {
-        _currentTarget = null;
-        _damageTimer = 0f;
-
-        if (_isCrushing == false)
-            return;
-
-        _isCrushing = false;
-        _effector.Stop();
-    }
-
-    public void SetDamage(int damage)
-    {
-        _damage = damage;
-        DamageChanged?.Invoke(_damage);
     }
 }

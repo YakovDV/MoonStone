@@ -25,7 +25,7 @@ Material:
     m_TexEnvs:
     - _BaseMap:
         m_Texture: {fileID: 2800000, guid: 500abd06e6e8bac4bbb5bc3562baedcc, type: 3}
-        m_Scale: {x: 1, y: 1}
+        m_Scale: {x: 5, y: 5}
         m_Offset: {x: 0, y: 0}
     - _BumpMap:
         m_Texture: {fileID: 0}
@@ -100,11 +100,14 @@ Material:
     - _DetailNormalMapScale: 1
     - _DstBlend: 0
     - _DstBlendAlpha: 0
+    - _EmissionPulseAmount: 0.2
+    - _EmissionPulsePhase: 0
+    - _EmissionPulseSpeed: 0.7
     - _EnvironmentReflections: 1
     - _GlossMapScale: 1
     - _Glossiness: 0.100000024
     - _GlossyReflections: 1
-    - _IndirectStrength: 0.3
+    - _IndirectStrength: 0.37
     - _Metallic: 0
     - _Mode: 0
     - _NormalStrength: 1
@@ -114,14 +117,14 @@ Material:
     - _RealtimeShadowSoftness: 0.04
     - _RealtimeShadowThreshold: 0.5
     - _ReceiveShadows: 1
-    - _ShadowSoftness: 0.03
-    - _ShadowThreshold: 0.45
+    - _ShadowSoftness: 0.123
+    - _ShadowThreshold: 0.342
     - _Smoothness: 0.100000024
     - _SmoothnessTextureChannel: 0
     - _SpecularHighlights: 1
-    - _SpecularIntensity: 0.05
-    - _SpecularSize: 0.04
-    - _SpecularSoftness: 0.2
+    - _SpecularIntensity: 0.11
+    - _SpecularSize: 0.025
+    - _SpecularSoftness: 0.062
     - _SrcBlend: 1
     - _SrcBlendAlpha: 1
     - _Surface: 0
@@ -134,7 +137,7 @@ Material:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 0}
-    - _ShadowColor: {r: 0.39999998, g: 0.45, b: 0.54999995, a: 1}
+    - _ShadowColor: {r: 0, g: 0, b: 0, a: 1}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
     - _SpecularColor: {r: 1, g: 1, b: 1, a: 1}
   m_BuildTextureStacks: []

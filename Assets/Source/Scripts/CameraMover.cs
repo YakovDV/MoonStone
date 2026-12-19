@@ -14,7 +14,14 @@ public class CameraMover : MonoBehaviour
 
     [SerializeField] private float _changePositionDiration = 2;
 
+    [SerializeField] private float _shakeFrequency = 25f;
+
     private Vector3 _currentOffset;
+
+    private float _shakeTimer;
+    private float _shakeDuration;
+    private float _shakeMagnitude;
+    private float _noiseSeed;
 
     private Coroutine _changePositionCoroutine;
 
@@ -25,7 +32,26 @@ public class CameraMover : MonoBehaviour
 
     private void LateUpdate()
     {
-        _camera.transform.position = _trackingPoint.position + _currentOffset;
+        Vector3 shakeOffset = CalculateShakeOffset();
+
+        _camera.transform.position = _trackingPoint.position + _currentOffset + shakeOffset;
+    }
+
+    public void Shake(float duration, float magnitude)
+    {
+        if (_shakeTimer > 0f && magnitude < GetCurrentMagnitude())
+            return;
+
+        _shakeDuration = duration;
+        _shakeTimer = duration;
+        _shakeMagnitude = magnitude;
+        _noiseSeed = Random.Range(0f, 100f);
+    }
+
+    public void StopShake()
+    {
+        _shakeTimer = 0f;
+        _shakeMagnitude = 0f;
     }
 
     public void ChangePositionSmooth(CameraPositionType cameraPositionType)
@@ -49,6 +75,8 @@ public class CameraMover : MonoBehaviour
 
     public void ResetCamera()
     {
+        StopShake();
+
         if (_changePositionCoroutine != null)
         {
             StopCoroutine(_changePositionCoroutine);
@@ -83,6 +111,33 @@ public class CameraMover : MonoBehaviour
 
         _currentOffset = targetPositionOffset;
         _camera.transform.rotation = Quaternion.Euler(targetRotation);
+    }
+
+    private Vector3 CalculateShakeOffset()
+    {
+        if (_shakeTimer <= 0f)
+            return Vector3.zero;
+
+        float currentMagnitude = GetCurrentMagnitude();
+        float time = Time.time * _shakeFrequency;
+
+        float x = Mathf.PerlinNoise(_noiseSeed, time) * 2f - 1f;
+        float y = Mathf.PerlinNoise(_noiseSeed + 1f, time) * 2f - 1f;
+
+        _shakeTimer -= Time.deltaTime;
+
+        return (_camera.transform.right * x +
+                _camera.transform.up * y) * currentMagnitude;
+    }
+
+    private float GetCurrentMagnitude()
+    {
+        if (_shakeDuration <= 0f)
+            return 0f;
+
+        float progress = Mathf.Clamp01(_shakeTimer / _shakeDuration);
+
+        return _shakeMagnitude * (progress * progress);
     }
 }
 

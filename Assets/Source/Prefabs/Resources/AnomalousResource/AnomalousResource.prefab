@@ -154,7 +154,7 @@ MonoBehaviour:
   _visualVariants:
   - {fileID: 919132149155446097, guid: a95fb190281006f47ae64d8a56bb7d4b, type: 3}
   - {fileID: 919132149155446097, guid: 39fb9dc648273924e9b56fbba79209b7, type: 3}
-  _attractionSpeed: 10
+  _attractionSpeed: 15
   _spawnAnimator: {fileID: 4913422838212296720}
   _physicsCollider: {fileID: 3940413243058835127}
 --- !u!114 &4913422838212296720

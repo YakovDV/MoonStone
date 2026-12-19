@@ -18,4 +18,8 @@ MonoBehaviour:
   - _id: 1
     _sceneName: Level01
   - _id: 2
-    _sceneName: TestLevel02
+    _sceneName: Level02
+  - _id: 3
+    _sceneName: Level03
+  - _id: 2
+    _sceneName: Level02

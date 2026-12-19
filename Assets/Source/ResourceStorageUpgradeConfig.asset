@@ -19,16 +19,16 @@ MonoBehaviour:
     CapacityIncrease: 5
   - StartLevel: 10
     EndLevel: 34
-    CapacityIncrease: 10
+    CapacityIncrease: 20
   - StartLevel: 35
     EndLevel: 69
-    CapacityIncrease: 20
+    CapacityIncrease: 50
   - StartLevel: 70
     EndLevel: 99
-    CapacityIncrease: 40
+    CapacityIncrease: 100
   - StartLevel: 100
     EndLevel: 100
-    CapacityIncrease: 220
+    CapacityIncrease: 300
   _costGroups:
   - StartLevel: 2
     EndLevel: 6

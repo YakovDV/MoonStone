@@ -6,10 +6,20 @@ public class Rover : MonoBehaviour
     [SerializeField] private PlayerMover _playerMover;
     [SerializeField] private ResourceStorage _resourceStorage;
 
+    [SerializeField] private MoverSFX _moverSFX;
+    [SerializeField] private Crusher _crusher;
+
     public void ResetState()
     {
+        _crusher.StopCrushing();
         _playerMover.ResetPosition();
         _resourceStorage.Clear();
+    }
+
+    public void SetSoundsEnabled(bool isEnabled)
+    {
+        _moverSFX.enabled = isEnabled;
+        _crusher.SetSoundEnabled(isEnabled);
     }
 
     public void InitializeUpgrades(UpgradeData upgradeData)

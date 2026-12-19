@@ -94,6 +94,8 @@ public class Game : IInitializable, IDisposable
         if (State != GameState.Running)
             return;
 
+        _rover.SetSoundsEnabled(false);
+
         Time.timeScale = 0f;
         _playerInputReader.DisableGameplayInput();
 
@@ -104,6 +106,8 @@ public class Game : IInitializable, IDisposable
     {
         if (State != GameState.Paused)
             return;
+
+        _rover.SetSoundsEnabled(true);
 
         Time.timeScale = 1f;
         _playerInputReader.EnableGameplayInput();
@@ -153,6 +157,8 @@ public class Game : IInitializable, IDisposable
 
         Time.timeScale = 1f;
 
+        _rover.SetSoundsEnabled(true);
+
         ChangeState(GameState.Running);
     }
 
@@ -169,6 +175,7 @@ public class Game : IInitializable, IDisposable
     private void OnOrderCompleted()
     {
         _playerInputReader.DisableGameplayInput();
+        _rover.SetSoundsEnabled(false);
 
         _remainingMoneyBonus = _baseMoneySpawner.GetRemainingWorth();
         _totalProgress += _order.Progress;

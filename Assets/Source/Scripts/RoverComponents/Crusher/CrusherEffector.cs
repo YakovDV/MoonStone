@@ -4,7 +4,7 @@ using UnityEngine;
 
 public sealed class CrusherEffector : MonoBehaviour
 {
-    [Header ("SFX")]
+    [Header("SFX")]
     [SerializeField] private AudioSource _audioEffect;
     [SerializeField, Range(0f, 1f)] private float _maxVolume = 0.8f;
     [SerializeField] private float _fadeTime = 0.5f;
@@ -41,7 +41,18 @@ public sealed class CrusherEffector : MonoBehaviour
         StopSFX();
     }
 
-    private void PlaySFX()
+    public void StopSFX()
+    {
+        if (VolumeCoroutine != null)
+        {
+            StopCoroutine(VolumeCoroutine);
+            VolumeCoroutine = null;
+        }
+
+        VolumeCoroutine = StartCoroutine(FadeVolume(_audioEffect.volume, 0f, _audioEffect.Stop));
+    }
+
+    public void PlaySFX()
     {
         if (VolumeCoroutine != null)
         {
@@ -56,17 +67,6 @@ public sealed class CrusherEffector : MonoBehaviour
         }
 
         VolumeCoroutine = StartCoroutine(FadeVolume(_audioEffect.volume, _maxVolume, null));
-    }
-
-    private void StopSFX()
-    {
-        if (VolumeCoroutine != null)
-        {
-            StopCoroutine(VolumeCoroutine);
-            VolumeCoroutine = null;
-        }
-
-        VolumeCoroutine = StartCoroutine(FadeVolume(_audioEffect.volume, 0f, _audioEffect.Stop));
     }
 
     private void ApplySettings(CrusherEffectSettings settings)

@@ -39,19 +39,44 @@ public class MoverSFX : MonoBehaviour
         if (isMoving)
         {
             _startMoving.Play();
-
-            if (_audioSource.isPlaying == false)
-            {
-                _audioSource.volume = 0f;
-                _audioSource.Play();
-            }
-
-            VolumeCoroutine = StartCoroutine(FadeVolume(_audioSource.volume, _maxVolume, null));
+            PlayMovementLoop();
         }
         else
         {
             VolumeCoroutine = StartCoroutine(FadeVolume(_audioSource.volume, 0f, _stopSFX));
         }
+    }
+
+    private void OnEnable()
+    {
+        _wasMoving = _playerMover.Speed > 0f;
+
+        if (_wasMoving)
+            PlayMovementLoop();
+    }
+
+    private void OnDisable()
+    {
+        if (VolumeCoroutine != null)
+        {
+            StopCoroutine(VolumeCoroutine);
+            VolumeCoroutine = null;
+        }
+
+        _audioSource.Stop();
+        _startMoving.Stop();
+    }
+
+    private void PlayMovementLoop()
+    {
+        if (_audioSource.isPlaying == false)
+        {
+            _audioSource.volume = 0f;
+            _audioSource.Play();
+        }
+
+        VolumeCoroutine = StartCoroutine(
+            FadeVolume(_audioSource.volume, _maxVolume, null));
     }
 
     private IEnumerator FadeVolume(float startVolume, float targetVolume, Action action)
