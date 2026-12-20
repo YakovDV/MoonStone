@@ -520,7 +520,7 @@ MonoBehaviour:
   _visualVariants:
   - {fileID: 1023157813564698733}
   - {fileID: 680909548784181036}
-  _attractionSpeed: 15
+  _attractionSpeed: 18
   _spawnAnimator: {fileID: 4913422838212296720}
   _physicsCollider: {fileID: 3940413243058835127}
 --- !u!114 &4913422838212296720

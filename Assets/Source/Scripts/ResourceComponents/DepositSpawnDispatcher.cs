@@ -25,6 +25,8 @@ public class DepositSpawnDispatcher : MonoBehaviour
         Vector3 spawnPoint = CalculateSpawnPoint(spawnZone);
 
         Deposit deposit = spawner.Spawn(spawnPoint);
+        deposit.transform.rotation = Quaternion.Euler(0f, UnityEngine.Random.Range(0f, 360f), 0f);
+        
         deposit.Initialize(config, _resourceSpawnerDispatcher);
 
         deposit.Destroyed += OnDepositDestroyed;

@@ -4,7 +4,7 @@ using Zenject;
 
 public class VirtualStick : MonoBehaviour
 {
-    [Inject] VirtualStickInput _input;
+    [Inject] VirtualInput _input;
 
     [SerializeField] private float _radius = 100f;
     [SerializeField] private RectTransform _activeZone;

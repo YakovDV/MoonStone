@@ -48,6 +48,9 @@ MonoBehaviour:
   - StartLevel: 52
     EndLevel: 69
     Cost: 1800
+  - StartLevel: 70
+    EndLevel: 79
+    Cost: 2500
   - StartLevel: 80
     EndLevel: 84
     Cost: 4000

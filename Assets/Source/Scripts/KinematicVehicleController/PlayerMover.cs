@@ -9,7 +9,8 @@ public class PlayerMover : MonoBehaviour
     [SerializeField] private PlayerGroundDetector _groundDetector;
     [SerializeField] private PlayerCollisionSolver _collisionSolver;
 
-    [SerializeField] private float _speed = 8f;
+    [SerializeField] private float _speed = 10f;
+    [SerializeField] private float _reverseSpeed = 6f;
     [SerializeField] private float _rotationSpeed = 180f;
 
     [SerializeField] private float _maximumClimbAngle = 35f;
@@ -46,7 +47,17 @@ public class PlayerMover : MonoBehaviour
 
     private void FixedUpdate()
     {
-        Move(_inputDirection, Time.fixedDeltaTime);
+        Vector2 input = _inputDirection;
+
+        float driveSpeed = input.sqrMagnitude < MinimumMagnitude ? 0f : _speed;
+
+        if (_inputReader.IsReverseHeld)
+        {
+            input = Vector2.zero;
+            driveSpeed = -_reverseSpeed;
+        }
+
+        Move(input, driveSpeed, Time.fixedDeltaTime);
     }
 
     public void ResetPosition()
@@ -63,7 +74,7 @@ public class PlayerMover : MonoBehaviour
         IsGrounded = _groundDetector.Detect(_resetPosotion, _resetRotation, Vector3.down).IsGrounded;
     }
 
-    private void Move(Vector2 input, float deltaTime)
+    private void Move(Vector2 input, float driveSpeed, float deltaTime)
     {
         Speed = 0f;
         Velocity = Vector3.zero;
@@ -85,7 +96,10 @@ public class PlayerMover : MonoBehaviour
 
         Vector3 candidateSlideVelocity = GetSlideVelocity(_slideVelocity, currentGround.Normal, deltaTime);
 
-        Vector3 driveVelocity = GetDriveVelocity(input, desiredHeading, currentGround.Normal);
+        //Vector3 driveVelocity = GetDriveVelocity(input, desiredHeading, currentGround.Normal);
+
+        Vector3 driveVelocity = GetDriveVelocity(driveSpeed, desiredHeading, currentGround.Normal);
+
         Vector3 desiredVelocity = driveVelocity + _slideVelocity;
 
         if (desiredVelocity.sqrMagnitude < MinimumMagnitude)
@@ -108,7 +122,10 @@ public class PlayerMover : MonoBehaviour
 
         if (IsSteep(desiredGround.Normal))
         {
-            Vector3 slopeDriveVelocity = GetDriveVelocity(input, desiredHeading, desiredGround.Normal);
+            //Vector3 slopeDriveVelocity = GetDriveVelocity(input, desiredHeading, desiredGround.Normal);
+
+            Vector3 slopeDriveVelocity = GetDriveVelocity(driveSpeed, desiredHeading, desiredGround.Normal);
+
             Vector3 slopeSlideVelocity = Vector3.ProjectOnPlane(candidateSlideVelocity, desiredGround.Normal);
 
             slopeSlideVelocity = Vector3.ClampMagnitude(slopeSlideVelocity, _maximumSlideSpeed);
@@ -167,23 +184,19 @@ public class PlayerMover : MonoBehaviour
         return Quaternion.RotateTowards(_headingRotation, targetHeading, _rotationSpeed * deltaTime);
     }
 
-    private Vector3 GetDriveVelocity(Vector2 input, Quaternion heading, Vector3 groundNormal)
+    private Vector3 GetDriveVelocity(float driveSpeed, Quaternion heading, Vector3 groundNormal)
     {
-        if (input.sqrMagnitude < MinimumMagnitude)
-        {
+        if (Mathf.Abs(driveSpeed) < MinimumMagnitude)
             return Vector3.zero;
-        }
 
         Vector3 direction = Vector3.ProjectOnPlane(heading * Vector3.forward, groundNormal);
 
         if (direction.sqrMagnitude < MinimumMagnitude)
-        {
             return Vector3.zero;
-        }
 
         direction.Normalize();
 
-        Vector3 velocity = direction * _speed;
+        Vector3 velocity = direction * driveSpeed;
 
         if (IsSteep(groundNormal) == false)
             return velocity;

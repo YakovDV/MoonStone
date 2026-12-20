@@ -27,16 +27,16 @@ RectTransform:
   m_GameObject: {fileID: 4158973451539799782}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 3.24, y: 3.24, z: 3.24}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 4492322042100098489}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.38000003, y: 0.37500003}
-  m_AnchorMax: {x: 0.625, y: 0.625}
-  m_AnchoredPosition: {x: -0.49995422, y: 0.000011444092}
-  m_SizeDelta: {x: 1, y: 0}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0.56, y: 0.305}
+  m_AnchorMax: {x: 0.86, y: 0.615}
+  m_AnchoredPosition: {x: 1.9000092, y: 0}
+  m_SizeDelta: {x: -40.305206, y: -42.139603}
+  m_Pivot: {x: 1, y: 0.5}
 --- !u!222 &5735521692048905873
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -86,7 +86,7 @@ GameObject:
   - component: {fileID: 4054112484642490599}
   - component: {fileID: 68774135411023871}
   - component: {fileID: 8133422189957526270}
-  - component: {fileID: 8688536482226408062}
+  - component: {fileID: 2346375496252105764}
   m_Layer: 5
   m_Name: LevelMiniature10
   m_TagString: Untagged
@@ -111,9 +111,9 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 100, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 200, y: 200}
-  m_Pivot: {x: 1, y: 0.5}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &68774135411023871
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -134,7 +134,7 @@ CanvasGroup:
   m_Interactable: 0
   m_BlocksRaycasts: 0
   m_IgnoreParentGroups: 0
---- !u!114 &8688536482226408062
+--- !u!114 &2346375496252105764
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -186,10 +186,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 4492322042100098489}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.165, y: 0.185}
-  m_AnchorMax: {x: 0.26500002, y: 0.28500003}
-  m_AnchoredPosition: {x: 0.19999695, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0.45000002, y: 0.45000002}
+  m_AnchorMax: {x: 0.545, y: 0.545}
+  m_AnchoredPosition: {x: 0.49998856, y: 0.5}
+  m_SizeDelta: {x: 1, y: 1}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7779180794746083796
 CanvasRenderer:
@@ -240,7 +240,7 @@ GameObject:
   - component: {fileID: 4492322042100098489}
   - component: {fileID: 1315806239598745052}
   - component: {fileID: 8338444895277687244}
-  - component: {fileID: 7016931731326477693}
+  - component: {fileID: 6014783163897684744}
   m_Layer: 5
   m_Name: LevelTopology
   m_TagString: Untagged
@@ -297,7 +297,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 4b1bb8557e43d0b4e931bf859f12d93d, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 471ab95bb09ad394e81910539cd95b41, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -307,7 +307,7 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &7016931731326477693
+--- !u!114 &6014783163897684744
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

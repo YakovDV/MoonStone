@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8bebd0e9927cab4fb1c2f65ef7c8f16, type: 3}
+  m_Name: Order10
+  m_EditorClassIdentifier: 
+  RequiredProgress: 110000
+  TargetValue: 48000
+  Name: Level10
+  LevelThumbnailPrefab: {fileID: 4054112484642490599, guid: 3e51d5b59eed3c047a53bcdab6080a30,
+    type: 3}
+  DescriptionKey: DarkSide
+  ObjectiveKey: collect_resources
+  RewardedAdValue: 2000
+  NextSceneID: 11

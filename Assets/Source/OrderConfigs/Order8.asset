@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8bebd0e9927cab4fb1c2f65ef7c8f16, type: 3}
+  m_Name: Order8
+  m_EditorClassIdentifier: 
+  RequiredProgress: 50000
+  TargetValue: 26000
+  Name: Level08
+  LevelThumbnailPrefab: {fileID: 4054112484642490599, guid: 315d359e47ed0b24281d71639952585c,
+    type: 3}
+  DescriptionKey: GettingDarker
+  ObjectiveKey: collect_resources
+  RewardedAdValue: 1000
+  NextSceneID: 9
