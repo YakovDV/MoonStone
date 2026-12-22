@@ -4,6 +4,7 @@ using Zenject;
 public class GamePresenter : MonoBehaviour
 {
     [Inject] private Game _game;
+    [Inject] private ResourceDiscovery _resourceDiscovery;
 
     [SerializeField] private PanelSwitcher _panelSwitcher;
 
@@ -12,6 +13,7 @@ public class GamePresenter : MonoBehaviour
     [SerializeField] private PausePanel _pausePanel;
     [SerializeField] private CompletePanel _completePanel;
     [SerializeField] private SettingsPanel _settingsPanel;
+    [SerializeField] private ResourceDiscoveredCard _resourceDiscoveredCard;
 
     private void OnEnable()
     {
@@ -31,6 +33,8 @@ public class GamePresenter : MonoBehaviour
         _completePanel.NextRequested += _game.Next;
 
         _settingsPanel.ReturnRequested += OnReturnRequested;
+
+        _resourceDiscoveredCard.ContinueRequested += OnDiscoveryContinueRequested;
     }
 
     private void Start()
@@ -56,6 +60,8 @@ public class GamePresenter : MonoBehaviour
         _completePanel.NextRequested -= _game.Next;
 
         _settingsPanel.ReturnRequested -= OnReturnRequested;
+
+        _resourceDiscoveredCard.ContinueRequested -= OnDiscoveryContinueRequested;
     }
 
     private void OnSettingsRequested()
@@ -73,6 +79,23 @@ public class GamePresenter : MonoBehaviour
         _completePanel.ShowResult(bonus, progress);
     }
 
+    private void OnDiscoveryContinueRequested()
+    {
+        _resourceDiscovery.ConfirmDiscovery();
+
+        if (_resourceDiscovery.HasPendingDiscoveries == true)
+        {
+            ShowCurrentDiscovery();
+        }
+        else
+            _game.Resume();
+    }
+
+    private void ShowCurrentDiscovery()
+    {
+        _resourceDiscoveredCard.ShowCard(_resourceDiscovery.CurrentResource);
+    }
+
     private void OnGameStateChanged(GameState state)
     {
         switch (state)
@@ -80,17 +103,18 @@ public class GamePresenter : MonoBehaviour
             case GameState.WaitingForStart:
                 _panelSwitcher.Show(ScreenID.LevelStartScreen);
                 break;
-
             case GameState.Running:
                 _panelSwitcher.Show(ScreenID.HUD);
                 break;
-
             case GameState.Paused:
                 _panelSwitcher.Show(ScreenID.Pause);
                 break;
-
             case GameState.Completed:
                 _panelSwitcher.Show(ScreenID.LevelComplete);
+                break;
+            case GameState.ResourceDiscovery:
+                _panelSwitcher.Show(ScreenID.ResourceDiscovery);
+                ShowCurrentDiscovery();
                 break;
         }
     }

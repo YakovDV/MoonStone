@@ -4,7 +4,7 @@ using UnityEngine;
 [Serializable]
 public struct UpgradeData
 {
-    public UpgradeEntry[] _upgrades;
+    [SerializeField] private UpgradeEntry[] _upgrades;
 
     public UpgradeData(UpgradeEntry[] upgrades)
     {
@@ -18,8 +18,18 @@ public struct UpgradeData
         Array.Copy(upgrades, _upgrades, upgrades.Length);
     }
 
+    public UpgradeData Copy()
+    {
+        return new UpgradeData(_upgrades);
+    }
+
     public bool TryGetLevel(UpgradeType type, out int level)
     {
+        level = 0;
+
+        if (_upgrades == null)
+            return false;
+
         foreach (UpgradeEntry entry in _upgrades)
         {
             if (entry.Type != type)
@@ -29,7 +39,6 @@ public struct UpgradeData
             return true;
         }
 
-        level = 0;
         return false;
     }
 }

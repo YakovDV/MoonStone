@@ -31,7 +31,7 @@ public class GameBootstrap : MonoBehaviour
 
         _saveService.Initialize(_saveStorage);
 
-        Debug.Log($"Loaded TotalProgress: {_saveService.GetProgress()}");
+        Debug.Log($"Loaded TotalProgress: {_saveService.GameData.TotalProgress}");
 
         _settingsInitializer.Initialize();
         _saveSynchronizer.Initialize();

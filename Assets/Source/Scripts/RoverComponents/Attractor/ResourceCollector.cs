@@ -56,6 +56,8 @@ public class ResourceCollector : MonoBehaviour
             return false;
         }
 
+        ResourceCollected?.Invoke(resource.Config);
+
         resource.Consume();
 
         return true;

@@ -357,7 +357,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _resourceDrops:
-  - _resource: {fileID: 11400000, guid: 0adf6c4a1d2745840917693f32a7c2ba, type: 2}
+  - _resource: {fileID: 11400000, guid: f31c722179e0c7243bec5f9d5a8e1a8e, type: 2}
     _chance: 1
     _minAmount: 10
     _maxAmount: 10
@@ -365,7 +365,7 @@ MonoBehaviour:
     _chance: 1
     _minAmount: 20
     _maxAmount: 20
-  _renewable: 1
+  _renewable: 0
   _respawnInterval: 6
   _gizmosColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
 --- !u!65 &194157097
@@ -1092,7 +1092,7 @@ MonoBehaviour:
     _chance: 1
     _minAmount: 20
     _maxAmount: 20
-  - _resource: {fileID: 11400000, guid: 0adf6c4a1d2745840917693f32a7c2ba, type: 2}
+  - _resource: {fileID: 11400000, guid: f31c722179e0c7243bec5f9d5a8e1a8e, type: 2}
     _chance: 1
     _minAmount: 20
     _maxAmount: 20

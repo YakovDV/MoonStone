@@ -7,6 +7,7 @@ public class MainMenu : MonoBehaviour
 
     [SerializeField] private MainMenuPanel _mainMenuPanel;
     [SerializeField] private LevelSelectPanel _levelSelectPanel;
+    [SerializeField] private LevelSelector _levelSelector;
     [SerializeField] private SettingsPanel _settingPanel;
     [SerializeField] private LeaderboardPanel _leaderboardPanel;
 
@@ -41,6 +42,7 @@ public class MainMenu : MonoBehaviour
 
     private void OnStartRequested()
     {
+        _levelSelector.RefreshCards();
         _panelSwitcher.Show(ScreenID.LevelSelection);
     }
 

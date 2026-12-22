@@ -2412,6 +2412,12 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: 50.75
       objectReference: {fileID: 0}
+    - target: {fileID: 4922382864077058119, guid: 03d2111c33a89124482b02ce3bfba7a7,
+        type: 3}
+      propertyPath: _prefab
+      value: 
+      objectReference: {fileID: 5022891988334837739, guid: 5bb26ded765c0814ebb0675eea327ae7,
+        type: 3}
     - target: {fileID: 6108137762299828963, guid: 03d2111c33a89124482b02ce3bfba7a7,
         type: 3}
       propertyPath: m_LocalScale.x
@@ -2447,6 +2453,74 @@ PrefabInstance:
       propertyPath: _particleEffectPlayer
       value: 
       objectReference: {fileID: 1482887137}
+    - target: {fileID: 6950104651209684340, guid: 03d2111c33a89124482b02ce3bfba7a7,
+        type: 3}
+      propertyPath: _resourceDrops.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6950104651209684340, guid: 03d2111c33a89124482b02ce3bfba7a7,
+        type: 3}
+      propertyPath: _resourceDrops.Array.data[1]._chance
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6950104651209684340, guid: 03d2111c33a89124482b02ce3bfba7a7,
+        type: 3}
+      propertyPath: _resourceDrops.Array.data[2]._chance
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6950104651209684340, guid: 03d2111c33a89124482b02ce3bfba7a7,
+        type: 3}
+      propertyPath: _resourceDrops.Array.data[3]._chance
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6950104651209684340, guid: 03d2111c33a89124482b02ce3bfba7a7,
+        type: 3}
+      propertyPath: _resourceDrops.Array.data[1]._resource
+      value: 
+      objectReference: {fileID: 11400000, guid: ed265832e17f17448a14d95668e21ca1,
+        type: 2}
+    - target: {fileID: 6950104651209684340, guid: 03d2111c33a89124482b02ce3bfba7a7,
+        type: 3}
+      propertyPath: _resourceDrops.Array.data[2]._resource
+      value: 
+      objectReference: {fileID: 11400000, guid: ed265832e17f17448a14d95668e21ca1,
+        type: 2}
+    - target: {fileID: 6950104651209684340, guid: 03d2111c33a89124482b02ce3bfba7a7,
+        type: 3}
+      propertyPath: _resourceDrops.Array.data[3]._resource
+      value: 
+      objectReference: {fileID: 11400000, guid: ed265832e17f17448a14d95668e21ca1,
+        type: 2}
+    - target: {fileID: 6950104651209684340, guid: 03d2111c33a89124482b02ce3bfba7a7,
+        type: 3}
+      propertyPath: _resourceDrops.Array.data[1]._maxAmount
+      value: 80
+      objectReference: {fileID: 0}
+    - target: {fileID: 6950104651209684340, guid: 03d2111c33a89124482b02ce3bfba7a7,
+        type: 3}
+      propertyPath: _resourceDrops.Array.data[1]._minAmount
+      value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: 6950104651209684340, guid: 03d2111c33a89124482b02ce3bfba7a7,
+        type: 3}
+      propertyPath: _resourceDrops.Array.data[2]._maxAmount
+      value: 80
+      objectReference: {fileID: 0}
+    - target: {fileID: 6950104651209684340, guid: 03d2111c33a89124482b02ce3bfba7a7,
+        type: 3}
+      propertyPath: _resourceDrops.Array.data[2]._minAmount
+      value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: 6950104651209684340, guid: 03d2111c33a89124482b02ce3bfba7a7,
+        type: 3}
+      propertyPath: _resourceDrops.Array.data[3]._maxAmount
+      value: 80
+      objectReference: {fileID: 0}
+    - target: {fileID: 6950104651209684340, guid: 03d2111c33a89124482b02ce3bfba7a7,
+        type: 3}
+      propertyPath: _resourceDrops.Array.data[3]._minAmount
+      value: 50
+      objectReference: {fileID: 0}
     - target: {fileID: 8983616841552018812, guid: 03d2111c33a89124482b02ce3bfba7a7,
         type: 3}
       propertyPath: m_LocalScale.z
@@ -2472,11 +2546,62 @@ PrefabInstance:
       propertyPath: _spatialSFXPlayer
       value: 
       objectReference: {fileID: 1606208652}
+    - target: {fileID: 9083860211722615590, guid: 03d2111c33a89124482b02ce3bfba7a7,
+        type: 3}
+      propertyPath: _resourceSpawnerLinks.Array.size
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 9083860211722615590, guid: 03d2111c33a89124482b02ce3bfba7a7,
+        type: 3}
+      propertyPath: _resourceSpawnerLinks.Array.data[2].Config
+      value: 
+      objectReference: {fileID: 11400000, guid: 0adf6c4a1d2745840917693f32a7c2ba,
+        type: 2}
+    - target: {fileID: 9083860211722615590, guid: 03d2111c33a89124482b02ce3bfba7a7,
+        type: 3}
+      propertyPath: _resourceSpawnerLinks.Array.data[3].Config
+      value: 
+      objectReference: {fileID: 11400000, guid: ed265832e17f17448a14d95668e21ca1,
+        type: 2}
+    - target: {fileID: 9083860211722615590, guid: 03d2111c33a89124482b02ce3bfba7a7,
+        type: 3}
+      propertyPath: _resourceSpawnerLinks.Array.data[2].Spawner
+      value: 
+      objectReference: {fileID: 4617506293269001598}
+    - target: {fileID: 9083860211722615590, guid: 03d2111c33a89124482b02ce3bfba7a7,
+        type: 3}
+      propertyPath: _resourceSpawnerLinks.Array.data[3].Spawner
+      value: 
+      objectReference: {fileID: 4617506293269001597}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 03d2111c33a89124482b02ce3bfba7a7, type: 3}
+--- !u!114 &4617506293269001597 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3105193745417723069, guid: 03d2111c33a89124482b02ce3bfba7a7,
+    type: 3}
+  m_PrefabInstance: {fileID: 4617506293269001596}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 687e66d0d3953f649b6f14752936b352, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &4617506293269001598 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1567744932844783301, guid: 03d2111c33a89124482b02ce3bfba7a7,
+    type: 3}
+  m_PrefabInstance: {fileID: 4617506293269001596}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 687e66d0d3953f649b6f14752936b352, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &4879177410060839006
 PrefabInstance:
   m_ObjectHideFlags: 0

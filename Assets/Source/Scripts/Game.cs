@@ -5,6 +5,7 @@ using YG;
 
 public class Game : IInitializable, IDisposable
 {
+    private readonly ResourceDiscovery _resourceDiscovery;
     private readonly SceneNavigator _sceneNavigator;
     private readonly Wallet _wallet;
     private readonly SaveService _saveService;
@@ -37,7 +38,8 @@ public class Game : IInitializable, IDisposable
     MoneyCollector moneyCollector,
     PlayerInputReader playerInputReader,
     LevelPopulation levelPopulation,
-    TerrainTrackMask terrainTrackMask)
+    TerrainTrackMask terrainTrackMask,
+    ResourceDiscovery resourceDiscovery)
     {
         _sceneNavigator = sceneNavigator;
         _wallet = wallet;
@@ -51,6 +53,7 @@ public class Game : IInitializable, IDisposable
         _playerInputReader = playerInputReader;
         _levelPopulation = levelPopulation;
         _terrainTrackMask = terrainTrackMask;
+        _resourceDiscovery = resourceDiscovery;
     }
 
     public void Initialize()
@@ -61,11 +64,13 @@ public class Game : IInitializable, IDisposable
 
         Debug.Log("Scene initialized");
 
-        GameSaveData saveData = _saveService.LoadGameData();
+        GameSaveData saveData = _saveService.GameData;
 
         _wallet.RestoreValue(saveData.WalletValue);
         _totalProgress = saveData.TotalProgress;
         _rover.InitializeUpgrades(saveData.UpgradeData);
+
+        _resourceDiscovery.ResourceDiscovered += OnResourceDiscovered;
 
         _roverBase.ResourceDelivered += OnResourceDelivered;
         _moneyCollector.MoneyCollected += OnMoneyCollected;
@@ -75,6 +80,8 @@ public class Game : IInitializable, IDisposable
 
     public void Dispose()
     {
+        _resourceDiscovery.ResourceDiscovered -= OnResourceDiscovered;
+
         _roverBase.ResourceDelivered -= OnResourceDelivered;
         _moneyCollector.MoneyCollected -= OnMoneyCollected;
 
@@ -94,17 +101,14 @@ public class Game : IInitializable, IDisposable
         if (State != GameState.Running)
             return;
 
-        _rover.SetSoundsEnabled(false);
-
-        Time.timeScale = 0f;
-        _playerInputReader.DisableGameplayInput();
+        SuspendGameplay();
 
         ChangeState(GameState.Paused);
     }
 
     public void Resume()
     {
-        if (State != GameState.Paused)
+        if (State != GameState.Paused && State != GameState.ResourceDiscovery)
             return;
 
         _rover.SetSoundsEnabled(true);
@@ -162,6 +166,16 @@ public class Game : IInitializable, IDisposable
         ChangeState(GameState.Running);
     }
 
+    private void OnResourceDiscovered()
+    {
+        if (State != GameState.Running)
+            return;
+
+        SuspendGameplay();
+
+        ChangeState(GameState.ResourceDiscovery);
+    }
+
     private void OnResourceDelivered(int value)
     {
         _order.AddProgress(value);
@@ -174,9 +188,6 @@ public class Game : IInitializable, IDisposable
 
     private void OnOrderCompleted()
     {
-        _playerInputReader.DisableGameplayInput();
-        _rover.SetSoundsEnabled(false);
-
         _remainingMoneyBonus = _baseMoneySpawner.GetRemainingWorth();
         _totalProgress += _order.Progress;
 
@@ -184,11 +195,11 @@ public class Game : IInitializable, IDisposable
 
         _wallet.Add(_remainingMoneyBonus);
 
-        _saveService.SaveGameData(new(_wallet.Value, _totalProgress, _rover.GetUpgradeData()));
+        _saveService.SaveGameData(_wallet.Value, _totalProgress, _rover.GetUpgradeData());
 
         _baseMoneySpawner.DespawnAll();
 
-        Time.timeScale = 0f;
+        SuspendGameplay();
 
         LevelCompleted?.Invoke(_remainingMoneyBonus, _totalProgress);
 
@@ -202,5 +213,12 @@ public class Game : IInitializable, IDisposable
 
         State = state;
         StateChanged?.Invoke(State);
+    }
+
+    private void SuspendGameplay()
+    {
+        _rover.SetSoundsEnabled(false);
+        _playerInputReader.DisableGameplayInput();
+        Time.timeScale = 0f;
     }
 }

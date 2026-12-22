@@ -32,6 +32,7 @@ public class GameInstaller : MonoInstaller
         Container.Bind<ResourceStorage>().FromComponentInHierarchy().AsSingle();
         Container.Bind<RoverBase>().FromComponentInHierarchy().AsSingle();
         Container.Bind<MoneyCollector>().FromComponentInHierarchy().AsSingle();
+        Container.Bind<ResourceCollector>().FromComponentInHierarchy().AsSingle();
         Container.Bind<BaseMoneySpawner>().FromComponentInHierarchy().AsSingle();
     }
 
@@ -40,6 +41,7 @@ public class GameInstaller : MonoInstaller
         Container.BindInterfacesAndSelfTo<PlayerInputReader>().AsSingle();
         Container.Bind<VirtualInput>().AsSingle();
         Container.BindInstance(new Order(_orderConfig.TargetValue));
+        Container.BindInterfacesAndSelfTo<ResourceDiscovery>().AsSingle();
         Container.BindInterfacesAndSelfTo<Game>().AsSingle();
     }
 

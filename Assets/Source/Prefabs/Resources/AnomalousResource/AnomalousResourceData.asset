@@ -12,7 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6bb493e78b2ad8b448ada83d39bc0034, type: 3}
   m_Name: AnomalousResourceData
   m_EditorClassIdentifier: 
-  _id: 3
+  _resourceType: 3
   _value: 1000
   _mass: 200
   _tier: 4
+  _sprite: {fileID: 21300000, guid: 8a43871a3313264448e51002b8c6c835, type: 3}
+  _nameKey: anomalous

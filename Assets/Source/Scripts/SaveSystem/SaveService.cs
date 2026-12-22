@@ -1,15 +1,18 @@
-using System;
-
 public class SaveService
 {
     private GameSaveData _gameSaveData;
     private SettingsSaveData _settingsSaveData;
     private ISaveStorage _saveStorage;
+    private readonly UpgradeData _initialUpgradeData;
+
+    public GameSaveData GameData => _gameSaveData;
 
     public SaveService(GameSaveData initialData, SettingsSaveData settingsSaveData)
     {
         _gameSaveData = initialData;
         _settingsSaveData = settingsSaveData;
+
+        _initialUpgradeData = initialData.UpgradeData.Copy();
     }
 
     public void Initialize(ISaveStorage saveStorage)
@@ -23,34 +26,30 @@ public class SaveService
         }
     }
 
-    public void SaveGameData(GameSaveData data)
+    public void SaveGameData(int walletValue, int totalProgress, UpgradeData upgradeData)
     {
-        if (data == null)
-            throw new ArgumentNullException(nameof(data));
+        _gameSaveData.UpdateProgress(walletValue, totalProgress, upgradeData);
 
-        _gameSaveData = data;
-
-        _saveStorage.Save(_gameSaveData, _settingsSaveData);
-    }
-
-    public GameSaveData LoadGameData()
-    {
-        return _gameSaveData;
-    }
-
-    public int GetProgress()
-    {
-        return _gameSaveData.TotalProgress;
+        Save();
     }
 
     public void SaveAudioSettings(AudioSettingsSaveData data)
     {
-        if (data == null)
-            throw new ArgumentNullException(nameof(data));
-
         _settingsSaveData.SetAudioSettings(data);
 
+        Save();
+    }
+
+    public void Save()
+    {
         _saveStorage.Save(_gameSaveData, _settingsSaveData);
+    }
+
+    public void ResetProgress()
+    {
+        _gameSaveData = new GameSaveData(0, 0, _initialUpgradeData.Copy(), new ResourceDiscoveryData());
+
+        Save();
     }
 
     public AudioSettingsSaveData LoadAudioSettingsData()

@@ -26,9 +26,9 @@ public class LevelSelector : MonoBehaviour
         }
     }
 
-    private void RefreshCards()
+    public void RefreshCards()
     {
-        int progress = _saveService.GetProgress();
+        int progress = _saveService.GameData.TotalProgress;
 
         for (int i = 0; i < _levelCards.Length; i++)
         {

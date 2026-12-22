@@ -9,4 +9,6 @@ public enum ScreenID
     LevelComplete = 6,
     LevelStartScreen = 7,
     Pause = 8,
+    ResourceDiscovery = 9,
+
 }

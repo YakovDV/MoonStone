@@ -20,7 +20,7 @@ public class ProjectInstaller : MonoInstaller
     public override void InstallBindings()
     {
         Container.Bind<ISaveStorage>().To<YgSaveStorage>().AsSingle();
-        Container.Bind<SaveService>().AsSingle().WithArguments(new GameSaveData(0, 0, _initialUpgradeData), new SettingsSaveData(_audioSettingsSaveData));
+        Container.Bind<SaveService>().AsSingle().WithArguments(new GameSaveData(0, 0, _initialUpgradeData, new()), new SettingsSaveData(_audioSettingsSaveData));
         Container.BindInterfacesAndSelfTo<YgSaveSynchronizer>().AsSingle();
 
         Container.Bind<AudioVolumeSettings>().AsSingle().WithArguments(_audioMixer);
