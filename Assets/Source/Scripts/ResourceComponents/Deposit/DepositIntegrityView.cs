@@ -24,7 +24,6 @@ public class DepositIntegrityView : MonoBehaviour
         _disappearWait = new(_disappearDelay);
 
         _deposit.ValueChanged += OnValueChanged;
-
     }
 
     private void OnEnable()

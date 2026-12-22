@@ -18,6 +18,7 @@ public class UpgradeCard : MonoBehaviour
     [SerializeField] private Image _maxUpgradeLevelImage;
     [SerializeField] private Image _moneyIcon;
     [SerializeField] private Image _notEnoughMoney;
+    [SerializeField] private CanvasGroup _costGroup;
 
     public event Action<UpgradeType> PurchaseRequested;
 
@@ -41,7 +42,8 @@ public class UpgradeCard : MonoBehaviour
         if (upgradeableComponent.Level >= upgradeableComponent.MaxLevel)
         {
             _maxUpgradeLevelImage.enabled = true;
-            _moneyIcon.enabled = false;
+            _costGroup.alpha = 0f;
+            _costGroup.interactable = false;
         }
         else
         {

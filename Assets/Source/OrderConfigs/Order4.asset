@@ -15,7 +15,7 @@ MonoBehaviour:
   RequiredProgress: 3000
   TargetValue: 6000
   Name: Level04
-  LevelThumbnailPrefab: {fileID: 4054112484642490599, guid: cea0e41969c46d640b4890e882f657f8,
+  LevelThumbnailPrefab: {fileID: 4054112484642490599, guid: 684316ac96e82b14e95bd5b2974e0a13,
     type: 3}
   DescriptionKey: HeavyRes
   ObjectiveKey: collect_resources

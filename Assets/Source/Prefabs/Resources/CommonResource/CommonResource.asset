@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6bb493e78b2ad8b448ada83d39bc0034, type: 3}
   m_Name: CommonResource
   m_EditorClassIdentifier: 
-  _id: 
+  _id: 0
   _value: 10
   _mass: 10
   _tier: 1

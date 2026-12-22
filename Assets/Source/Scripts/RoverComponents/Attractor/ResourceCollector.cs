@@ -1,4 +1,4 @@
-using Unity.VisualScripting.FullSerializer;
+using System;
 using UnityEngine;
 
 public class ResourceCollector : MonoBehaviour
@@ -7,6 +7,9 @@ public class ResourceCollector : MonoBehaviour
     [SerializeField] private ResourceStorage _resourceStorage;
 
     public int MaxResourceTier => _maxResourceTier;
+
+    public event Action<ResourceConfig, RejectionReason> CollectionRejected;
+    public event Action<ResourceConfig> ResourceCollected;
 
     private void OnTriggerEnter(Collider other)
     {
@@ -28,10 +31,16 @@ public class ResourceCollector : MonoBehaviour
     public bool CanCollect(ResourceConfig resourceConfig)
     {
         if (_resourceStorage.CanAccept(resourceConfig) == false)
+        {
+            CollectionRejected?.Invoke(resourceConfig, RejectionReason.NotEnoughContaner);
             return false;
+        }
 
         if (resourceConfig.Tier > _maxResourceTier)
+        {
+            CollectionRejected?.Invoke(resourceConfig, RejectionReason.WeakAttractor);
             return false;
+        }
 
         return true;
     }
@@ -42,10 +51,19 @@ public class ResourceCollector : MonoBehaviour
             return false;
 
         if (_resourceStorage.TryAdd(resource.Config) == false)
+        {
+            CollectionRejected?.Invoke(resource.Config, RejectionReason.NotEnoughContaner);
             return false;
+        }
 
         resource.Consume();
 
         return true;
     }
+}
+
+public enum RejectionReason
+{
+    WeakAttractor = 0,
+    NotEnoughContaner = 1,
 }

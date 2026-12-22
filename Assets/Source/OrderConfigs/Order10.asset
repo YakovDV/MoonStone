@@ -15,7 +15,7 @@ MonoBehaviour:
   RequiredProgress: 110000
   TargetValue: 48000
   Name: Level10
-  LevelThumbnailPrefab: {fileID: 4054112484642490599, guid: 3e51d5b59eed3c047a53bcdab6080a30,
+  LevelThumbnailPrefab: {fileID: 4054112484642490599, guid: 7b7763aec7ae7784f9a1bcffc82bb20b,
     type: 3}
   DescriptionKey: DarkSide
   ObjectiveKey: collect_resources

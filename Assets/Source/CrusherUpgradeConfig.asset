@@ -15,20 +15,29 @@ MonoBehaviour:
   _maxLevel: 100
   _damageGroups:
   - StartLevel: 2
-    EndLevel: 10
+    EndLevel: 29
     DamageIncrease: 5
-  - StartLevel: 11
-    EndLevel: 34
+  - StartLevel: 30
+    EndLevel: 30
+    DamageIncrease: 100
+  - StartLevel: 31
+    EndLevel: 59
+    DamageIncrease: 5
+  - StartLevel: 60
+    EndLevel: 60
+    DamageIncrease: 150
+  - StartLevel: 61
+    EndLevel: 84
     DamageIncrease: 10
-  - StartLevel: 35
-    EndLevel: 69
-    DamageIncrease: 15
-  - StartLevel: 70
+  - StartLevel: 85
+    EndLevel: 85
+    DamageIncrease: 220
+  - StartLevel: 86
     EndLevel: 99
-    DamageIncrease: 25
+    DamageIncrease: 20
   - StartLevel: 100
     EndLevel: 100
-    DamageIncrease: 80
+    DamageIncrease: 350
   _costGroups:
   - StartLevel: 2
     EndLevel: 6

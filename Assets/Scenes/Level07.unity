@@ -155,7 +155,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _camera: {fileID: 330585545}
   _trackingPoint: {fileID: 6136001174939250578}
-  _cameraOffset: {x: 0, y: 20, z: -6}
+  _cameraOffset: {x: 0, y: 22, z: -6}
   _cameraAngle: {x: 60, y: 0, z: 0}
   _alternativeOffset: {x: 0, y: 8, z: -10}
   _alternativeAngle: {x: 35, y: 0, z: 0}

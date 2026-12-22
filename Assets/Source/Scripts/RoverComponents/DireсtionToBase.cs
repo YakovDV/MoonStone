@@ -23,7 +23,7 @@ public class DireсtionToBase : MonoBehaviour
         if (_arrowCanvas.alpha == 0)
             return;
 
-        Vector3 direction =  _targetPoint.position - _resourceStorage.transform.position;
+        Vector3 direction = _targetPoint.position - _resourceStorage.transform.position;
 
         _arrowCanvas.transform.rotation = Quaternion.LookRotation(direction, Vector3.up);
     }

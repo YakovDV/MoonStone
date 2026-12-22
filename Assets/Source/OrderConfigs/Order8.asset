@@ -15,7 +15,7 @@ MonoBehaviour:
   RequiredProgress: 50000
   TargetValue: 26000
   Name: Level08
-  LevelThumbnailPrefab: {fileID: 4054112484642490599, guid: 315d359e47ed0b24281d71639952585c,
+  LevelThumbnailPrefab: {fileID: 4054112484642490599, guid: e66ada84c0d1112419b9b96bcd3cae63,
     type: 3}
   DescriptionKey: GettingDarker
   ObjectiveKey: collect_resources
