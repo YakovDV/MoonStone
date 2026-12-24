@@ -195,6 +195,7 @@ public class Game : IInitializable, IDisposable
 
         _wallet.Add(_remainingMoneyBonus);
 
+        _saveService.GameData.LevelCompletionData.MarkCompleted(_config.SceneID);
         _saveService.SaveGameData(_wallet.Value, _totalProgress, _rover.GetUpgradeData());
 
         _baseMoneySpawner.DespawnAll();

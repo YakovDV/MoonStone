@@ -20,4 +20,5 @@ MonoBehaviour:
   DescriptionKey: BlockedPasses
   ObjectiveKey: collect_resources
   RewardedAdValue: 800
+  SceneID: 7
   NextSceneID: 8

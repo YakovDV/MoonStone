@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Playables;
 using Zenject;
 
 public class LevelSelector : MonoBehaviour
@@ -32,9 +33,10 @@ public class LevelSelector : MonoBehaviour
 
         for (int i = 0; i < _levelCards.Length; i++)
         {
-            bool available = progress >= _levelCards[i].GetLevelRequiredProgress();
+            bool available = progress >= _levelCards[i].RequiredProgress;
+            bool completed = _saveService.GameData.LevelCompletionData.IsCompleted(_levelCards[i].SceneID);
 
-            _levelCards[i].RefreshInfo(available, progress);
+            _levelCards[i].RefreshInfo(available, progress, completed);
         }
     }
 

@@ -13,7 +13,7 @@ public class MainMenu : MonoBehaviour
 
     [Inject] private SceneNavigator _sceneNavigator;
 
-    private void Awake()
+    private void Start()
     {
         _panelSwitcher.Show(ScreenID.MainMenu);
     }
@@ -58,6 +58,6 @@ public class MainMenu : MonoBehaviour
 
     private void OnReturnRequested()
     {
-        _panelSwitcher.Show(_panelSwitcher.PreviousScreen);
+        _panelSwitcher.Show(ScreenID.MainMenu);
     }
 }

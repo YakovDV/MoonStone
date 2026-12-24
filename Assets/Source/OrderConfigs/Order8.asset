@@ -20,4 +20,5 @@ MonoBehaviour:
   DescriptionKey: GettingDarker
   ObjectiveKey: collect_resources
   RewardedAdValue: 1000
+  SceneID: 8
   NextSceneID: 9

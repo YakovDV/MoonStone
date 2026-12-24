@@ -2188,12 +2188,12 @@ PrefabInstance:
         type: 3}
       propertyPath: _spatialSFXPlayer
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1606208652}
     - target: {fileID: 6802328579280278918, guid: 03d2111c33a89124482b02ce3bfba7a7,
         type: 3}
       propertyPath: _particleEffectPlayer
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1482887137}
     - target: {fileID: 6950104651209684340, guid: 03d2111c33a89124482b02ce3bfba7a7,
         type: 3}
       propertyPath: _renewable
@@ -2294,7 +2294,7 @@ PrefabInstance:
         type: 3}
       propertyPath: _spatialSFXPlayer
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1606208652}
     - target: {fileID: 9083860211722615590, guid: 03d2111c33a89124482b02ce3bfba7a7,
         type: 3}
       propertyPath: _resourceSpawnerLinks.Array.size

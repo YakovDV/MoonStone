@@ -20,4 +20,5 @@ MonoBehaviour:
   DescriptionKey: HeavyRes
   ObjectiveKey: collect_resources
   RewardedAdValue: 200
+  SceneID: 4
   NextSceneID: 5

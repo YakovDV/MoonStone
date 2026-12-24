@@ -32,7 +32,7 @@ public class GamePresenter : MonoBehaviour
         _completePanel.ExitRequested += _game.Exit;
         _completePanel.NextRequested += _game.Next;
 
-        _settingsPanel.ReturnRequested += OnReturnRequested;
+        _settingsPanel.ReturnRequested += OnSettingsReturnRequested;
 
         _resourceDiscoveredCard.ContinueRequested += OnDiscoveryContinueRequested;
     }
@@ -59,7 +59,7 @@ public class GamePresenter : MonoBehaviour
         _completePanel.ExitRequested -= _game.Exit;
         _completePanel.NextRequested -= _game.Next;
 
-        _settingsPanel.ReturnRequested -= OnReturnRequested;
+        _settingsPanel.ReturnRequested -= OnSettingsReturnRequested;
 
         _resourceDiscoveredCard.ContinueRequested -= OnDiscoveryContinueRequested;
     }
@@ -69,9 +69,9 @@ public class GamePresenter : MonoBehaviour
         _panelSwitcher.Show(ScreenID.Settings);
     }
 
-    private void OnReturnRequested()
+    private void OnSettingsReturnRequested()
     {
-        _panelSwitcher.Show(_panelSwitcher.PreviousScreen);
+        _panelSwitcher.Show(ScreenID.Pause);
     }
 
     private void OnLevelCompleted(int bonus, int progress)
@@ -113,7 +113,7 @@ public class GamePresenter : MonoBehaviour
                 _panelSwitcher.Show(ScreenID.LevelComplete);
                 break;
             case GameState.ResourceDiscovery:
-                _panelSwitcher.Show(ScreenID.ResourceDiscovery);
+                _panelSwitcher.ShowModal(ScreenID.ResourceDiscovery);
                 ShowCurrentDiscovery();
                 break;
         }

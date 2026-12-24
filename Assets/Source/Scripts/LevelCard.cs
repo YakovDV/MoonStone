@@ -9,19 +9,21 @@ public class LevelCard : MonoBehaviour
     private const string TextSeparator = "/";
 
     [SerializeField] private Button _button;
-    [SerializeField] private SceneID _sceneID;
     [SerializeField] private OrderConfig _orderConfig;
     [SerializeField] private TextMeshProUGUI _title;
     [SerializeField] private RectTransform _thumbnailContainer;
     [SerializeField] private TextMeshProUGUI _requiredProgressText;
     [SerializeField] private Image _accsessible;
     [SerializeField] private Image _unaccsessible;
+    [SerializeField] private Image _completed;
     [SerializeField] private Image _lockedTone;
 
     [Inject] private LocalizationService _localization;
 
     private RectTransform _currentThumbnail;
 
+    public SceneID SceneID => _orderConfig.SceneID;
+    public int RequiredProgress => _orderConfig.RequiredProgress;
     public event Action<SceneID> StartLevelRequested;
 
     private void Awake()
@@ -39,11 +41,21 @@ public class LevelCard : MonoBehaviour
         _button.onClick.RemoveListener(RequestStartLevel);
     }
 
-    public void RefreshInfo(bool available, int progress)
+    public void RefreshInfo(bool available, int progress, bool complited)
     {
         _button.interactable = available;
 
-        _accsessible.enabled = available;
+        if (complited == true)
+        {
+            _completed.enabled = true;
+            _accsessible.enabled = false;
+        }
+        else
+        {
+            _accsessible.enabled = available;
+            _completed.enabled = false;
+        }
+
         _unaccsessible.enabled = !available;
         _lockedTone.enabled = !available;
 
@@ -55,14 +67,9 @@ public class LevelCard : MonoBehaviour
         RefreshName();
     }
 
-    public int GetLevelRequiredProgress()
-    {
-        return _orderConfig.RequiredProgress;
-    }
-
     private void RequestStartLevel()
     {
-        StartLevelRequested?.Invoke(_sceneID);
+        StartLevelRequested?.Invoke(_orderConfig.SceneID);
     }
 
     private void RefreshName()

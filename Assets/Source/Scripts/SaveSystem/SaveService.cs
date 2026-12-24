@@ -47,7 +47,7 @@ public class SaveService
 
     public void ResetProgress()
     {
-        _gameSaveData = new GameSaveData(0, 0, _initialUpgradeData.Copy(), new ResourceDiscoveryData());
+        _gameSaveData = new GameSaveData(0, 0, _initialUpgradeData.Copy(), new ResourceDiscoveryData(), new());
 
         Save();
     }

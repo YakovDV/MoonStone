@@ -20,4 +20,5 @@ MonoBehaviour:
   DescriptionKey: DarkSide
   ObjectiveKey: collect_resources
   RewardedAdValue: 1500
+  SceneID: 9
   NextSceneID: 10

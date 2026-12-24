@@ -20,4 +20,5 @@ MonoBehaviour:
   DescriptionKey: SuperdenseRes
   ObjectiveKey: collect_resources
   RewardedAdValue: 500
+  SceneID: 6
   NextSceneID: 7

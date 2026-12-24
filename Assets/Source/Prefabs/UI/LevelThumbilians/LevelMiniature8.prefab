@@ -149,8 +149,8 @@ MonoBehaviour:
   m_IgnoreLayout: 0
   m_MinWidth: 150
   m_MinHeight: 166
-  m_PreferredWidth: 312
-  m_PreferredHeight: 312
+  m_PreferredWidth: 512
+  m_PreferredHeight: 512
   m_FlexibleWidth: 0
   m_FlexibleHeight: 0
   m_LayoutPriority: 1

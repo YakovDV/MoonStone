@@ -10,5 +10,6 @@ public class OrderConfig : ScriptableObject
     public string DescriptionKey;
     public string ObjectiveKey;
     public int RewardedAdValue;
+    public SceneID SceneID;
     public SceneID NextSceneID;
 }

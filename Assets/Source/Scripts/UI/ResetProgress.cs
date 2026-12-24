@@ -7,6 +7,8 @@ public class ResetProgress : MonoBehaviour
 {
     [Inject] private SaveService _saveService;
 
+    [SerializeField] private SettingsPanel _settingsPanel;
+
     [SerializeField] private Button _resetSaveButton;
     [SerializeField] private Button _confirmButton;
     [SerializeField] private Button _cancelButton;
@@ -27,6 +29,8 @@ public class ResetProgress : MonoBehaviour
         _resetSaveButton.onClick.AddListener(OpenConfirmationPanel);
         _confirmButton.onClick.AddListener(ResetSaveData);
         _cancelButton.onClick.AddListener(CloseConfirmationPanel);
+
+        _settingsPanel.ReturnRequested += OnReturnRequested;
     }
 
     private void OnDisable()
@@ -34,6 +38,8 @@ public class ResetProgress : MonoBehaviour
         _resetSaveButton.onClick.RemoveListener(OpenConfirmationPanel);
         _confirmButton.onClick.RemoveListener(ResetSaveData);
         _cancelButton.onClick.RemoveListener(CloseConfirmationPanel);
+
+        _settingsPanel.ReturnRequested -= OnReturnRequested;
     }
 
     public void CloseConfirmationPanel()
@@ -41,6 +47,8 @@ public class ResetProgress : MonoBehaviour
         _confirmationPanel.alpha = 0f;
         _confirmationPanel.blocksRaycasts = false;
         _confirmationPanel.interactable = false;
+
+        _settingsPanel.ShowAudioSettings();
 
         _resetSaveButton.gameObject.SetActive(true);
         ConfirmationClosed?.Invoke();
@@ -57,11 +65,18 @@ public class ResetProgress : MonoBehaviour
         _confirmationPanel.alpha = 1f;
         _confirmationPanel.blocksRaycasts = true;
         _confirmationPanel.interactable = true;
+
+        _settingsPanel.HideAudioSettings();
     }
 
     private void ResetSaveData()
     {
         _saveService.ResetProgress();
+        CloseConfirmationPanel();
+    }
+
+    private void OnReturnRequested()
+    {
         CloseConfirmationPanel();
     }
 }

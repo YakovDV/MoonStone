@@ -20,9 +20,7 @@ public class UIPanel : MonoBehaviour
         _canvasGroup = GetComponent<CanvasGroup>();
 
         _canvasGroup.alpha = 1.0f;
-        _canvasGroup.interactable = true;
-        _canvasGroup.blocksRaycasts = true;
-        IsActive = true;
+        SetInteractable(true);
     }
 
     public void Close()
@@ -30,8 +28,12 @@ public class UIPanel : MonoBehaviour
         _canvasGroup = GetComponent<CanvasGroup>();
 
         _canvasGroup.alpha = 0f;
-        _canvasGroup.interactable = false;
-        _canvasGroup.blocksRaycasts = false;
-        IsActive = false;
+        SetInteractable(false);
+    }
+
+    public void SetInteractable(bool isInteractable)
+    {
+        _canvasGroup.interactable = isInteractable;
+        _canvasGroup.blocksRaycasts = isInteractable;
     }
 }
