@@ -110,6 +110,67 @@ MonoBehaviour:
   _prefab: {fileID: 5022891988334837739, guid: 5bb26ded765c0814ebb0675eea327ae7, type: 3}
   _poolCapacity: 250
   _poolMaxSize: 250
+--- !u!1 &1853954178731651442
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6720707810603391855}
+  - component: {fileID: 1715580328500488594}
+  - component: {fileID: 7229904275752293988}
+  m_Layer: 0
+  m_Name: CrystalSpawner
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6720707810603391855
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1853954178731651442}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6381515491232930563}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1715580328500488594
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1853954178731651442}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 687e66d0d3953f649b6f14752936b352, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _objectPool: {fileID: 7229904275752293988}
+--- !u!114 &7229904275752293988
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1853954178731651442}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad3bd0070c6ed3b49ac56ec0f50767f8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _prefab: {fileID: 5022891988334837739, guid: 4dd6ffae19a0f6c41af2dc46bf38f94e, type: 3}
+  _poolCapacity: 250
+  _poolMaxSize: 250
 --- !u!1 &1963172729111709107
 GameObject:
   m_ObjectHideFlags: 0
@@ -190,8 +251,8 @@ MonoBehaviour:
     _pitch: 1
     _randomizePitch: 0
     _pitchRange: {x: 0.9, y: 1.1}
-  _cameraShakeDuration: 0.15
-  _cameraShakeMagnitude: 0.15
+  _cameraShakeDuration: 0.4
+  _cameraShakeMagnitude: 0.4
 --- !u!1 &2313195069016651938
 GameObject:
   m_ObjectHideFlags: 0
@@ -409,6 +470,7 @@ Transform:
   - {fileID: 6738683161459470235}
   - {fileID: 8899023749185783245}
   - {fileID: 1345071117361178098}
+  - {fileID: 6720707810603391855}
   m_Father: {fileID: 581218750123943220}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &9083860211722615590
@@ -432,6 +494,8 @@ MonoBehaviour:
     Spawner: {fileID: 1567744932844783301}
   - Config: {fileID: 11400000, guid: ed265832e17f17448a14d95668e21ca1, type: 2}
     Spawner: {fileID: 3105193745417723069}
+  - Config: {fileID: 11400000, guid: 47150f813b233d24c9910979101d10c6, type: 2}
+    Spawner: {fileID: 1715580328500488594}
   _fragmentHeightOffset: 1.5
   _explosionForce: 20
   _explosionRadius: 10

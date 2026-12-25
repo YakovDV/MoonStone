@@ -11,7 +11,8 @@ public class BaseMoneySpawner : MonoBehaviour
     [SerializeField] private Transform _explosionCenterPoint;
     [SerializeField] private float _minForce = 300f;
     [SerializeField] private float _maxForce = 500f;
-    [SerializeField] private int _moneyWorth = 100;
+    [SerializeField] private int _minMoneyWorth = 100;
+    [SerializeField] private int _maxMoneyCount = 10;
 
     [SerializeField] private MoneyEffector _effectPlayer;
 
@@ -61,9 +62,11 @@ public class BaseMoneySpawner : MonoBehaviour
 
     private IEnumerator SpawnFrequently()
     {
+        int moneyWorth = Mathf.Max(_minMoneyWorth, Mathf.CeilToInt(_remainingValue / _maxMoneyCount));
+
         while (_remainingValue > 0)
         {
-            int worth = Mathf.Min(_moneyWorth, _remainingValue);
+            int worth = Mathf.Min(moneyWorth, _remainingValue);
 
             Money money = _moneySpawner.Spawn(_moneySpawnPoint.position);
 

@@ -8,7 +8,7 @@ public class ResourceUnloadZone : MonoBehaviour, IResourceReceiver
 
     public Transform ReceivePoint => _receivePoint;
 
-    public event Action<int> Unloaded;
+    public event Action<CargoData> Unloaded;
 
     private void Awake()
     {
@@ -25,7 +25,7 @@ public class ResourceUnloadZone : MonoBehaviour, IResourceReceiver
         if (CanReceive(storage) == false)
             return false;
 
-        Unloaded?.Invoke(storage.CurrentResourcesValue);
+        Unloaded?.Invoke(storage.GetCargoSnapshot());
 
         storage.Clear();
 

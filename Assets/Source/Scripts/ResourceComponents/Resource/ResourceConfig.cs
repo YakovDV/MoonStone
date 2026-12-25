@@ -30,4 +30,5 @@ public enum ResourceType
     Heavy = 1,
     Superdense = 2,
     Anomalous = 3,
+    Crystal = 4,
 }

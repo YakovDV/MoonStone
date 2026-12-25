@@ -46,3 +46,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _prefab: {fileID: 1035812129480616099, guid: bfd9595f387ebfe4ab82d0f447cdb039, type: 3}
   _showPreview: 1
+  _gizmosColor: {r: 1, g: 1, b: 1, a: 1}

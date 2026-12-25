@@ -1226,8 +1226,8 @@ MonoBehaviour:
   _resourceDrops:
   - _resource: {fileID: 11400000, guid: 76dffbdd60d75044aa5a2c55868b03e3, type: 2}
     _chance: 1
-    _minAmount: 20
-    _maxAmount: 20
+    _minAmount: 40
+    _maxAmount: 40
   _renewable: 0
   _respawnInterval: 3
   _gizmosColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
@@ -1611,14 +1611,14 @@ Transform:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
+  - {fileID: 422027139}
+  - {fileID: 2142549909}
   - {fileID: 410087041}
   - {fileID: 832575519}
   - {fileID: 1098062492}
   - {fileID: 4879177410060839006}
+  - {fileID: 8147354574116452959}
   - {fileID: 1722279861}
   - {fileID: 1356068658}
   - {fileID: 1326986220}
-  - {fileID: 2142549909}
-  - {fileID: 422027139}
   - {fileID: 89407993}
-  - {fileID: 8147354574116452959}

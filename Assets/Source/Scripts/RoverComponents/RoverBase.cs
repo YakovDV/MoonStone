@@ -6,7 +6,7 @@ public class RoverBase : MonoBehaviour
     [SerializeField] private ResourceUnloadZone _resourceUnloadZone;
     [SerializeField] private BaseMoneySpawner _moneySpawner;
 
-    public event Action<int> ResourceDelivered;
+    public event Action<CargoData> ResourceDelivered;
 
     private void OnEnable()
     {
@@ -23,9 +23,11 @@ public class RoverBase : MonoBehaviour
         
     }
 
-    private void OnUnloaded(int value)
+    private void OnUnloaded(CargoData cargoData)
     {
-        _moneySpawner.Spawn(value);
-        ResourceDelivered?.Invoke(value);
+        CargoData cargo = cargoData.CreateSnapshot();
+
+        _moneySpawner.Spawn(cargo.TotalValue);
+        ResourceDelivered?.Invoke(cargo);
     }
 }

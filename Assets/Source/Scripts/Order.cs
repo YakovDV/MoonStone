@@ -2,25 +2,34 @@ using System;
 
 public class Order
 {
+    private readonly bool _isRequiredResource;
+
     public int Progress { get; private set; }
     public int RequiredValue { get; }
+    public ResourceType RequiredResource { get; }
 
-    public bool IsCompleted => Progress >= RequiredValue;
+    public bool IsCompleted { get; private set; }
 
     public event Action<float> ProgressChanged;
     public event Action Completed;
 
-    public Order(int requiredValue)
+    public Order(OrderConfig config)
     {
-        RequiredValue = requiredValue;
+        RequiredValue = config.TargetValue;
+        RequiredResource = config.RequiredResourceType;
+
+        _isRequiredResource = config.IsRequiredResource;
     }
 
-    public void AddProgress(int value)
+    public void ApplyDelivery(CargoData cargoData)
     {
-        if (value <= 0 || IsCompleted)
+        if (IsCompleted)
             return;
 
-        Progress += value;
+        Progress += cargoData.TotalValue;
+
+        IsCompleted = _isRequiredResource ? cargoData.Contains(RequiredResource) : Progress >= RequiredValue;
+
         ProgressChanged?.Invoke(Progress);
 
         if (IsCompleted)
@@ -30,6 +39,8 @@ public class Order
     public void Reset()
     {
         Progress = 0;
+        IsCompleted = false;
+
         ProgressChanged?.Invoke(Progress);
     }
 }

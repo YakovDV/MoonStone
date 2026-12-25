@@ -36,7 +36,7 @@ public class GameInstaller : MonoInstaller
     {
         Container.BindInterfacesAndSelfTo<PlayerInputReader>().AsSingle();
         Container.Bind<VirtualInput>().AsSingle();
-        Container.BindInstance(new Order(_orderConfig.TargetValue));
+        Container.BindInstance(new Order(_orderConfig));
         Container.BindInterfacesAndSelfTo<ResourceDiscovery>().AsSingle();
         Container.BindInterfacesAndSelfTo<Game>().AsSingle();
     }

@@ -6,13 +6,12 @@ public class ResourceStorage : MonoBehaviour, IStorage
     [SerializeField] private float _baseCapacity = 100f;
     private float _maxCapacity = 100f;
 
-    private float _currentResourcesMass;
-    private int _currentResourcesValue;
+    private CargoData _cargoData = new();
 
     public float BaseCapacity => _baseCapacity;
     public float MaxCapacity => _maxCapacity;
-    public float CurrentResourcesMass => _currentResourcesMass;
-    public int CurrentResourcesValue => _currentResourcesValue;
+    public float CurrentResourcesMass => _cargoData.TotalMass;
+    public int CurrentResourcesValue => _cargoData.TotalValue;
 
     public event Action<float> MassChanged;
     public event Action<int> ValueChanged;
@@ -22,9 +21,17 @@ public class ResourceStorage : MonoBehaviour, IStorage
         _maxCapacity = _baseCapacity;
     }
 
+    public CargoData GetCargoSnapshot()
+    {
+        return _cargoData.CreateSnapshot();
+    }
+
     public bool CanAccept(ResourceConfig config)
     {
-        return _currentResourcesMass + config.Mass <= _maxCapacity;
+        if (config.Value < 0 || config.Mass < 0)
+            return false;
+
+        return _cargoData.TotalMass + config.Mass <= _maxCapacity;
     }
 
     public bool TryAdd(ResourceConfig config)
@@ -41,26 +48,24 @@ public class ResourceStorage : MonoBehaviour, IStorage
 
     public void Clear()
     {
-        _currentResourcesMass = 0;
-        _currentResourcesValue = 0;
+        _cargoData.Clear();
 
-        MassChanged?.Invoke(0);
-        ValueChanged?.Invoke(0);
+        MassChanged?.Invoke(_cargoData.TotalMass);
+        ValueChanged?.Invoke(_cargoData.TotalValue);
     }
 
     public void SetMaxCapacity(float capacity)
     {
         _maxCapacity = capacity;
 
-        MassChanged?.Invoke(_currentResourcesMass);
+        MassChanged?.Invoke(_cargoData.TotalMass);
     }
 
     private void AddResource(ResourceConfig config)
     {
-        _currentResourcesMass += config.Mass;
-        _currentResourcesValue += config.Value;
+        _cargoData.Add(config);
 
-        MassChanged?.Invoke(_currentResourcesMass);
-        ValueChanged?.Invoke(_currentResourcesValue);
+        MassChanged?.Invoke(_cargoData.TotalMass);
+        ValueChanged?.Invoke(_cargoData.TotalValue);
     }
 }

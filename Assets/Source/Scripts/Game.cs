@@ -177,9 +177,9 @@ public class Game : IInitializable, IDisposable
         ChangeState(GameState.ResourceDiscovery);
     }
 
-    private void OnResourceDelivered(int value)
+    private void OnResourceDelivered(CargoData cargoData)
     {
-        _order.AddProgress(value);
+        _order.ApplyDelivery(cargoData);
     }
 
     private void OnMoneyCollected(int value)

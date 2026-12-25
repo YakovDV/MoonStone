@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b8bebd0e9927cab4fb1c2f65ef7c8f16, type: 3}
   m_Name: Order11
   m_EditorClassIdentifier: 
+  _showTutorial: 0
   RequiredProgress: 160000
   TargetValue: 75000
-  Name: Level10
+  Name: Level11
   LevelThumbnailPrefab: {fileID: 4054112484642490599, guid: 315d359e47ed0b24281d71639952585c,
     type: 3}
   DescriptionKey: DarkSide

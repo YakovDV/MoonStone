@@ -2,13 +2,12 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 using Zenject;
-using static UnityEngine.Rendering.DebugUI;
 
 [RequireComponent(typeof(Slider))]
 public class ProgressBar : MonoBehaviour
 {
-    [SerializeField] private float _sliderSpeed = 100f;
-    
+    [SerializeField, Min(0.01f)] private float _fillDuration = 0.6f;
+
     private Order _order;
 
     private Slider _slider;
@@ -74,15 +73,20 @@ public class ProgressBar : MonoBehaviour
         _smoothSliderCoroutine = StartCoroutine(ChangeSliderSmooth(mass));
     }
 
-    private IEnumerator ChangeSliderSmooth(float health)
+    private IEnumerator ChangeSliderSmooth(float targetValue)
     {
-        while (Mathf.Approximately(_slider.value, health) == false)
+        targetValue = Mathf.Clamp(targetValue, _slider.minValue, _slider.maxValue);
+
+        float speed = (_slider.maxValue - _slider.minValue) / _fillDuration;
+
+        while (Mathf.Approximately(_slider.value, targetValue) == false)
         {
-            _slider.value = Mathf.MoveTowards(_slider.value, health, _sliderSpeed * Time.deltaTime);
+            _slider.value = Mathf.MoveTowards(_slider.value, targetValue, speed * Time.unscaledDeltaTime);
 
             yield return null;
         }
 
-        _slider.value = health;
+        _slider.value = targetValue;
+        _smoothSliderCoroutine = null;
     }
 }

@@ -82,7 +82,7 @@ GameObject:
   - component: {fileID: 7919267230179836823}
   - component: {fileID: 8594852031098615801}
   m_Layer: 12
-  m_Name: BaseStation_StaticExtractor_V2
+  m_Name: BaseStation
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5326,15 +5326,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c2abb6a2dcc3e7140b5ba479fd4825e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _moneySpawner: {fileID: 0}
+  _moneySpawner: {fileID: 1559609979346286403}
   _moneySpawnPoint: {fileID: 7609398752582365429}
   _spawnRandomness: 0.2
   _frequency: 0.1
   _explosionCenterPoint: {fileID: 3858846144458408195}
   _minForce: 10
   _maxForce: 20
-  _moneyWorth: 10
-  _effectPlayer: {fileID: 0}
+  _moneyWorth: 100
+  _effectPlayer: {fileID: 3763672308730823758}
 --- !u!1 &5063856553735926713
 GameObject:
   m_ObjectHideFlags: 0
