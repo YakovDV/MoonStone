@@ -69,8 +69,8 @@ MonoBehaviour:
   _resourceDrops:
   - _resource: {fileID: 11400000, guid: 76dffbdd60d75044aa5a2c55868b03e3, type: 2}
     _chance: 1
-    _minAmount: 50
-    _maxAmount: 80
+    _minAmount: 10
+    _maxAmount: 10
   _renewable: 0
   _respawnInterval: 3
   _gizmosColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}

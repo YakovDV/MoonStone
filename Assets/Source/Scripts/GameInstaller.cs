@@ -21,18 +21,14 @@ public class GameInstaller : MonoInstaller
 
     private void BindSceneComponents()
     {
-        Container.Bind<CameraMover>().FromComponentInHierarchy().AsSingle();
+        Container.Bind<RoverSpawnPoint>().FromComponentInHierarchy().AsSingle();
+
         Container.Bind<TerrainTrackMask>().FromComponentInHierarchy().AsSingle();
 
         Container.Bind<ResourceScatterZone>().FromComponentsInHierarchy().AsCached();
         Container.Bind<DepositSpawnZone>().FromComponentsInHierarchy().AsCached();
-        Container.Bind<LevelPopulation>().FromComponentInHierarchy().AsSingle();
 
-        Container.Bind<Rover>().FromComponentInHierarchy().AsSingle();
-        Container.Bind<ResourceStorage>().FromComponentInHierarchy().AsSingle();
         Container.Bind<RoverBase>().FromComponentInHierarchy().AsSingle();
-        Container.Bind<MoneyCollector>().FromComponentInHierarchy().AsSingle();
-        Container.Bind<ResourceCollector>().FromComponentInHierarchy().AsSingle();
         Container.Bind<BaseMoneySpawner>().FromComponentInHierarchy().AsSingle();
     }
 

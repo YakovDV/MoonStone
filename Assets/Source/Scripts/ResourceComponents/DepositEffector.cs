@@ -4,12 +4,12 @@ using Zenject;
 public class DepositEffector : MonoBehaviour
 {
     [Inject] private CameraMover _cameraMover;
+    [Inject] private SpatialSFXPlayer _spatialSFXPlayer;
 
     [SerializeField] private DepositSpawnDispatcher _dispatcher;
     [SerializeField] private ParticleEffectPlayer _particleEffectPlayer;
 
     [Header("Audio effect")]
-    [SerializeField] private SpatialSFXPlayer _spatialSFXPlayer;
     [SerializeField] private SFXID sfxID;
     [SerializeField] private SFXSettings _sfxSettings;
 

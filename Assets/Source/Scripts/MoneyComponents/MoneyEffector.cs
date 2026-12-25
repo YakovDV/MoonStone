@@ -1,11 +1,12 @@
 using UnityEngine;
+using Zenject;
 
 public class MoneyEffector : MonoBehaviour
 {
+    [Inject] private SpatialSFXPlayer _spatialSFXPlayer;
     [SerializeField] private ParticleEffectPlayer _particleEffectPlayer;
 
     [Header("Audio effect")]
-    [SerializeField] private SpatialSFXPlayer _spatialSFXPlayer;
     [SerializeField] private SFXID sfxID;
     [SerializeField] private SFXSettings _sfxSettings;
 

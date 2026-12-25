@@ -5553,7 +5553,7 @@ MonoBehaviour:
         m_NumColorKeys: 2
         m_NumAlphaKeys: 2
       m_ColorMin: {r: 0, g: 0, b: 0, a: 0}
-      m_ColorMax: {r: 0.5019608, g: 0.4732773, b: 0.40156865, a: 1}
+      m_ColorMax: {r: 0.3, g: 0.28483146, b: 0.23932585, a: 1}
     FragmentColor:
       m_Mode: 0
       m_GradientMin:
@@ -5746,7 +5746,7 @@ MonoBehaviour:
         m_NumColorKeys: 2
         m_NumAlphaKeys: 2
       m_ColorMin: {r: 0, g: 0, b: 0, a: 0}
-      m_ColorMax: {r: 0.45490196, g: 0.3503268, b: 0.2039216, a: 1}
+      m_ColorMax: {r: 0.3, g: 0.3, b: 0.3, a: 1}
     FragmentColor:
       m_Mode: 0
       m_GradientMin:
@@ -5939,7 +5939,7 @@ MonoBehaviour:
         m_NumColorKeys: 2
         m_NumAlphaKeys: 2
       m_ColorMin: {r: 0, g: 0, b: 0, a: 0}
-      m_ColorMax: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+      m_ColorMax: {r: 0.3, g: 0.23089889, b: 0.13483147, a: 1}
     FragmentColor:
       m_Mode: 0
       m_GradientMin:
@@ -6132,7 +6132,7 @@ MonoBehaviour:
         m_NumColorKeys: 2
         m_NumAlphaKeys: 2
       m_ColorMin: {r: 0, g: 0, b: 0, a: 0}
-      m_ColorMax: {r: 0.3486842, g: 0.4495614, b: 0.5, a: 1}
+      m_ColorMax: {r: 0.15, g: 0.25000006, b: 0.3, a: 1}
     FragmentColor:
       m_Mode: 0
       m_GradientMin:
@@ -6245,7 +6245,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _resourceStorage: {fileID: 5150981356504253350}
-  _targetPoint: {fileID: 0}
   _arrowCanvas: {fileID: 723466092096665277}
 --- !u!225 &723466092096665277
 CanvasGroup:
@@ -6554,7 +6553,7 @@ Transform:
   m_GameObject: {fileID: 1117157385940453595}
   serializedVersion: 2
   m_LocalRotation: {x: -0.70710677, y: -0, z: -0, w: 0.70710677}
-  m_LocalPosition: {x: 0, y: 0, z: -0}
+  m_LocalPosition: {x: 0.01, y: 0.54, z: 0.47}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -6750,7 +6749,7 @@ ParticleSystem:
       serializedVersion: 2
       minMaxState: 0
       minColor: {r: 1, g: 1, b: 1, a: 1}
-      maxColor: {r: 0.7283019, g: 0.67637503, b: 0.5702741, a: 1}
+      maxColor: {r: 0, g: 1, b: 1, a: 1}
       maxGradient:
         serializedVersion: 2
         key0: {r: 1, g: 1, b: 1, a: 1}
@@ -10470,7 +10469,7 @@ ParticleSystem:
         m_RotationOrder: 4
     maxLights: 20
   TrailModule:
-    enabled: 0
+    enabled: 1
     mode: 0
     ratio: 1
     lifetime:
@@ -11314,6 +11313,7 @@ ParticleSystemRenderer:
   m_RendererPriority: 0
   m_Materials:
   - {fileID: 2100000, guid: af4110bd7d35f9b4eb89328467e3c01f, type: 2}
+  - {fileID: 2100000, guid: 0be45f55f554b0842aaff53b315a556c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -11629,7 +11629,7 @@ Transform:
   m_GameObject: {fileID: 2063291374685330157}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -0}
+  m_LocalPosition: {x: 0.02, y: 1.05, z: 1.18}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -11771,7 +11771,7 @@ ParticleSystem:
     startSpeed:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 0.2
+      scalar: 1
       minScalar: 5
       maxCurve:
         serializedVersion: 2
@@ -11825,7 +11825,7 @@ ParticleSystem:
       serializedVersion: 2
       minMaxState: 0
       minColor: {r: 1, g: 1, b: 1, a: 1}
-      maxColor: {r: 0.5, g: 0.45, b: 0.4, a: 1}
+      maxColor: {r: 0.20859376, g: 0.26953125, b: 0.3, a: 1}
       maxGradient:
         serializedVersion: 2
         key0: {r: 1, g: 1, b: 1, a: 1}
@@ -11889,7 +11889,7 @@ ParticleSystem:
     startSize:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 2
+      scalar: 3
       minScalar: 1
       maxCurve:
         serializedVersion: 2
@@ -12213,7 +12213,7 @@ ParticleSystem:
     gravityModifier:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 0.05
+      scalar: 0
       minScalar: 0
       maxCurve:
         serializedVersion: 2
@@ -12266,7 +12266,7 @@ ParticleSystem:
   ShapeModule:
     serializedVersion: 6
     enabled: 1
-    type: 2
+    type: 5
     angle: 25
     length: 5
     boxThickness: {x: 0, y: 0, z: 0}
@@ -12274,7 +12274,7 @@ ParticleSystem:
     donutRadius: 0.2
     m_Position: {x: 0, y: 0, z: 0}
     m_Rotation: {x: 0, y: 0, z: 0}
-    m_Scale: {x: 1.64, y: 1.32, z: 0.89}
+    m_Scale: {x: 3, y: 1.32, z: 0.89}
     placementMode: 0
     m_MeshMaterialIndex: 0
     m_MeshNormalOffset: 0
@@ -12350,10 +12350,10 @@ ParticleSystem:
     m_TextureAlphaAffectsParticles: 1
     m_TextureBilinearFiltering: 0
     randomDirectionAmount: 0
-    sphericalDirectionAmount: 0
+    sphericalDirectionAmount: 0.85
     randomPositionAmount: 0
     radius:
-      value: 1
+      value: 0.78
       mode: 0
       spread: 0
       speed:
@@ -16453,7 +16453,7 @@ GameObject:
   - component: {fileID: 6318077088415671585}
   - component: {fileID: 1035812129480616099}
   m_Layer: 10
-  m_Name: ROVER 1
+  m_Name: ROVER
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -16467,8 +16467,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2285410969839539595}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0.9999612, z: 0, w: 0.008813909}
-  m_LocalPosition: {x: -6.85, y: 0.0000011920929, z: -66.92}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -16484,7 +16484,7 @@ Transform:
   - {fileID: 7375586663060854225}
   - {fileID: 3325825917930392279}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 178.99, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!111 &1726600090927034266
 Animation:
   m_ObjectHideFlags: 0
@@ -16590,9 +16590,9 @@ MonoBehaviour:
   _groundMask:
     serializedVersion: 2
     m_Bits: 256
-  _drawDebug: 0
-  _drawGizmos: 0
-  _probesGizmosRadius: 0.5
+  _drawDebug: 1
+  _drawGizmos: 1
+  _probesGizmosRadius: 0.3
   _probesGizmosColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
 --- !u!114 &8806328893459720180
 MonoBehaviour:
@@ -16609,7 +16609,7 @@ MonoBehaviour:
   _bodyCollider: {fileID: 797224145937764095}
   _collisionMask:
     serializedVersion: 2
-    m_Bits: 21046
+    m_Bits: 21302
   _skinWidth: 0.02
   _movementIterations: 3
   _depenetrationIterations: 3
@@ -16863,8 +16863,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.5019608}
-  m_RaycastTarget: 1
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -22253,7 +22253,6 @@ GameObject:
   - component: {fileID: 5515232211145199243}
   - component: {fileID: 5923961478975365721}
   - component: {fileID: 4407262411175269047}
-  - component: {fileID: 1243316624010454010}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -22327,23 +22326,6 @@ MonoBehaviour:
   m_DefaultSpriteDPI: 96
   m_DynamicPixelsPerUnit: 1
   m_PresetInfoIsWorld: 1
---- !u!114 &1243316624010454010
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3412681383388969657}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_IgnoreReversedGraphics: 1
-  m_BlockingObjects: 0
-  m_BlockingMask:
-    serializedVersion: 2
-    m_Bits: 0
 --- !u!1 &3530218972879651404
 GameObject:
   m_ObjectHideFlags: 0
@@ -27510,7 +27492,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: -5846688480788474933, guid: 29e9e6279a868ec4496d1d37842104a4,
     type: 2}
-  m_audioClip: {fileID: 8300000, guid: 6c7e5cb78c7cbee41b0f690884e38817, type: 3}
+  m_audioClip: {fileID: 8300000, guid: de554fca5cd8e9f45bcd0c394ea6c9f5, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
@@ -27623,7 +27605,7 @@ Transform:
   m_GameObject: {fileID: 4556605826384435846}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.01, y: 0, z: 0.41}
+  m_LocalPosition: {x: 0.01, y: 0.54, z: 0.28}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -27767,7 +27749,7 @@ ParticleSystem:
     startSpeed:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 1
+      scalar: 0.4
       minScalar: 5
       maxCurve:
         serializedVersion: 2
@@ -27821,7 +27803,7 @@ ParticleSystem:
       serializedVersion: 2
       minMaxState: 0
       minColor: {r: 1, g: 1, b: 1, a: 1}
-      maxColor: {r: 0.7509433, g: 0.67584896, b: 0.6007546, a: 1}
+      maxColor: {r: 0.2775, g: 0.27, b: 0.3, a: 1}
       maxGradient:
         serializedVersion: 2
         key0: {r: 1, g: 1, b: 1, a: 1}
@@ -27885,7 +27867,7 @@ ParticleSystem:
     startSize:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 3
+      scalar: 2.5
       minScalar: 1
       maxCurve:
         serializedVersion: 2
@@ -28209,7 +28191,7 @@ ParticleSystem:
     gravityModifier:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 0.05
+      scalar: 0
       minScalar: 0
       maxCurve:
         serializedVersion: 2
@@ -28262,7 +28244,7 @@ ParticleSystem:
   ShapeModule:
     serializedVersion: 6
     enabled: 1
-    type: 2
+    type: 5
     angle: 25
     length: 5
     boxThickness: {x: 0, y: 0, z: 0}
@@ -28270,7 +28252,7 @@ ParticleSystem:
     donutRadius: 0.2
     m_Position: {x: 0, y: 0.2, z: 0.8}
     m_Rotation: {x: 0, y: 0, z: 0}
-    m_Scale: {x: 1, y: 1, z: 1}
+    m_Scale: {x: 3.2, y: 1.61, z: 1}
     placementMode: 0
     m_MeshMaterialIndex: 0
     m_MeshNormalOffset: 0
@@ -28349,7 +28331,7 @@ ParticleSystem:
     sphericalDirectionAmount: 0
     randomPositionAmount: 0
     radius:
-      value: 1
+      value: 1.5
       mode: 0
       spread: 0
       speed:
@@ -32714,7 +32696,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: -5846688480788474933, guid: 29e9e6279a868ec4496d1d37842104a4,
     type: 2}
-  m_audioClip: {fileID: 8300000, guid: ae4109271aeee674fb362c81a647f92c, type: 3}
+  m_audioClip: {fileID: 8300000, guid: b0748fe6f404f15478f7da6bee4bd298, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
@@ -32760,7 +32742,7 @@ AudioSource:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 0
+      value: 0.1
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -38041,7 +38023,7 @@ MonoBehaviour:
   _playerMover: {fileID: 8656055639987895447}
   _audioSource: {fileID: 3835911256852121821}
   _startMoving: {fileID: 85448486553633543}
-  _fadeTime: 0.2
+  _fadeTime: 0.4
   _maxVolume: 0.8
 --- !u!82 &3835911256852121821
 AudioSource:
@@ -38054,7 +38036,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: -5846688480788474933, guid: 29e9e6279a868ec4496d1d37842104a4,
     type: 2}
-  m_audioClip: {fileID: 8300000, guid: 834b49f5b5f752247a8a6d8320bdf42c, type: 3}
+  m_audioClip: {fileID: 8300000, guid: 2b4ac0867ae6c0b43b41784075b03f31, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
@@ -38100,7 +38082,7 @@ AudioSource:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 0
+      value: 0.1
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -38151,7 +38133,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: -5846688480788474933, guid: 29e9e6279a868ec4496d1d37842104a4,
     type: 2}
-  m_audioClip: {fileID: 8300000, guid: bf372482a4025e44686daa5ea4d98a81, type: 3}
+  m_audioClip: {fileID: 8300000, guid: 9885f5b4bc12eee40b4f926ab5b81f1c, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1

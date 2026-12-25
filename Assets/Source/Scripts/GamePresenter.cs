@@ -14,13 +14,15 @@ public class GamePresenter : MonoBehaviour
     [SerializeField] private CompletePanel _completePanel;
     [SerializeField] private SettingsPanel _settingsPanel;
     [SerializeField] private ResourceDiscoveredCard _resourceDiscoveredCard;
+    [SerializeField] private TutorialPanel _tutorialPanel;
 
     private void OnEnable()
     {
         _game.StateChanged += OnGameStateChanged;
         _game.LevelCompleted += OnLevelCompleted;
 
-        _startGamePanel.StartRequested += _game.StartOrder;
+        _startGamePanel.StartRequested += OnStartRequested;
+        _tutorialPanel.ExitRequested += _game.StartOrder;
 
         _hudPanel.PauseRequested += _game.Pause;
         _pausePanel.ResumeRequested += _game.Resume;
@@ -47,7 +49,8 @@ public class GamePresenter : MonoBehaviour
         _game.StateChanged -= OnGameStateChanged;
         _game.LevelCompleted -= OnLevelCompleted;
 
-        _startGamePanel.StartRequested -= _game.StartOrder;
+        _startGamePanel.StartRequested += OnStartRequested;
+        _tutorialPanel.ExitRequested += _game.StartOrder;
 
         _hudPanel.PauseRequested -= _game.Pause;
         _pausePanel.ResumeRequested -= _game.Resume;
@@ -94,6 +97,14 @@ public class GamePresenter : MonoBehaviour
     private void ShowCurrentDiscovery()
     {
         _resourceDiscoveredCard.ShowCard(_resourceDiscovery.CurrentResource);
+    }
+
+    private void OnStartRequested()
+    {
+        if (_game.ShouldShowTutorial)
+            _panelSwitcher.Show(ScreenID.TutorialPanel);
+        else
+            _game.StartOrder();
     }
 
     private void OnGameStateChanged(GameState state)

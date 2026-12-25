@@ -1,9 +1,10 @@
 using UnityEngine;
+using Zenject;
 
 public class DireсtionToBase : MonoBehaviour
 {
+    [Inject] private RoverBase _roverBase;
     [SerializeField] private ResourceStorage _resourceStorage;
-    [SerializeField] private Transform _targetPoint;
 
     [SerializeField] private CanvasGroup _arrowCanvas;
 
@@ -23,17 +24,9 @@ public class DireсtionToBase : MonoBehaviour
         if (_arrowCanvas.alpha == 0)
             return;
 
-        Vector3 direction = _targetPoint.position - _resourceStorage.transform.position;
+        Vector3 direction = _roverBase.transform.position - _resourceStorage.transform.position;
 
         _arrowCanvas.transform.rotation = Quaternion.LookRotation(direction, Vector3.up);
-    }
-
-    public void Initialize(ResourceStorage resourceStorage, Transform targetPoint)
-    {
-        _resourceStorage = resourceStorage;
-        _targetPoint = targetPoint;
-
-        _arrowCanvas.alpha = 0;
     }
 
     private void OnMassChanged(float mass)

@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b8bebd0e9927cab4fb1c2f65ef7c8f16, type: 3}
   m_Name: Order01
   m_EditorClassIdentifier: 
+  _showTutorial: 1
   RequiredProgress: 0
   TargetValue: 300
   Name: Level01

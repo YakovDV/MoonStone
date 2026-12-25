@@ -1,10 +1,11 @@
 using System.Collections;
 using UnityEngine;
+using Zenject;
 
 public class CameraMover : MonoBehaviour
 {
+    [Inject] private Rover _rover;
     [SerializeField] private Camera _camera;
-    [SerializeField] private Transform _trackingPoint;
 
     [SerializeField] private Vector3 _cameraOffset;
     [SerializeField] private Vector3 _cameraAngle;
@@ -34,7 +35,7 @@ public class CameraMover : MonoBehaviour
     {
         Vector3 shakeOffset = CalculateShakeOffset();
 
-        _camera.transform.position = _trackingPoint.position + _currentOffset + shakeOffset;
+        _camera.transform.position = _rover.transform.position + _currentOffset + shakeOffset;
     }
 
     public void Shake(float duration, float magnitude)

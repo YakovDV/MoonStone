@@ -1,10 +1,11 @@
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using Zenject;
 
 public sealed class ResourceSpawnerDispatcher : MonoBehaviour
 {
-    [SerializeField] private SpatialSFXPlayer _spatialSFXPlayer;
+    [Inject] private SpatialSFXPlayer _spatialSFXPlayer;
     [SerializeField] private ResourceSpawnerLink[] _resourceSpawnerLinks;
 
     [Header("Fragment Spawn")]

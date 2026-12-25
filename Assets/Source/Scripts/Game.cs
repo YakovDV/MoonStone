@@ -20,6 +20,7 @@ public class Game : IInitializable, IDisposable
     private readonly TerrainTrackMask _terrainTrackMask;
 
     public GameState State { get; private set; } = GameState.WaitingForStart;
+    public bool ShouldShowTutorial => _config.ShowTutorial;
     public event Action<GameState> StateChanged;
     public event Action<int, int> LevelCompleted;
 

@@ -12,6 +12,14 @@ public class LookAtCamera : MonoBehaviour
 
     private void LateUpdate()
     {
-        transform.LookAt(transform.position + _camera.transform.rotation * Vector3.forward, _camera.transform.rotation * Vector3.up);
+        if (_camera == null)
+        {
+            _camera = Camera.main;
+
+            if (_camera == null)
+                return;
+        }
+
+        transform.rotation = _camera.transform.rotation;
     }
 }

@@ -21,6 +21,8 @@ public class UIPanel : MonoBehaviour
 
         _canvasGroup.alpha = 1.0f;
         SetInteractable(true);
+
+        OnOpened();
     }
 
     public void Close()
@@ -29,6 +31,8 @@ public class UIPanel : MonoBehaviour
 
         _canvasGroup.alpha = 0f;
         SetInteractable(false);
+
+        OnClosed();
     }
 
     public void SetInteractable(bool isInteractable)
@@ -36,4 +40,7 @@ public class UIPanel : MonoBehaviour
         _canvasGroup.interactable = isInteractable;
         _canvasGroup.blocksRaycasts = isInteractable;
     }
+
+    protected virtual void OnOpened() { }
+    protected virtual void OnClosed() { }
 }
