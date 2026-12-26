@@ -7,7 +7,7 @@
         false,
         false
     ],
-    "idSave": 105,
+    "idSave": 106,
     "GameData": {
         "_walletValue": 22850,
         "_totalProgress": 266850,
@@ -32,7 +32,8 @@
                 0,
                 1,
                 2,
-                3
+                3,
+                4
             ]
         },
         "_levelCompletionData": {

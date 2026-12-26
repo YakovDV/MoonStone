@@ -25,9 +25,7 @@ public class RoverBase : MonoBehaviour
 
     private void OnUnloaded(CargoData cargoData)
     {
-        CargoData cargo = cargoData.CreateSnapshot();
-
-        _moneySpawner.Spawn(cargo.TotalValue);
-        ResourceDelivered?.Invoke(cargo);
+        _moneySpawner.Spawn(cargoData.TotalValue);
+        ResourceDelivered?.Invoke(cargoData);
     }
 }

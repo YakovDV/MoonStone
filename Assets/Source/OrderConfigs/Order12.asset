@@ -14,9 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _showTutorial: 0
   RequiredProgress: 240000
-  IsRequiredResource: 1
-  RequiredResourceType: 4
   TargetValue: 100000
+  _requiredResource: {fileID: 11400000, guid: 47150f813b233d24c9910979101d10c6, type: 2}
   Name: Level12
   LevelThumbnailPrefab: {fileID: 4054112484642490599, guid: 6cf3e77bdf1135f42a270274a360256f,
     type: 3}

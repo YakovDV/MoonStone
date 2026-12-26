@@ -4,13 +4,16 @@ using UnityEngine;
 public class OrderConfig : ScriptableObject
 {
     [SerializeField] private bool _showTutorial = false;
+
+    public bool IsRequiredResource => _requiredResource != null;
+
     public bool ShowTutorial => _showTutorial;
 
     [Header("Order goals")]
     public int RequiredProgress;
-    public bool IsRequiredResource;
-    public ResourceType RequiredResourceType;
     public int TargetValue;
+    [SerializeField] private ResourceConfig _requiredResource;
+    public ResourceConfig RequiredResource => _requiredResource;
 
     [Header("Info")]
     public string Name;

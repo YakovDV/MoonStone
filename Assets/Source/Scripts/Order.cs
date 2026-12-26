@@ -15,10 +15,12 @@ public class Order
 
     public Order(OrderConfig config)
     {
-        RequiredValue = config.TargetValue;
-        RequiredResource = config.RequiredResourceType;
-
         _isRequiredResource = config.IsRequiredResource;
+
+        if (_isRequiredResource)
+            RequiredResource = config.RequiredResource.Type;
+
+        RequiredValue = config.TargetValue;
     }
 
     public void ApplyDelivery(CargoData cargoData)

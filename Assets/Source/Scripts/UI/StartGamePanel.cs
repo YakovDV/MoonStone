@@ -17,6 +17,9 @@ public class StartGamePanel : UIPanel
     [SerializeField] private TextMeshProUGUI _description;
     [SerializeField] private TextMeshProUGUI _objectiveDetail;
 
+    [SerializeField] private GameObject _resourceSlot;
+    [SerializeField] private Image _requiredResourceIcon;
+
     [SerializeField] private Button _startButton;
 
     [Inject] private LocalizationService _localization;
@@ -55,8 +58,24 @@ public class StartGamePanel : UIPanel
         _objectiveDetail.SetText(_localization.Get(_config.ObjectiveKey));
 
         SetThumbnail(_config.LevelThumbnailPrefab);
+        SetOrderGoal();
+    }
 
-        _orderGoal.text = _localization.Get(OrderRequiredKey) + _goalSeparator + _config.TargetValue.ToString();
+    private void SetOrderGoal()
+    {
+        _resourceSlot.gameObject.SetActive(_config.IsRequiredResource);
+
+        if (_config.IsRequiredResource)
+        {
+            ResourceConfig resource = _config.RequiredResource;
+
+            _requiredResourceIcon.sprite = resource.Sprite;
+            _orderGoal.SetText(_localization.Get(resource.NameKey));
+
+            return;
+        }
+
+        _orderGoal.SetText(_localization.Get(OrderRequiredKey) + _goalSeparator + _config.TargetValue);
     }
 
     private void RequestStart()
