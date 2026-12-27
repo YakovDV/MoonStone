@@ -13,8 +13,12 @@ MonoBehaviour:
   m_Name: Order01
   m_EditorClassIdentifier: 
   _showTutorial: 1
-  RequiredProgress: 0
-  TargetValue: 300
+  _unlockProgressThreshold: 0
+  _objective:
+    _type: 0
+    _requiredDeliveryValue: 300
+    _requiredResource: {fileID: 0}
+    _requiredResourceCount: 1
   Name: Level01
   LevelThumbnailPrefab: {fileID: 4054112484642490599, guid: a469e0aa7699ed240ba910cc6e8d643a,
     type: 3}

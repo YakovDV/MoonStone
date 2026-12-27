@@ -63,19 +63,23 @@ public class StartGamePanel : UIPanel
 
     private void SetOrderGoal()
     {
-        _resourceSlot.gameObject.SetActive(_config.IsRequiredResource);
+        OrderObjective objective = _config.Objective;
+        bool requiresResource = objective.Type == OrderObjectiveType.ResourceCount;
 
-        if (_config.IsRequiredResource)
+        _resourceSlot.SetActive(requiresResource);
+
+        if (requiresResource)
         {
-            ResourceConfig resource = _config.RequiredResource;
+            ResourceConfig resource = objective.RequiredResource;
+            string resourceName = _localization.Get(resource.NameKey);
 
             _requiredResourceIcon.sprite = resource.Sprite;
-            _orderGoal.SetText(_localization.Get(resource.NameKey));
-
+            _orderGoal.SetText($"{resourceName}{_goalSeparator}×{objective.RequiredResourceCount}");
             return;
         }
 
-        _orderGoal.SetText(_localization.Get(OrderRequiredKey) + _goalSeparator + _config.TargetValue);
+        string required = _localization.Get(OrderRequiredKey);
+        _orderGoal.SetText($"{required}{_goalSeparator}{objective.RequiredDeliveryValue}");
     }
 
     private void RequestStart()

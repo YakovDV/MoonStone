@@ -12,8 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b8bebd0e9927cab4fb1c2f65ef7c8f16, type: 3}
   m_Name: Order3
   m_EditorClassIdentifier: 
-  RequiredProgress: 1000
-  TargetValue: 2000
+  _showTutorial: 0
+  _unlockProgressThreshold: 1000
+  _objective:
+    _type: 0
+    _requiredDeliveryValue: 2000
+    _requiredResource: {fileID: 0}
+    _requiredResourceCount: 1
   Name: Level03
   LevelThumbnailPrefab: {fileID: 4054112484642490599, guid: 8c59a31dceccfeb4383c73816b949575,
     type: 3}

@@ -15,11 +15,6 @@ public class Deposit : MonoBehaviour, IMineable
     public event Action<int> ValueChanged;
     public event Action<Deposit> Destroyed;
 
-    private void Start()
-    {
-        Initialize(_config, _resourceSpawnDispatcher);
-    }
-
     public void Initialize(DepositConfig config, ResourceSpawnerDispatcher resourceSpawner)
     {
         _config = config;

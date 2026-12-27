@@ -190,7 +190,7 @@ public class Game : IInitializable, IDisposable
     private void OnOrderCompleted()
     {
         _remainingMoneyBonus = _baseMoneySpawner.GetRemainingWorth();
-        _totalProgress += _order.Progress;
+        _totalProgress += _order.TotalDeliveredValue;
 
         YG2.SetLeaderboard("TotalProgress", _totalProgress);
 

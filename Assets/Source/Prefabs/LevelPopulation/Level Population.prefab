@@ -205,6 +205,7 @@ Transform:
   - {fileID: 1724989124021879333}
   - {fileID: 5577393417957453446}
   - {fileID: 3551116860257955328}
+  - {fileID: 7456922422779805286}
   - {fileID: 2158362076153805612}
   m_Father: {fileID: 581218750123943220}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -229,6 +230,8 @@ MonoBehaviour:
     Spawner: {fileID: 3761130805548331416}
   - Config: {fileID: 11400000, guid: 6399528018e00614bb2900d90c9beaf2, type: 2}
     Spawner: {fileID: 2599275101439346307}
+  - Config: {fileID: 11400000, guid: 4a5ede5bfba91f443860d3f51299d9fd, type: 2}
+    Spawner: {fileID: 8921382625172757883}
   _resourceSpawnerDispatcher: {fileID: 9083860211722615590}
   _spawnZoneSizeModificator: 0.5
 --- !u!114 &6802328579280278918
@@ -795,6 +798,67 @@ MonoBehaviour:
   _prefab: {fileID: 5022891988334837739, guid: 58671890423539242a14c8b258e94e9f, type: 3}
   _poolCapacity: 250
   _poolMaxSize: 250
+--- !u!1 &8140995056488949173
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7456922422779805286}
+  - component: {fileID: 8921382625172757883}
+  - component: {fileID: 7188222175201558443}
+  m_Layer: 0
+  m_Name: SuperdenseLowCostSpawner
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7456922422779805286
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8140995056488949173}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2669510596483356432}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8921382625172757883
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8140995056488949173}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b8fd1dae66857845b28f9cef43eda35, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _objectPool: {fileID: 7188222175201558443}
+--- !u!114 &7188222175201558443
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8140995056488949173}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c825e3f688a11a4d88373926cd6a87c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _prefab: {fileID: 7724663333877004076, guid: 3f58beba17a38b240963c63e63304d6a, type: 3}
+  _poolCapacity: 120
+  _poolMaxSize: 120
 --- !u!1 &8489165759999836898
 GameObject:
   m_ObjectHideFlags: 0

@@ -49,8 +49,8 @@ public class GamePresenter : MonoBehaviour
         _game.StateChanged -= OnGameStateChanged;
         _game.LevelCompleted -= OnLevelCompleted;
 
-        _startGamePanel.StartRequested += OnStartRequested;
-        _tutorialPanel.ExitRequested += _game.StartOrder;
+        _startGamePanel.StartRequested -= OnStartRequested;
+        _tutorialPanel.ExitRequested -= _game.StartOrder;
 
         _hudPanel.PauseRequested -= _game.Pause;
         _pausePanel.ResumeRequested -= _game.Resume;

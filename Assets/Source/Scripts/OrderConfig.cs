@@ -1,19 +1,16 @@
 using UnityEngine;
+using UnityEngine.Serialization;
 
 [CreateAssetMenu]
 public class OrderConfig : ScriptableObject
 {
     [SerializeField] private bool _showTutorial = false;
 
-    public bool IsRequiredResource => _requiredResource != null;
+    [Header("Order")]
+    [FormerlySerializedAs("RequiredProgress")]
+    [SerializeField] private int _unlockProgressThreshold;
 
-    public bool ShowTutorial => _showTutorial;
-
-    [Header("Order goals")]
-    public int RequiredProgress;
-    public int TargetValue;
-    [SerializeField] private ResourceConfig _requiredResource;
-    public ResourceConfig RequiredResource => _requiredResource;
+    [SerializeField] private OrderObjective _objective = new();
 
     [Header("Info")]
     public string Name;
@@ -23,4 +20,14 @@ public class OrderConfig : ScriptableObject
     public int RewardedAdValue;
     public SceneID SceneID;
     public SceneID NextSceneID;
+
+    public bool ShowTutorial => _showTutorial;
+    public int UnlockProgressThreshold => _unlockProgressThreshold;
+    public OrderObjective Objective => _objective;
+
+    private void OnValidate()
+    {
+        if (_objective == null || _objective.IsValid() == false)
+            Debug.LogError($"Invalid order objective in {name}", this);
+    }
 }

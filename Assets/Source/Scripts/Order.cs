@@ -2,25 +2,25 @@ using System;
 
 public class Order
 {
-    private readonly bool _isRequiredResource;
+    private readonly OrderObjective _objective;
+    private readonly DeliveryStatistics _statistics = new();
 
-    public int Progress { get; private set; }
-    public int RequiredValue { get; }
-    public ResourceType RequiredResource { get; }
+    public OrderObjectiveProgress ObjectiveProgress { get; private set; }
 
-    public bool IsCompleted { get; private set; }
+    public int TotalDeliveredValue => _statistics.TotalDeliveredValue;
+    public bool IsCompleted => ObjectiveProgress.IsSatisfied;
 
-    public event Action<float> ProgressChanged;
+    public event Action<OrderObjectiveProgress> ProgressChanged;
     public event Action Completed;
 
     public Order(OrderConfig config)
     {
-        _isRequiredResource = config.IsRequiredResource;
+        _objective = config.Objective;
 
-        if (_isRequiredResource)
-            RequiredResource = config.RequiredResource.Type;
+        if (_objective == null || _objective.IsValid() == false)
+            throw new ArgumentException("Invalid order objective.", nameof(config));
 
-        RequiredValue = config.TargetValue;
+        ObjectiveProgress = _objective.Evaluate(_statistics);
     }
 
     public void ApplyDelivery(CargoData cargoData)
@@ -28,11 +28,11 @@ public class Order
         if (IsCompleted)
             return;
 
-        Progress += cargoData.TotalValue;
+        _statistics.RegisterDelivery(cargoData);
 
-        IsCompleted = _isRequiredResource ? cargoData.Contains(RequiredResource) : Progress >= RequiredValue;
+        ObjectiveProgress = _objective.Evaluate(_statistics);
 
-        ProgressChanged?.Invoke(Progress);
+        ProgressChanged?.Invoke(ObjectiveProgress);
 
         if (IsCompleted)
             Completed?.Invoke();
@@ -40,9 +40,10 @@ public class Order
 
     public void Reset()
     {
-        Progress = 0;
-        IsCompleted = false;
+        _statistics.Reset();
 
-        ProgressChanged?.Invoke(Progress);
+        ObjectiveProgress = _objective.Evaluate(_statistics);
+
+        ProgressChanged?.Invoke(ObjectiveProgress);
     }
 }

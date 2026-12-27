@@ -149,7 +149,7 @@ GameObject:
   - component: {fileID: 2499766474868052113}
   - component: {fileID: -4880133115260302593}
   m_Layer: 9
-  m_Name: AnimalousDeposit
+  m_Name: AnomalousDeposit
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Moonstone
   m_EditorClassIdentifier: 
   _resourceType: 4
-  _value: 100000
+  _value: 5000
   _mass: 10
   _tier: 1
   _sprite: {fileID: 21300000, guid: 4c0939ed39462cb4f97e67b17bc120a9, type: 3}

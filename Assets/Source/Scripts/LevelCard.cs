@@ -23,7 +23,7 @@ public class LevelCard : MonoBehaviour
     private RectTransform _currentThumbnail;
 
     public SceneID SceneID => _orderConfig.SceneID;
-    public int RequiredProgress => _orderConfig.RequiredProgress;
+    public int RequiredProgress => _orderConfig.UnlockProgressThreshold;
     public event Action<SceneID> StartLevelRequested;
 
     private void Awake()
@@ -60,7 +60,7 @@ public class LevelCard : MonoBehaviour
         _lockedTone.enabled = !available;
 
         _requiredProgressText.enabled = !available;
-        _requiredProgressText.text = progress.ToString() + TextSeparator + _orderConfig.RequiredProgress.ToString();
+        _requiredProgressText.text = progress.ToString() + TextSeparator + _orderConfig.UnlockProgressThreshold.ToString();
 
         SetThumbnail(_orderConfig.LevelThumbnailPrefab);
 

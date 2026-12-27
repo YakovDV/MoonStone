@@ -1,92 +1,66 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
-using Zenject;
 
 [RequireComponent(typeof(Slider))]
 public class ProgressBar : MonoBehaviour
 {
     [SerializeField, Min(0.01f)] private float _fillDuration = 0.6f;
 
-    private Order _order;
-
     private Slider _slider;
-    private Coroutine _smoothSliderCoroutine;
+    private Coroutine _fillCoroutine;
+    private float _target;
 
-    [Inject]
-    public void Construct(Order order)
-    {
-        _order = order;
-    }
-
-    private void Awake()
-    {
-        _slider = GetComponent<Slider>();
-    }
-
-    public void OnEnable()
+    public void SetNormalizedValue(float value, bool animate)
     {
         if (_slider == null)
+        {
             _slider = GetComponent<Slider>();
-
-        if (_order != null)
-        {
-            _order.ProgressChanged -= OnProgressChanged;
+            _slider.wholeNumbers = false;
+            _slider.minValue = 0f;
+            _slider.maxValue = 1f;
         }
 
-        if (_slider.gameObject.activeSelf == false)
+        value = Mathf.Clamp01(value);
+
+        if (animate && _fillCoroutine != null && _target == value)
+            return;
+
+        StopFill();
+        _target = value;
+
+        if (animate == false || isActiveAndEnabled == false || _fillDuration <= 0f || _slider.value == value)
         {
-            _slider.gameObject.SetActive(true);
+            _slider.SetValueWithoutNotify(value);
+            return;
         }
 
-        _slider.maxValue = _order.RequiredValue;
-        _slider.minValue = 0f;
+        _fillCoroutine = StartCoroutine(Fill());
+    }
 
-        _slider.value = 0f;
+    private IEnumerator Fill()
+    {
+        while (_slider.value != _target)
+        {
+            float step = Time.unscaledDeltaTime / _fillDuration;
+            _slider.SetValueWithoutNotify(Mathf.MoveTowards(_slider.value, _target, step));
+            yield return null;
+        }
 
-        _order.ProgressChanged += OnProgressChanged;
-        OnProgressChanged(_order.Progress);
+        _fillCoroutine = null;
     }
 
     private void OnDisable()
     {
-        _order.ProgressChanged -= OnProgressChanged;
-
-        if (_smoothSliderCoroutine != null)
-        {
-            StopCoroutine(_smoothSliderCoroutine);
-            _smoothSliderCoroutine = null;
-        }
+        StopFill();
     }
 
-    private void OnProgressChanged(float mass)
+    private void StopFill()
     {
-        if (Mathf.Approximately(_slider.value, mass))
+        if (_fillCoroutine == null)
             return;
 
-        if (_smoothSliderCoroutine != null)
-        {
-            StopCoroutine(_smoothSliderCoroutine);
-            _smoothSliderCoroutine = null;
-        }
-
-        _smoothSliderCoroutine = StartCoroutine(ChangeSliderSmooth(mass));
-    }
-
-    private IEnumerator ChangeSliderSmooth(float targetValue)
-    {
-        targetValue = Mathf.Clamp(targetValue, _slider.minValue, _slider.maxValue);
-
-        float speed = (_slider.maxValue - _slider.minValue) / _fillDuration;
-
-        while (Mathf.Approximately(_slider.value, targetValue) == false)
-        {
-            _slider.value = Mathf.MoveTowards(_slider.value, targetValue, speed * Time.unscaledDeltaTime);
-
-            yield return null;
-        }
-
-        _slider.value = targetValue;
-        _smoothSliderCoroutine = null;
+        StopCoroutine(_fillCoroutine);
+        _fillCoroutine = null;
     }
 }
