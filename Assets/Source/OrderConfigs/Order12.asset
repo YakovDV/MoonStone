@@ -28,3 +28,4 @@ MonoBehaviour:
   RewardedAdValue: 2500
   SceneID: 12
   NextSceneID: 0
+  IsFinalOrder: 1

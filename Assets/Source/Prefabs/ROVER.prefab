@@ -5083,7 +5083,7 @@ GameObject:
   - component: {fileID: 6630141940309490858}
   - component: {fileID: 6277058153283166511}
   - component: {fileID: 6772641950747699874}
-  m_Layer: 10
+  m_Layer: 15
   m_Name: Text (TMP)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5309,7 +5309,7 @@ GameObject:
   - component: {fileID: 680795392950362351}
   - component: {fileID: 441344591350843920}
   - component: {fileID: 6571083904164544111}
-  m_Layer: 10
+  m_Layer: 15
   m_Name: Magnet
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6269,7 +6269,7 @@ GameObject:
   - component: {fileID: 2453744442313132172}
   - component: {fileID: 2797808227233913640}
   - component: {fileID: 1452757211080523101}
-  m_Layer: 10
+  m_Layer: 15
   m_Name: Magnet
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6344,7 +6344,7 @@ GameObject:
   - component: {fileID: 8046820455969222352}
   - component: {fileID: 2593860273381383228}
   - component: {fileID: 8080117227794380276}
-  m_Layer: 10
+  m_Layer: 15
   m_Name: frame
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11377,7 +11377,7 @@ GameObject:
   - component: {fileID: 843749780595260971}
   - component: {fileID: 7479824823031072403}
   - component: {fileID: 5888416394084968312}
-  m_Layer: 10
+  m_Layer: 15
   m_Name: Lock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11535,7 +11535,7 @@ GameObject:
   - component: {fileID: 3620174772317940499}
   - component: {fileID: 1170600229476676217}
   - component: {fileID: 4186197560098830115}
-  m_Layer: 10
+  m_Layer: 15
   m_Name: frame
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -16648,7 +16648,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 4, y: 2, z: 6}
+  m_Size: {x: 3, y: 2, z: 6}
   m_Center: {x: 0, y: 1.5, z: 0}
 --- !u!114 &8787976256883507703
 MonoBehaviour:
@@ -16816,7 +16816,7 @@ GameObject:
   - component: {fileID: 7600428912064291715}
   - component: {fileID: 4599591752719794477}
   - component: {fileID: 7801046916855409574}
-  m_Layer: 5
+  m_Layer: 15
   m_Name: Image
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -16927,7 +16927,7 @@ GameObject:
   - component: {fileID: 1780235304818341869}
   - component: {fileID: 8540752043357283674}
   - component: {fileID: 3953428864440442546}
-  m_Layer: 10
+  m_Layer: 15
   m_Name: Lock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -17003,7 +17003,7 @@ GameObject:
   - component: {fileID: 157436526683944405}
   - component: {fileID: 7553471718262529443}
   - component: {fileID: 267360926103077542}
-  m_Layer: 10
+  m_Layer: 15
   m_Name: Canvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -17106,7 +17106,7 @@ GameObject:
   - component: {fileID: 1488968922730434965}
   - component: {fileID: 6786434806358027942}
   - component: {fileID: 5704282087086945052}
-  m_Layer: 10
+  m_Layer: 15
   m_Name: Text (TMP)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -22083,7 +22083,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6293719188582792478}
   - component: {fileID: 7759066258582322738}
-  m_Layer: 10
+  m_Layer: 15
   m_Name: AttractorRejection
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -22253,7 +22253,7 @@ GameObject:
   - component: {fileID: 5515232211145199243}
   - component: {fileID: 5923961478975365721}
   - component: {fileID: 4407262411175269047}
-  m_Layer: 5
+  m_Layer: 15
   m_Name: Canvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -43059,7 +43059,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6965113178650790116}
   - component: {fileID: 4811747883224248348}
-  m_Layer: 10
+  m_Layer: 15
   m_Name: ContainerRejection
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -43203,7 +43203,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 3.5800009, y: 1.9000002, z: 2.5}
+  m_Size: {x: 4, y: 1.9000002, z: 2.5}
   m_Center: {x: 0, y: 0.95999986, z: 2.8500006}
 --- !u!1 &7275037508588576015
 GameObject:
@@ -48447,7 +48447,7 @@ GameObject:
   - component: {fileID: 4941131037828372860}
   - component: {fileID: 1654153809902294992}
   - component: {fileID: 1455711996659773594}
-  m_Layer: 10
+  m_Layer: 15
   m_Name: AttractorTier
   m_TagString: Untagged
   m_Icon: {fileID: 0}

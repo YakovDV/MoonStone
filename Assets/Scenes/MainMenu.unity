@@ -11374,6 +11374,11 @@ PrefabInstance:
       propertyPath: m_AnchorMin.x
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6362859612286476647, guid: 100f06715b572f44cbded4819c52ffca,
+        type: 3}
+      propertyPath: m_fontSize
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 6405128481863986255, guid: 100f06715b572f44cbded4819c52ffca,
         type: 3}
       propertyPath: m_AnchorMax.x

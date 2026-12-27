@@ -22,5 +22,5 @@ MonoBehaviour:
     _maxAmount: 6
   - _resource: {fileID: 11400000, guid: 0adf6c4a1d2745840917693f32a7c2ba, type: 2}
     _chance: 0.5
-    _minAmount: 1
-    _maxAmount: 3
+    _minAmount: 2
+    _maxAmount: 4

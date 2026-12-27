@@ -132,14 +132,9 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 549388597}
     m_Modifications:
-    - target: {fileID: 1630580883573443117, guid: f9a25109f9ea6ca46a471ede48e304f6,
-        type: 3}
-      propertyPath: m_IsTrigger
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 3173899227761873, guid: f9a25109f9ea6ca46a471ede48e304f6, type: 3}
       propertyPath: m_LocalScale.x
-      value: 7.94
+      value: 13.78
       objectReference: {fileID: 0}
     - target: {fileID: 3173899227761873, guid: f9a25109f9ea6ca46a471ede48e304f6, type: 3}
       propertyPath: m_LocalScale.y
@@ -147,7 +142,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3173899227761873, guid: f9a25109f9ea6ca46a471ede48e304f6, type: 3}
       propertyPath: m_LocalScale.z
-      value: 15.16
+      value: 26.19
       objectReference: {fileID: 0}
     - target: {fileID: 3173899227761873, guid: f9a25109f9ea6ca46a471ede48e304f6, type: 3}
       propertyPath: m_LocalPosition.x
@@ -193,15 +188,15 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 3569552733579422077, guid: f9a25109f9ea6ca46a471ede48e304f6,
+    - target: {fileID: 1630580883573443117, guid: f9a25109f9ea6ca46a471ede48e304f6,
         type: 3}
-      propertyPath: m_Name
-      value: Anomalous
+      propertyPath: m_IsTrigger
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2216759486071252715, guid: f9a25109f9ea6ca46a471ede48e304f6,
         type: 3}
       propertyPath: _depositCount
-      value: 2
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 2216759486071252715, guid: f9a25109f9ea6ca46a471ede48e304f6,
         type: 3}
@@ -209,6 +204,11 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 11400000, guid: 6399528018e00614bb2900d90c9beaf2,
         type: 2}
+    - target: {fileID: 3569552733579422077, guid: f9a25109f9ea6ca46a471ede48e304f6,
+        type: 3}
+      propertyPath: m_Name
+      value: Anomalous
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -505,6 +505,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 549388597}
     m_Modifications:
+    - target: {fileID: 4813070602095290106, guid: 6fe76777be632ee44a03e40cdd0ada11,
+        type: 3}
+      propertyPath: m_Name
+      value: Common
+      objectReference: {fileID: 0}
     - target: {fileID: 6584872149637201185, guid: 6fe76777be632ee44a03e40cdd0ada11,
         type: 3}
       propertyPath: m_IsTrigger
@@ -520,6 +525,12 @@ PrefabInstance:
       propertyPath: _depositCount
       value: 32
       objectReference: {fileID: 0}
+    - target: {fileID: 6901227785950191767, guid: 6fe76777be632ee44a03e40cdd0ada11,
+        type: 3}
+      propertyPath: _depositConfig
+      value: 
+      objectReference: {fileID: 11400000, guid: 3bd83e662e3d0a44eb2605f4dbc33392,
+        type: 2}
     - target: {fileID: 8436936140851815402, guid: 6fe76777be632ee44a03e40cdd0ada11,
         type: 3}
       propertyPath: m_LocalScale.x
@@ -590,22 +601,6 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 4813070602095290106, guid: 6fe76777be632ee44a03e40cdd0ada11,
-        type: 3}
-      propertyPath: m_Name
-      value: Common
-      objectReference: {fileID: 0}
-    - target: {fileID: 6901227785950191767, guid: 6fe76777be632ee44a03e40cdd0ada11,
-        type: 3}
-      propertyPath: _depositCount
-      value: 32
-      objectReference: {fileID: 0}
-    - target: {fileID: 6901227785950191767, guid: 6fe76777be632ee44a03e40cdd0ada11,
-        type: 3}
-      propertyPath: _depositConfig
-      value: 
-      objectReference: {fileID: 11400000, guid: 3bd83e662e3d0a44eb2605f4dbc33392,
-        type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

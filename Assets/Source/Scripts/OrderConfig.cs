@@ -20,6 +20,7 @@ public class OrderConfig : ScriptableObject
     public int RewardedAdValue;
     public SceneID SceneID;
     public SceneID NextSceneID;
+    public bool IsFinalOrder;
 
     public bool ShowTutorial => _showTutorial;
     public int UnlockProgressThreshold => _unlockProgressThreshold;

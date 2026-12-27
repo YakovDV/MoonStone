@@ -168,7 +168,9 @@ public sealed class PlayerCollisionSolver : MonoBehaviour
                     DrawCollisionBox(position, heading, Color.red);
                 }
 
-                Vector3 correction = direction * (distance + _skinWidth);
+                float padding = iteration == 0 ? _skinWidth : Mathf.Min(_skinWidth, 0.001f);
+
+                Vector3 correction = direction * (distance + padding);
 
                 if (_drawDebug == true)
                 {

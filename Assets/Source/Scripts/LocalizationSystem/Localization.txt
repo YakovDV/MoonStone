@@ -1,56 +1,95 @@
+
 key	ru	en	tr
-SelectLevel	Выбор уровня	select level	seviye seç
-leaderboard	таблица лидеров	leaderboard	liderlik tablosu
-settings	настройки	settings	ayarlar
+SelectLevel	Выбор уровня	Select level	Seviye seç
+leaderboard	Таблица лидеров	Leaderboard	Liderlik tablosu
+auth	Войти	Sign in	Giriş yap
+settings	Настройки	Settings	Ayarlar
 
-music	музыка	music	müzik
-music	музыка	music	müzik
-effects	эффекты	effects	etkiler
-masterVolume	общая громкость	master volume	genel ses düzeyi
+masterVolume	Громкость	Master volume	Genel ses
+music	Музыка	Music	Müzik
+effects	Эффекты	Sound effects	Ses efektleri
 
-auth	авторизация	authorization	yetkilendirme
-Rewarded	реклама	Watch Ad	Reklamı izle
+Level01	Уровень 1	Level 1	Seviye 1
+Level02	Уровень 2	Level 2	Seviye 2
+Level03	Уровень 3	Level 3	Seviye 3
+Level04	Уровень 4	Level 4	Seviye 4
+Level05	Уровень 5	Level 5	Seviye 5
+Level06	Уровень 6	Level 6	Seviye 6
+Level07	Уровень 7	Level 7	Seviye 7
+Level08	Уровень 8	Level 8	Seviye 8
+Level09	Уровень 9	Level 9	Seviye 9
+Level10	Уровень 10	Level 10	Seviye 10
+Level11	Уровень 11	Level 11	Seviye 11
+Level12	Уровень 12	Level 12	Seviye 12
 
-Test	тест01	test01	tr_test02
-Level01	уровень 1	level 1	seviye 1
-Level02	уровень 2	level 2	seviye 2
-Level03	уровень 3	level 3	seviye 3
+crush&collect	Круши и собирай	Crush & collect	Kır ve topla
+HeavyRes	Золотая жила	Gold vein	Altın damarı
+SuperdenseRes	Залежи осмия	Osmium deposits	Osmiyum yatakları
+BlockedPasses	Заваленные проходы	Blocked paths	Kapalı geçitler
+GettingDarker	Становится темнее	Getting darker	Hava kararıyor
+DarkSide	Тёмная сторона	Dark side	Karanlık yüz
+Spiral	спираль	spiral	sarmal
+moonstones	лунные камни	moonstones	ay taşları
 
-crush&collect	круши и собирай	crush&collect	ez ve topla
-HeavyRes	тяжелые минералы	heavy minerals	ağır mineraller
-collect_resources	собирайте ресурсы	collect resources	kaynakları topla
+objective	Задача	Objective	Görev
+collect_resources	Доставь ресурсы	Deliver resources	Kaynakları getir
+required	На сумму:	Target value:	Hedef değer:
+goal	Цель:	Goal:	Hedef:
+start	Начать	Start	Başla
 
+htp	Как играть	How to play	Nasıl oynanır
+Skip	пропустить	skip	atla
+Previous	назад	back	geri
+Next	далее	next	ileri
+Continue	играть	play	oyna
+
+common	Реголит	Regolith	Regolit
+heavy	Золотая руда	Gold ore	Altın cevheri
+superdense	Осмий	Osmium	Osmiyum
+anomalous	Тёмная материя	Dark matter	Karanlık madde
+moonstone	Лунный камень	Moonstone	Ay taşı
+
+newRecource	Новый ресурс	New resource	Yeni kaynak
+mass	Масса	Mass	Kütle
+cost	Цена	Value	Değer
+continue	Продолжить	Continue	Devam et
+tier	класс	tier	türü
+
+needAttractor	Нужен магнит	Magnet needed	Mıknatıs gerekli
+notEnoughSpace	Нет места	No room	Yer yok
+money:	Деньги:	Money:	Para:
+Rewarded	Реклама	Watch ad	Reklam
+
+upgrade	Улучшения	Upgrades	Geliştirmeler
+IncreaseCrusher	Улучшить дробилку	Upgrade crusher	Kırıcıyı geliştir
+damage:	Урон:	Damage:	Hasar:
+IncreaseContainer	Расширить контейнер	Expand container	Hazneyi genişlet
+capacity:	Ёмкость:	Capacity:	Kapasite:
+IncreaseAttractor	Усилить магнит	Upgrade magnet	Mıknatısı güçlendir
+maxTier:	Макс. класс:	Max tier:	Maks. sınıf:
+
+pause	Пауза	Pause	Mola
+resume	Продолжить	Resume	Devam et
+restart	Заново	Restart	Yeniden
+exit	В меню	Menu	Menü
+toMenu	В меню	Menu	Menü
+resetProgress	сбросить прогресс	reset progress	ilerlemeyi sıfırla
+resetConfimation	Вы хотите удалить свой прогресс?	want to delete progress?	İlerlemenizi silmek mi istiyorsunuz?
+delete	удалить	delete	silmek
+cancel	отмена	cancel	iptal etmek
+
+completed!	Заказ выполнен!	Order complete!	Görev tamamlandı!
+expeditionComplete!	экспедиция завершена!	expedition сomplete!	Keşif seferi tamamlandı!
+
+bonus:	Бонус:	Bonus:	Bonus:
+progress:	Прогресс:	Progress:	İlerleme:
+totalProgress:	Общий прогресс:	Total progress:	Toplam ilerleme:
+nextOrder	Дальше	Next order	Sonraki görev
+
+Test	тест01	test01	tr_test01
 Test2	тест02	test02	tr_test02
-
-start	начать	start	başlangıç
-goal	цель:	goal:	amaç:
-required	необходимо:	required:	gerekli:
-objective	задача	objective	amaç
-
-completed!	выполнено!	completed!	tamamlanmış!
-exit	выход	exit	çıkış
-restart	повторить	restart	tekrar başlat
-pause	пауза	pause	duraklat
-resume	продолжить	resume	sürdürmek
-
-nextOrder	дальше	next order	bir sonraki sipariş
-
-bonus:	бонус:	bonus:	bonus:
-totalProgress:	прогресс:	progress:	ilerlemek:
-progress:	прогресс:	progress:	ilerlemek:
-
-money:	деньги:	money:	para:
-
-upgrade	улучшение	upgrade	güncelleme
-
-IncreaseCrusher	улучшить дробилку	increase crusher	kırıcıyı artır
-damage:	урон:	damage:	zarar: 
-
-IncreaseContainer	улучшить контейнер	Increase Container	Konteyneri Büyüt
-capacity:	емкость:	capacity:	kapasite:
-
-IncreaseAttractor	улучшить магнит	Increase Attractor	Çekiciyi Güçlendir
-maxTier:	класс:	max Tier:	maks. Seviye:
-
-
 TestOrder01	Уровень01	Level01	Seviye01
+
+KBDescription	Управляй ровером клавишами WASD.<br>зажми E чтобы сдать назад.	Use WASD to drive the rover.<br>Hold E to reverse.	Aracı WASD tuşlarıyla sür.<br>Geri gitmek için E tuşunu basılı tut.
+TouchDescription	Веди пальцем по экрану в нужную сторону.<br>Чтобы сдать назад, зажми кнопку реверса.	Drag in the direction you want to go.<br>Hold the reverse button to back up.	Parmağını gitmek istediğin yöne kaydır.<br>Geri gitmek için geri tuşunu basılı tut.
+MiningDescription	Подъедь к залежи чтобы ее разрушить.<br>Собери ресурсы и разгрузись на базе.	Drive up to a deposit to crush it.<br>Collect resources and unload at the base.	Kayayı parçalamak için ona yaklaş.<br>Kaynakları topla ve yükünü üste boşalt.

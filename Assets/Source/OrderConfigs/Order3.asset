@@ -17,8 +17,9 @@ MonoBehaviour:
   _objective:
     _type: 0
     _requiredDeliveryValue: 2000
-    _requiredResource: {fileID: 0}
-    _requiredResourceCount: 1
+    _requiredResource: {fileID: 11400000, guid: f31c722179e0c7243bec5f9d5a8e1a8e,
+      type: 2}
+    _requiredResourceCount: 35
   Name: Level03
   LevelThumbnailPrefab: {fileID: 4054112484642490599, guid: 8c59a31dceccfeb4383c73816b949575,
     type: 3}
@@ -27,3 +28,4 @@ MonoBehaviour:
   RewardedAdValue: 100
   SceneID: 3
   NextSceneID: 4
+  IsFinalOrder: 0
