@@ -342,7 +342,7 @@ MonoBehaviour:
     _minAmount: 30
     _maxAmount: 30
   _renewable: 1
-  _respawnInterval: 6
+  _respawnInterval: 12
   _gizmosColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
 --- !u!65 &324924527
 BoxCollider:

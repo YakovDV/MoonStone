@@ -615,11 +615,17 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1585909662}
     m_Modifications:
-    - target: {fileID: 4630608419650365758, guid: 52bf452e7b47d934b926220ed5703371,
+    - target: {fileID: 3055185666551028896, guid: c39fafb3b12b2f94dacffe9046e86a60,
         type: 3}
       propertyPath: _depositCount
-      value: 5
+      value: 11
       objectReference: {fileID: 0}
+    - target: {fileID: 3055185666551028896, guid: c39fafb3b12b2f94dacffe9046e86a60,
+        type: 3}
+      propertyPath: _depositConfig
+      value: 
+      objectReference: {fileID: 11400000, guid: 50d3004ec9b3bee4baa3b3c40090e3e9,
+        type: 2}
     - target: {fileID: 360172669455865804, guid: 52bf452e7b47d934b926220ed5703371,
         type: 3}
       propertyPath: m_IsTrigger
@@ -695,17 +701,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Superdense
       objectReference: {fileID: 0}
-    - target: {fileID: 3055185666551028896, guid: c39fafb3b12b2f94dacffe9046e86a60,
-        type: 3}
-      propertyPath: _depositCount
-      value: 11
-      objectReference: {fileID: 0}
-    - target: {fileID: 3055185666551028896, guid: c39fafb3b12b2f94dacffe9046e86a60,
-        type: 3}
-      propertyPath: _depositConfig
-      value: 
-      objectReference: {fileID: 11400000, guid: 50d3004ec9b3bee4baa3b3c40090e3e9,
-        type: 2}
     - target: {fileID: 4630608419650365758, guid: 52bf452e7b47d934b926220ed5703371,
         type: 3}
       propertyPath: _seed
@@ -995,7 +990,7 @@ MonoBehaviour:
     _chance: 1
     _minAmount: 20
     _maxAmount: 20
-  _renewable: 1
+  _renewable: 0
   _respawnInterval: 6
   _gizmosColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
 --- !u!65 &940076779
@@ -1074,7 +1069,7 @@ MonoBehaviour:
     _minAmount: 10
     _maxAmount: 10
   _renewable: 1
-  _respawnInterval: 6
+  _respawnInterval: 18
   _gizmosColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
 --- !u!65 &1002928798
 BoxCollider:
@@ -2113,6 +2108,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1585909662}
     m_Modifications:
+    - target: {fileID: 4813070602095290106, guid: 6fe76777be632ee44a03e40cdd0ada11,
+        type: 3}
+      propertyPath: m_Name
+      value: Common
+      objectReference: {fileID: 0}
     - target: {fileID: 6584872149637201185, guid: 6fe76777be632ee44a03e40cdd0ada11,
         type: 3}
       propertyPath: m_IsTrigger
@@ -2128,6 +2128,12 @@ PrefabInstance:
       propertyPath: _depositCount
       value: 8
       objectReference: {fileID: 0}
+    - target: {fileID: 6901227785950191767, guid: 6fe76777be632ee44a03e40cdd0ada11,
+        type: 3}
+      propertyPath: _depositConfig
+      value: 
+      objectReference: {fileID: 11400000, guid: 3bd83e662e3d0a44eb2605f4dbc33392,
+        type: 2}
     - target: {fileID: 8436936140851815402, guid: 6fe76777be632ee44a03e40cdd0ada11,
         type: 3}
       propertyPath: m_LocalScale.x
@@ -2193,22 +2199,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 4813070602095290106, guid: 6fe76777be632ee44a03e40cdd0ada11,
-        type: 3}
-      propertyPath: m_Name
-      value: Common
-      objectReference: {fileID: 0}
-    - target: {fileID: 6901227785950191767, guid: 6fe76777be632ee44a03e40cdd0ada11,
-        type: 3}
-      propertyPath: _depositCount
-      value: 8
-      objectReference: {fileID: 0}
-    - target: {fileID: 6901227785950191767, guid: 6fe76777be632ee44a03e40cdd0ada11,
-        type: 3}
-      propertyPath: _depositConfig
-      value: 
-      objectReference: {fileID: 11400000, guid: 3bd83e662e3d0a44eb2605f4dbc33392,
-        type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2275,7 +2265,7 @@ MonoBehaviour:
     _minAmount: 30
     _maxAmount: 30
   _renewable: 1
-  _respawnInterval: 6
+  _respawnInterval: 18
   _gizmosColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
 --- !u!65 &2127340137
 BoxCollider:

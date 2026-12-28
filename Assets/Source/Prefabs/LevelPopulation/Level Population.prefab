@@ -233,7 +233,6 @@ MonoBehaviour:
   - Config: {fileID: 11400000, guid: 4a5ede5bfba91f443860d3f51299d9fd, type: 2}
     Spawner: {fileID: 8921382625172757883}
   _resourceSpawnerDispatcher: {fileID: 9083860211722615590}
-  _spawnZoneSizeModificator: 0.5
 --- !u!114 &6802328579280278918
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -502,7 +501,7 @@ MonoBehaviour:
   _fragmentHeightOffset: 1.5
   _explosionForce: 20
   _explosionRadius: 10
-  _spawnZoneSizeModificator: 0.8
+  _spawnZoneSizeModificator: 0.6
   _groundMask:
     serializedVersion: 2
     m_Bits: 256

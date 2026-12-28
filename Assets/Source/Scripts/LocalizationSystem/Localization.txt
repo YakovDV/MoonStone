@@ -80,6 +80,7 @@ cancel	отмена	cancel	iptal etmek
 
 completed!	Заказ выполнен!	Order complete!	Görev tamamlandı!
 expeditionComplete!	экспедиция завершена!	expedition сomplete!	Keşif seferi tamamlandı!
+finalMessege	Лунные камни доставлены! Спасибо за игру!	Moonstones delivered! Thanks for playing!	Ay taşları teslim edildi! Oynadığın için teşekkürler!
 
 bonus:	Бонус:	Bonus:	Bonus:
 progress:	Прогресс:	Progress:	İlerleme:

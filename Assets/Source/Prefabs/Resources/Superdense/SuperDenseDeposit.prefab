@@ -128,7 +128,7 @@ GameObject:
   - component: {fileID: 1960460436188124384}
   - component: {fileID: 4448634273261372335}
   - component: {fileID: 392990852584963843}
-  m_Layer: 5
+  m_Layer: 15
   m_Name: Canvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -242,7 +242,7 @@ GameObject:
   - component: {fileID: 1678390808798594945}
   - component: {fileID: 4205640693295415410}
   - component: {fileID: 6447556321383957105}
-  m_Layer: 5
+  m_Layer: 15
   m_Name: Integrity
   m_TagString: Untagged
   m_Icon: {fileID: 0}

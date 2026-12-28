@@ -7,10 +7,10 @@
         false,
         false
     ],
-    "idSave": 137,
+    "idSave": 141,
     "GameData": {
-        "_walletValue": 14230,
-        "_totalProgress": 124230,
+        "_walletValue": 15310,
+        "_totalProgress": 301310,
         "_upgradeData": {
             "_upgrades": [
                 {
@@ -19,11 +19,11 @@
                 },
                 {
                     "_type": 1,
-                    "_level": 64
+                    "_level": 90
                 },
                 {
                     "_type": 0,
-                    "_level": 70
+                    "_level": 89
                 }
             ]
         },
@@ -32,7 +32,8 @@
                 0,
                 1,
                 2,
-                3
+                3,
+                4
             ]
         },
         "_levelCompletionData": {
@@ -45,7 +46,10 @@
                 6,
                 7,
                 8,
-                9
+                9,
+                10,
+                11,
+                12
             ]
         }
     },
