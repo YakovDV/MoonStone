@@ -1,6 +1,6 @@
 # MoonStone
 
-> **Work in progress** — MoonStone is an actively developed Unity project. The repository reflects the current state of development and will continue to change as gameplay, systems and content are added.
+> **MoonStone**. A game in which you need to crush rocks, collect them, and upgrade your rover.
 
 <img width="1057" height="597" alt="image" src="https://github.com/user-attachments/assets/17ceb6cf-e772-4a65-bf57-eccf0fcdbbd2" />
 <img width="1057" height="597" alt="image" src="https://github.com/user-attachments/assets/7659111f-b22e-4291-9013-2fad03171121" />
@@ -20,4 +20,4 @@
 
 ## Status
 
-Active development toward a playable release.
+Release version 1.0.1
