@@ -8,6 +8,7 @@ public class MusicPlayer : MonoBehaviour
     [SerializeField] private Music[] _music;
     [SerializeField] private MusicID _defaultMusicID;
     [SerializeField, Min(0f)] private float _fadeDuration = 1.5f;
+    [SerializeField] private bool _adaptiveCrossfade = true;
 
     private AudioSource _current;
     private Coroutine _transition;
@@ -61,6 +62,12 @@ public class MusicPlayer : MonoBehaviour
         next.Stop();
         next.clip = clip;
         next.volume = 0f;
+
+        if (_adaptiveCrossfade)
+        {
+            next.time = _current.isPlaying ? _current.time % clip.length : 0f;
+        }
+
         next.Play();
 
         AudioSource previous = _current;

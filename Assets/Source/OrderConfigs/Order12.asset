@@ -23,9 +23,10 @@ MonoBehaviour:
   Name: Level12
   LevelThumbnailPrefab: {fileID: 4054112484642490599, guid: 6cf3e77bdf1135f42a270274a360256f,
     type: 3}
-  DescriptionKey: Crystal
+  DescriptionKey: moonstone
   ObjectiveKey: collect_resources
   RewardedAdValue: 2500
   SceneID: 12
   NextSceneID: 0
   IsFinalOrder: 1
+  Soundtrack: 1

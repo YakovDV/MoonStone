@@ -114,6 +114,8 @@ MonoBehaviour:
     _clip: {fileID: 8300000, guid: ab6467991a1d7e045bf81f5fcd77f830, type: 3}
   - _id: 5
     _clip: {fileID: 8300000, guid: ccb7f419c1dba5a4b99f9931bea38ed8, type: 3}
+  - _id: 5
+    _clip: {fileID: 8300000, guid: ccb7f419c1dba5a4b99f9931bea38ed8, type: 3}
   _standartPlaybackSettings:
     _volume: 1
     _pitch: 1

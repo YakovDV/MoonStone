@@ -6,6 +6,7 @@ public class CameraMover : MonoBehaviour
 {
     [Inject] private Rover _rover;
     [SerializeField] private Camera _camera;
+    [SerializeField] private bool _interpolateFollow = true;
 
     [SerializeField] private Vector3 _cameraOffset;
     [SerializeField] private Vector3 _cameraAngle;
@@ -19,6 +20,10 @@ public class CameraMover : MonoBehaviour
 
     private Vector3 _currentOffset;
 
+    private Vector3 _previousFixedPosition;
+    private Vector3 _currentFixedPosition;
+    private bool _hasFixedPosition;
+
     private float _shakeTimer;
     private float _shakeDuration;
     private float _shakeMagnitude;
@@ -31,11 +36,19 @@ public class CameraMover : MonoBehaviour
         ResetCamera();
     }
 
+    private void FixedUpdate()
+    {
+        Vector3 position = _rover.transform.position;
+        _previousFixedPosition = _hasFixedPosition ? _currentFixedPosition : position;
+        _currentFixedPosition = position;
+        _hasFixedPosition = true;
+    }
+
     private void LateUpdate()
     {
         Vector3 shakeOffset = CalculateShakeOffset();
 
-        _camera.transform.position = _rover.transform.position + _currentOffset + shakeOffset;
+        _camera.transform.position = GetFollowPosition() + _currentOffset + shakeOffset;
     }
 
     public void Shake(float duration, float magnitude)
@@ -86,6 +99,26 @@ public class CameraMover : MonoBehaviour
 
         _currentOffset = _cameraOffset;
         _camera.transform.rotation = Quaternion.Euler(_cameraAngle);
+    }
+
+    private Vector3 GetFollowPosition()
+    {
+        Vector3 position = _rover.transform.position;
+
+        if (_hasFixedPosition == false || position != _currentFixedPosition)
+        {
+            _previousFixedPosition = position;
+            _currentFixedPosition = position;
+            _hasFixedPosition = true;
+            return position;
+        }
+
+        if (_interpolateFollow == false)
+            return position;
+
+        float t = (float)(Time.timeAsDouble - Time.fixedTimeAsDouble) / Time.fixedDeltaTime;
+
+        return Vector3.Lerp(_previousFixedPosition, _currentFixedPosition, t);
     }
 
     private IEnumerator MoveCamera(Vector3 targetPositionOffset, Vector3 targetRotation)

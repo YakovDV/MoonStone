@@ -36,6 +36,6 @@ public class GameBootstrap : MonoBehaviour
         _settingsInitializer.Initialize();
         _saveSynchronizer.Initialize();
 
-        _sceneNavigator.LoadScene(SceneID.MainMenu);
+        _sceneNavigator.LoadScene(SceneID.MainMenu, YG2.GameReadyAPI);
     }
 }

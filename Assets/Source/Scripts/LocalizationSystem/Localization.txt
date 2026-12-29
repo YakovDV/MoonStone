@@ -3,6 +3,7 @@ key	ru	en	tr
 SelectLevel	Выбор уровня	Select level	Seviye seç
 leaderboard	Таблица лидеров	Leaderboard	Liderlik tablosu
 auth	Войти	Sign in	Giriş yap
+toJoinLB	Для участия в рейтинге	To join the leaderboard	Sıralamaya katılmak için
 settings	Настройки	Settings	Ayarlar
 
 masterVolume	Громкость	Master volume	Genel ses
@@ -74,12 +75,12 @@ restart	Заново	Restart	Yeniden
 exit	В меню	Menu	Menü
 toMenu	В меню	Menu	Menü
 resetProgress	сбросить прогресс	reset progress	ilerlemeyi sıfırla
-resetConfimation	Вы хотите удалить свой прогресс?	want to delete progress?	İlerlemenizi silmek mi istiyorsunuz?
+resetConfimation	Вы хотите удалить свой прогресс?	Do you want to reset your progress?	İlerlemenizi silmek mi istiyorsunuz?
 delete	удалить	delete	silmek
 cancel	отмена	cancel	iptal etmek
 
 completed!	Заказ выполнен!	Order complete!	Görev tamamlandı!
-expeditionComplete!	экспедиция завершена!	expedition сomplete!	Keşif seferi tamamlandı!
+expeditionComplete!	экспедиция завершена!	expedition complete!	Keşif seferi tamamlandı!
 finalMessege	Лунные камни доставлены! Спасибо за игру!	Moonstones delivered! Thanks for playing!	Ay taşları teslim edildi! Oynadığın için teşekkürler!
 
 bonus:	Бонус:	Bonus:	Bonus:

@@ -7,10 +7,10 @@
         false,
         false
     ],
-    "idSave": 141,
+    "idSave": 174,
     "GameData": {
-        "_walletValue": 15310,
-        "_totalProgress": 301310,
+        "_walletValue": 15340,
+        "_totalProgress": 343340,
         "_upgradeData": {
             "_upgrades": [
                 {
@@ -19,11 +19,11 @@
                 },
                 {
                     "_type": 1,
-                    "_level": 90
+                    "_level": 87
                 },
                 {
                     "_type": 0,
-                    "_level": 89
+                    "_level": 99
                 }
             ]
         },
@@ -48,16 +48,15 @@
                 8,
                 9,
                 10,
-                11,
-                12
+                11
             ]
         }
     },
     "SettingsData": {
         "_audioSettings": {
             "_masterVolume": 0.800000011920929,
-            "_musicVolume": 0.5,
-            "_sfxVolume": 0.800000011920929
+            "_musicVolume": 0.4999998211860657,
+            "_sfxVolume": 0.5973691940307617
         }
     },
     "HasSave": true

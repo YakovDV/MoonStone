@@ -3,6 +3,9 @@ using Zenject;
 
 public class MainMenu : MonoBehaviour
 {
+    [Inject] private SceneNavigator _sceneNavigator;
+    [Inject] private MusicPlayer _musicPlayer;
+
     [SerializeField] private PanelSwitcher _panelSwitcher;
 
     [SerializeField] private MainMenuPanel _mainMenuPanel;
@@ -11,10 +14,9 @@ public class MainMenu : MonoBehaviour
     [SerializeField] private SettingsPanel _settingPanel;
     [SerializeField] private LeaderboardPanel _leaderboardPanel;
 
-    [Inject] private SceneNavigator _sceneNavigator;
-
     private void Start()
     {
+        _musicPlayer.Play(MusicID.AmbientVersion);
         _panelSwitcher.Show(ScreenID.MainMenu);
     }
 

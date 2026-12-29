@@ -6,4 +6,5 @@ public enum SFXID
     DepositDestroyed = 3,
     ResourceConsumed = 4,
     MoneyCollected = 5,
+    MoonstonePickup = 6,
 }

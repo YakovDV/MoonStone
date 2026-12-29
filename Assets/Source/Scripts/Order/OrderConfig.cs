@@ -21,6 +21,7 @@ public class OrderConfig : ScriptableObject
     public SceneID SceneID;
     public SceneID NextSceneID;
     public bool IsFinalOrder;
+    public MusicID Soundtrack;
 
     public bool ShowTutorial => _showTutorial;
     public int UnlockProgressThreshold => _unlockProgressThreshold;

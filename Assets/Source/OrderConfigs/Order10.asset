@@ -27,3 +27,5 @@ MonoBehaviour:
   RewardedAdValue: 2000
   SceneID: 10
   NextSceneID: 11
+  IsFinalOrder: 0
+  Soundtrack: 2

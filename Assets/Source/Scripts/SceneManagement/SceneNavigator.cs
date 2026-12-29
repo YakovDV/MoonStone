@@ -21,7 +21,7 @@ public class SceneNavigator
         Debug.Log($"ProjectInstaller: SceneCatalog = {_sceneCatalog}");
     }
 
-    public async void LoadScene(SceneID id)
+    public async void LoadScene(SceneID id, Action onLoaded = null)
     {
         if (_sceneCatalog.TryGetSceneName(id, out string sceneName) == false)
         {
@@ -35,13 +35,14 @@ public class SceneNavigator
             return;
         }
 
-        await TryBeginTransition(sceneName);
+        if (await TryBeginTransition(sceneName))
+            onLoaded?.Invoke();
     }
 
-    private async Task TryBeginTransition(string sceneName)
+    private async Task<bool> TryBeginTransition(string sceneName)
     {
-        if (_isTransitioning == true)
-            return;
+        if (_isTransitioning)
+            return false;
 
         _isTransitioning = true;
 
@@ -57,11 +58,15 @@ public class SceneNavigator
             }
 
             await _fader.FadeOutAsync();
+
+            return true;
         }
         catch (Exception exception)
         {
             Debug.LogException(exception);
             await _fader.FadeOutAsync();
+
+            return false;
         }
         finally
         {

@@ -18,6 +18,7 @@ public class Game : IInitializable, IDisposable
     private readonly PlayerInputReader _playerInputReader;
     private readonly LevelPopulation _levelPopulation;
     private readonly TerrainTrackMask _terrainTrackMask;
+    private readonly MusicPlayer _musicPlayer;
 
     public GameState State { get; private set; } = GameState.WaitingForStart;
     public bool ShouldShowTutorial => _config.ShowTutorial;
@@ -40,7 +41,8 @@ public class Game : IInitializable, IDisposable
     PlayerInputReader playerInputReader,
     LevelPopulation levelPopulation,
     TerrainTrackMask terrainTrackMask,
-    ResourceDiscovery resourceDiscovery)
+    ResourceDiscovery resourceDiscovery,
+    MusicPlayer musicPlayer)
     {
         _sceneNavigator = sceneNavigator;
         _wallet = wallet;
@@ -55,6 +57,7 @@ public class Game : IInitializable, IDisposable
         _levelPopulation = levelPopulation;
         _terrainTrackMask = terrainTrackMask;
         _resourceDiscovery = resourceDiscovery;
+        _musicPlayer = musicPlayer;
     }
 
     public void Initialize()
@@ -62,6 +65,8 @@ public class Game : IInitializable, IDisposable
         _playerInputReader.DisableGameplayInput();
 
         _levelPopulation.Initialize();
+
+        _musicPlayer.Play(_config.Soundtrack);
 
         Debug.Log("Scene initialized");
 
