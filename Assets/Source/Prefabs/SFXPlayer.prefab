@@ -53,6 +53,10 @@ MonoBehaviour:
     _clip: {fileID: 8300000, guid: 2cccb2f168904dd4697d296a69148371, type: 3}
   - _id: 2
     _clip: {fileID: 8300000, guid: aa51166c0d867cb41bf6bc27633cba1e, type: 3}
+  - _id: 7
+    _clip: {fileID: 8300000, guid: 6c7e5cb78c7cbee41b0f690884e38817, type: 3}
+  - _id: 8
+    _clip: {fileID: 8300000, guid: e83f33d33899d14489cf22a6d5164e1c, type: 3}
 --- !u!82 &7770022730351560984
 AudioSource:
   m_ObjectHideFlags: 0

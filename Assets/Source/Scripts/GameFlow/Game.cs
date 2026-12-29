@@ -19,6 +19,7 @@ public class Game : IInitializable, IDisposable
     private readonly LevelPopulation _levelPopulation;
     private readonly TerrainTrackMask _terrainTrackMask;
     private readonly MusicPlayer _musicPlayer;
+    private readonly SFXPlayer _sfxPlayer;
 
     public GameState State { get; private set; } = GameState.WaitingForStart;
     public bool ShouldShowTutorial => _config.ShowTutorial;
@@ -42,7 +43,8 @@ public class Game : IInitializable, IDisposable
     LevelPopulation levelPopulation,
     TerrainTrackMask terrainTrackMask,
     ResourceDiscovery resourceDiscovery,
-    MusicPlayer musicPlayer)
+    MusicPlayer musicPlayer,
+    SFXPlayer sfxPlayer)
     {
         _sceneNavigator = sceneNavigator;
         _wallet = wallet;
@@ -58,6 +60,7 @@ public class Game : IInitializable, IDisposable
         _terrainTrackMask = terrainTrackMask;
         _resourceDiscovery = resourceDiscovery;
         _musicPlayer = musicPlayer;
+        _sfxPlayer = sfxPlayer;
     }
 
     public void Initialize()
@@ -179,6 +182,8 @@ public class Game : IInitializable, IDisposable
 
         SuspendGameplay();
 
+        _sfxPlayer.Play(SFXID.Succsess);
+
         ChangeState(GameState.ResourceDiscovery);
     }
 
@@ -209,6 +214,8 @@ public class Game : IInitializable, IDisposable
         SuspendGameplay();
 
         LevelCompleted?.Invoke(_remainingMoneyBonus, _totalProgress);
+
+        _sfxPlayer.Play(SFXID.Win);
 
         ChangeState(GameState.Completed);
     }

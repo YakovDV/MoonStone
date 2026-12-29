@@ -66,6 +66,7 @@ GameObject:
   - component: {fileID: 5673172563804750730}
   - component: {fileID: 5022891988334837739}
   - component: {fileID: 4913422838212296720}
+  - component: {fileID: 1733847641141161337}
   m_Layer: 11
   m_Name: AnomalousResource
   m_TagString: Untagged
@@ -170,6 +171,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _duration: 0.6
+--- !u!114 &1733847641141161337
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5993802115678528213}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48c736a7954bdb14fad366995cad77b2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _sfxID: 0
+  _sfxSettings:
+    _volume: 1
+    _pitch: 1
+    _randomizePitch: 1
+    _pitchRange: {x: 0.9, y: 1.1}
 --- !u!1001 &2070504829068320263
 PrefabInstance:
   m_ObjectHideFlags: 0

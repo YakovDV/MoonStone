@@ -7,4 +7,6 @@ public enum SFXID
     ResourceConsumed = 4,
     MoneyCollected = 5,
     MoonstonePickup = 6,
+    Succsess = 7,
+    Win = 8,
 }

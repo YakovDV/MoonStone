@@ -27437,7 +27437,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: -5846688480788474933, guid: 29e9e6279a868ec4496d1d37842104a4,
     type: 2}
-  m_audioClip: {fileID: 8300000, guid: de554fca5cd8e9f45bcd0c394ea6c9f5, type: 3}
+  m_audioClip: {fileID: 8300000, guid: c02f8e7fb44406e4ca216c6584a41eaa, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
@@ -27483,7 +27483,7 @@ AudioSource:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 0.5
+      value: 0.2
       inSlope: 0
       outSlope: 0
       tangentMode: 0
